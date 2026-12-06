@@ -7,6 +7,6 @@
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
   "files": ["dist"],
-  "scripts": { "build": "tsup", "typecheck": "tsc -p tsconfig.json" },
+  "scripts": { "build": "bun --bun tsup", "typecheck": "bun --bun tsc -p tsconfig.json" },
   "dependencies": { "@figurine/core": "workspace:*" }
 }

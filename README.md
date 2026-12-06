@@ -18,16 +18,16 @@ Katmanlı SVG insan figürleri çizen TypeScript kütüphanesi. Bir karakter tam
 
 ## Geliştirme
 
-```bash
-pnpm install
-pnpm test            # vitest, tüm paketler
-pnpm typecheck
-pnpm build
-pnpm storybook       # http://localhost:6006
-pnpm site:dev        # docs ve tanıtım sitesi, http://localhost:4321
-```
+Runtime ve paket yöneticisi [Bun](https://bun.sh).
 
-Windows'ta uzun yol sorunları yüzünden `pnpm-workspace.yaml` içinde `nodeLinker: hoisted` var ve paket betikleri `pnpm -r` yerine `scripts/each.mjs` ile çalışıyor.
+```bash
+bun install
+bun run test         # vitest, tüm paketler
+bun run typecheck
+bun run build
+bun run storybook    # http://localhost:6006
+bun run site:dev     # docs ve tanıtım sitesi, http://localhost:4321
+```
 
 ## Kullanım
 

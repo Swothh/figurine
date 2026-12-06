@@ -15,8 +15,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
-    "typecheck": "tsc -p tsconfig.json"
+    "build": "bun --bun tsup",
+    "typecheck": "bun --bun tsc -p tsconfig.json"
   },
   "dependencies": {
     "@figurine/core": "workspace:*"

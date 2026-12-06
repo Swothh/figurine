@@ -3,34 +3,27 @@
   "configurations": [
     {
       "name": "storybook",
-      "runtimeExecutable": "pnpm",
+      "runtimeExecutable": "bun",
       "runtimeArgs": [
+        "run",
         "storybook"
       ],
       "port": 6006
     },
     {
       "name": "logo",
-      "runtimeExecutable": "python",
+      "runtimeExecutable": "bun",
       "runtimeArgs": [
-        "-m",
-        "http.server",
-        "6070",
-        "--directory",
-        "assets/logo"
+        "scripts/serve-logo.ts"
       ],
       "port": 6070
     },
     {
       "name": "site",
-      "runtimeExecutable": "node",
+      "runtimeExecutable": "bun",
       "runtimeArgs": [
-        "node_modules/astro/bin/astro.mjs",
-        "dev",
-        "--root",
-        "site",
-        "--port",
-        "4321"
+        "run",
+        "site:dev"
       ],
       "port": 4321
     }
