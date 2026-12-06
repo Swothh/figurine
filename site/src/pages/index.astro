@@ -7,7 +7,8 @@ import SeedGrid from "../components/SeedGrid.tsx";
 import { Character } from "@figurine/react";
 import { allParts, categories, featured } from "../lib/parts-catalog";
 import { dressingSteps, newsAnchorFemale, posedMale, poses, spriteFrames } from "../lib/figures";
-import type { CharacterSpec } from "@figurine/core";
+import { compose, toSvgString, type CharacterSpec } from "@figurine/core";
+import { lineup } from "../lib/lineup";
 
 const demoSpec: CharacterSpec = {
   body: { type: "female", skin: "#eac09a" },
@@ -33,6 +34,11 @@ const demoCode = `{
 }`;
 
 const install = `bun add @figurine/react @figurine/parts`;
+
+/** Three heads from the line-up below, cropped to the face, for the badge inside the headline. */
+const faces = [0, 3, 1].map((i) =>
+  toSvgString(compose(lineup(7)[i]!, { idPrefix: `face${i}` })).replace('viewBox="0 0 400 580"', 'viewBox="132 22 136 136" aria-hidden="true"'),
+);
 const managers = [
   ["bun", install],
   ["npm", "npm install @figurine/react @figurine/parts"],
@@ -59,16 +65,28 @@ const png = await rasterize(sheet, 1000, 290);`;
 <Base title="figurine — 2D people drawn from data" description="A TypeScript library that draws layered, shaded 2D human figures, from the haircut down to the shoes.">
   <section class="hero container">
     <div class="glow" aria-hidden="true"></div>
-    <a class="badge" href="#features"><span class="badge-dot" aria-hidden="true"></span>v0 · React + SVG <span class="badge-arrow" aria-hidden="true">→</span></a>
-    <h1>Draw people <em>from data<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3,9 C30,3 52,12 80,7 S130,3 155,8 S188,10 197,5" /></svg></em>.</h1>
-    <p class="lead">Layered, shaded 2D figures, from the haircut to the shoes. Write a plain object, get the person back as a React component or an SVG string.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#install">Get started</a>
-      <button class="cmd" type="button" data-cmd={install} aria-label="Copy the install command">
-        <span class="cmd-prompt" aria-hidden="true">$</span>
-        <code>{install}</code>
-        <span class="cmd-state" data-cmd-state>copy</span>
-      </button>
+    <div class="hero-top">
+      <h1>
+        <span class="h1-line">Draw people</span>
+        <span class="h1-line"><span class="faces" aria-hidden="true">{faces.map((svg) => <span class="face" set:html={svg} />)}</span> <em>from data.</em></span>
+      </h1>
+      <div class="hero-side">
+        <a class="badge" href="#features"><span class="badge-dot" aria-hidden="true"></span>v0 · React + SVG <span class="badge-arrow" aria-hidden="true">→</span></a>
+        <p class="lead">Layered, shaded 2D people, from the haircut down to the shoes. Describe one as a plain object and get back a React component or an SVG string.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#install">Get started</a>
+          <button class="cmd" type="button" data-cmd={install} aria-label="Copy the install command">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <code>{install}</code>
+            <span class="cmd-state" data-cmd-state>copy</span>
+          </button>
+        </div>
+        <ul class="facts">
+          <li><strong>{allParts.length}</strong> parts</li>
+          <li><strong>4</strong> packages</li>
+          <li><strong>0</strong> deps in core</li>
+        </ul>
+      </div>
     </div>
     <HeroLineup client:load />
   </section>
@@ -405,25 +423,35 @@ const png = await rasterize(sheet, 1000, 290);`;
 
 <style>
   /* Hero */
-  .hero { position: relative; display: grid; justify-items: center; text-align: center; padding-top: clamp(48px, 8vw, 92px); }
-  .glow { position: absolute; z-index: -1; top: -40px; left: 50%; width: min(900px, 100%); height: 420px; transform: translateX(-50%); background: radial-gradient(closest-side at 30% 45%, var(--sky), transparent), radial-gradient(closest-side at 70% 40%, var(--peach), transparent), radial-gradient(closest-side at 50% 75%, var(--lavender), transparent); filter: blur(30px); opacity: 0.9; pointer-events: none; }
+  .hero { position: relative; padding-top: clamp(40px, 7vw, 84px); }
+  .glow { position: absolute; z-index: -1; top: -60px; left: 0; width: min(760px, 90%); height: 440px; background: radial-gradient(closest-side at 30% 45%, var(--sky), transparent), radial-gradient(closest-side at 70% 55%, var(--peach), transparent); filter: blur(34px); opacity: 0.75; pointer-events: none; }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: end; }
+  .hero h1 { font-size: clamp(2.6rem, 9.4vw, 5.4rem); line-height: 0.96; }
+  .h1-line { display: block; white-space: nowrap; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .faces { display: inline-flex; align-items: center; vertical-align: 0.04em; height: 0.78em; padding: 0 0.1em 0 0.06em; background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; }
+  .face { display: block; width: 0.62em; height: 0.62em; border-radius: 50%; overflow: hidden; background: var(--sky); box-shadow: 0 0 0 0.04em #fff; }
+  .face + .face { margin-left: -0.16em; }
+  .face:nth-child(2) { background: var(--peach); }
+  .face:nth-child(3) { background: var(--sage); }
+  .face :global(svg) { display: block; width: 100%; height: 100%; }
+  .hero-side { display: grid; justify-items: start; gap: 18px; min-width: 0; padding-bottom: 0.6em; }
   .badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #1b21301a; border-bottom-width: 3px; color: var(--copy); font-size: 0.8125rem; font-weight: 500; padding: 5px 12px 4px 10px; border-radius: 999px; transition: transform var(--t) var(--ease); }
   .badge:hover { transform: translateY(-1px); }
   .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #c8323f26; }
   .badge-arrow { color: var(--muted); transition: transform var(--t) var(--ease); }
   .badge:hover .badge-arrow { transform: translateX(2px); }
-  .hero h1 em { position: relative; font-style: italic; color: var(--accent); white-space: nowrap; }
-  .squiggle { position: absolute; left: 0; bottom: -0.08em; width: 100%; height: 0.22em; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
   .cmd { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 9px 10px 8px 16px; font: inherit; color: var(--ink); transition: transform var(--t) var(--ease); }
   .cmd:hover { transform: translateY(-1px); }
   .cmd:active { transform: translateY(1px); }
   .cmd code { background: none; border: 0; padding: 0; font-size: 0.8125rem; }
   .cmd-prompt { font: 500 0.8125rem var(--font-mono); color: var(--muted); }
-  .cmd-state { font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 999px; padding: 3px 9px; min-width: 76px; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .cmd-state { font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 999px; padding: 3px 9px; min-width: 64px; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
   .cmd.copied .cmd-state { background: var(--sage); color: var(--ink); }
-  .hero h1 { margin-top: 22px; font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1; max-width: 16ch; text-wrap: balance; }
-  .lead { margin-top: 22px; font-size: 1.2rem; line-height: 1.6; font-weight: 420; max-width: 48ch; }
-  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+  .lead { font-size: 1.125rem; line-height: 1.6; font-weight: 420; max-width: 44ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .facts { display: flex; gap: 22px; margin: 4px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px dashed #1b213024; font-size: 0.875rem; color: var(--muted); justify-self: stretch; }
+  .facts strong { color: var(--ink); font-weight: 650; margin-right: 3px; }
 
   /* Sections */
   .section { padding-top: clamp(88px, 12vw, 140px); }
@@ -550,6 +578,10 @@ const png = await rasterize(sheet, 1000, 290);`;
   .p-all .p-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
   :global(html.parts-lock), :global(html.parts-lock body) { overflow: hidden; }
 
+  @media (width <= 1180px) {
+    .hero-top { grid-template-columns: 1fr; align-items: start; }
+    .hero-side { padding-bottom: 0; }
+  }
   @media (width <= 860px) {
     .istep { grid-template-columns: 1fr; gap: 14px; }
     .istep:not(:last-child)::before { display: none; }

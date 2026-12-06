@@ -21,7 +21,7 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | | swoth.dev | figurine |
 |---|---|---|
 | Düzen | Sola yaslı sütun, solda yapışkan menü | Ortalanmış 1120 px kap, üstte yapışkan menü |
-| Hero | Sola yaslı metin | Ortalanmış metin, altında yedi kişilik figür dizisi |
+| Hero | Sola yaslı metin | İki sütunlu sola yaslı metin, altında yedi kişilik figür dizisi |
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
 | Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
@@ -118,11 +118,11 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
   - Yapışkan, 68 px yükseklik.
   - Sayfanın en üstünde zemin yok. Kayınca 0.35 s içinde bulanık bir zemin belirir: `backdrop-filter: blur(14px)`, `--bg` rengi aşağı doğru şeffaflaşır ve maske ile 28 px kadar menünün altına taşarak söner. Alt çizgi yok.
   - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
-- **Hero:** Ortalanmış.
-  - Arkasında gök, şeftali ve lavanta tonlarından bulanık, yumuşak bir ışıma.
-  - Üstte beyaz, yükseltilmiş rozet: kırmızı nokta, "v0 · React + SVG", ok.
-  - Başlık "Draw people from data."; "from data" italik, `--accent` renkli ve altında el çizimi dalgalı çizgi.
-  - Altında birincil düğme ve tıklayınca kopyalanan kurulum komutu (`$ bun add …` · "copy").
+- **Hero:** Üstte iki sütunlu metin bloğu, altında figür dizisi.
+  - Arkasında sol üstte gök ve şeftali tonlarından bulanık bir ışıma.
+  - Solda iki satırlık başlık: "Draw people" / [yüz hapı] "from data." İkinci satır italik ve `--accent`. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır.
+  - Sağda, başlığın alt çizgisine hizalı: rozet ("v0 · React + SVG"), açıklama, birincil düğme ve kopyalanan kurulum komutu (`$ bun add …` · "copy"), kesikli çizginin altında üç sayı (parça, paket, çekirdek bağımlılığı).
+  - 1180 px altında sütunlar alt alta, her şey sola yaslı.
   - Ardından tam kap genişliğinde, krem zeminli figür dizisi (`HeroLineup`):
     - Yedi kişi, `lineup(seed)` ile tüm gardıroptan rastgele giydirilir (`site/src/lib/lineup.ts`). Kadın ve erkek sırayla dizilir; takım ceketi hep kumaş pantolon ve klasik ayakkabıyla gelir.
     - Ortadaki en büyük, kenarlara doğru küçülür (ölçek 1 → 0.84); komşular hafifçe üst üste biner, her birinin altında yumuşak bir zemin gölgesi var.
@@ -179,6 +179,9 @@ Z Z Y         Y Z Z
 ### Figür dizisi (hero)
 - `--cream` zemin, 28 px köşe, alt kenarda kesikli bir zemin çizgisi. Ayrıntılar Hero maddesinde.
 - Figürler düğmedir (`aria-pressed`); kart `role="note"`. Hareket `prefers-reduced-motion` ile kapanır.
+
+### Kaydırma çubuğu
+- İnce (12 px alan, 4 px kenar boşluklu), şeffaf ray, yuvarlak `#1b213030` tutamak; üzerine gelince koyulaşır, sürüklerken `--accent`. Firefox'ta `scrollbar-width: thin`.
 
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
