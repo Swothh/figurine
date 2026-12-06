@@ -25,9 +25,9 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
 | Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
-| Başlık fontu | Manrope | Bricolage Grotesque |
+| Başlık fontu | Manrope | Fraunces (yedek set: Bricolage Grotesque) |
 | Gövde fontu | Manrope | Figtree |
-| El yazısı | Gochi Hand, proje adlarında | Caveat, yalnızca figür üzerindeki notlarda |
+| El yazısı | Gochi Hand, proje adlarında | Kalam, yalnızca figür üzerindeki notlarda |
 | Aksan | Mavi `#2450e6` | Logo kırmızısı `#c8323f` |
 | İmza öğe | Dev "SWOTH" yazısı | Baş birimi ızgarası (7 baş) ve el çizimi wordmark |
 
@@ -87,24 +87,27 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
 
 ## 4. Tipografi
 
-| Rol | Font | Boyut / satır | Ağırlık | Harf aralığı |
-|---|---|---|---|---|
-| Hero başlığı | Bricolage Grotesque | clamp(2.6rem, 6vw, 4.5rem) / 1.02 | 700 | −0.035em |
-| Bölüm başlığı (h2) | Bricolage Grotesque | clamp(1.9rem, 3.4vw, 2.6rem) / 1.1 | 650 | −0.03em |
-| Karo başlığı (h3) | Bricolage Grotesque | 1.35rem / 1.2 | 650 | −0.02em |
-| Hero alt metni | Figtree | 1.25rem / 1.55 | 450 | normal |
-| Gövde | Figtree | 1rem / 1.65 | 400 | normal |
-| Menü | Figtree | 0.9375rem | 500 | normal |
-| Bölüm üst etiketi | Figtree | 0.8125rem | 600 | 0.04em, normal harf, `--accent` ve başında `●` |
-| Çip | Figtree | 0.75rem | 500 | normal |
-| Kod | JetBrains Mono | 0.8125rem / 1.65 | 400 | normal |
-| Not | Caveat | 1.3rem / 1.1 | 600 | normal |
+İki font seti vardır. Etkin set `site/src/layouts/Base.astro` içindeki `<html data-fonts>` ile seçilir; setler `site/src/styles/tokens.css` içinde tanımlıdır. Kullanılmayan setin dosyaları indirilmez.
 
-- Fontlar siteyle birlikte barındırılır:
-  - `@fontsource-variable/bricolage-grotesque`
-  - `@fontsource-variable/figtree`
-  - `@fontsource-variable/caveat`
-  - `@fontsource-variable/jetbrains-mono`
+| Rol | `editorial` (varsayılan) | `classic` (ilk sürüm) |
+|---|---|---|
+| Başlık (`--font-display`) | Fraunces, 560, −0.025em, `SOFT 60` | Bricolage Grotesque, 680, −0.035em |
+| Gövde (`--font-sans`) | Onest | Figtree |
+| Not (`--font-hand`) | Kalam 700, 1.15rem | Caveat 700, 1.3rem |
+| Kod (`--font-mono`) | Geist Mono | JetBrains Mono |
+
+| Rol | Boyut / satır |
+|---|---|
+| Hero başlığı | clamp(2.8rem, 7vw, 5.4rem) / 1 |
+| Bölüm başlığı (h2) | clamp(1.9rem, 3.4vw, 2.6rem) / 1.1 |
+| Karo başlığı (h3) | 1.35rem / 1.2 |
+| Hero alt metni | 1.2rem / 1.6, ağırlık 420 |
+| Gövde | 1rem / 1.65 |
+| Menü | 0.9375rem, 500 |
+| Bölüm üst etiketi | 0.8125rem, 600, 0.04em, `--accent` ve başında `●` |
+| Çip | 0.75rem, 500 |
+| Kod | 0.8125rem / 1.65 |
+
 - Bölüm etiketleri swoth'taki BÜYÜK HARF etiketlerin yerine kırmızı noktalı, normal harfli kısa bir satırdır ("● Özellikler").
 - Wordmark bir yazı tipi değildir; her zaman `assets/logo/` içindeki SVG'dir.
 
@@ -116,9 +119,10 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
   - Sayfanın en üstünde zemin yok. Kayınca 0.35 s içinde bulanık bir zemin belirir: `backdrop-filter: blur(14px)`, `--bg` rengi aşağı doğru şeffaflaşır ve maske ile 28 px kadar menünün altına taşarak söner. Alt çizgi yok.
   - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Özellikler, Kurulum, Parçalar), sağda lacivert "Başla" düğmesi.
 - **Hero:** Ortalanmış.
-  - Üstte küçük çip ("v0 · React + SVG").
-  - Başlık en fazla 14ch genişlikte, alt metin 46ch.
-  - Altında iki düğme.
+  - Arkasında gök, şeftali ve lavanta tonlarından bulanık, yumuşak bir ışıma.
+  - Üstte beyaz, yükseltilmiş rozet: kırmızı nokta, "v0 · React + SVG", ok.
+  - Başlıkta "veriden" kelimesi italik, `--accent` renkli ve altında el çizimi dalgalı çizgi.
+  - Altında birincil düğme ve tıklayınca kopyalanan kurulum komutu (`$ bun add …` · "kopyala").
   - Ardından tam kap genişliğinde figür sahnesi.
 - **Bölümler arası:** `clamp(88px, 12vw, 140px)`.
 - **Bölüm başlığı:** Ortalanmış etiket ve h2, h2'nin altında en fazla 52ch genişlikte açıklama.
@@ -168,11 +172,11 @@ Z Z Y         Y Z Z
 ## 8. Bileşenler
 
 ### Figür sahnesi
-- `--cream` zemin, 28 px köşe.
-- Zeminde baş birimi ızgarası: figür yüksekliğinin yedide biri aralıkla yatay `--grid` çizgileri; solda küçük `1…7` ölçü numaraları, `--muted`, 11 px.
-- Ortada iki figür.
-- Sağ üstte "Rastgele ↻" düğmesi; sol üstte seed çipi.
-- Figürlerin yanında en fazla iki Caveat notu: `--accent`, el çizimi okla. Notlar `aria-hidden`; aynı bilgi metinde de geçer.
+- `--cream` zemin, 28 px köşe. Üst satırda seed çipi, ortada "bir figüre tıkla" notu, sağda "Rastgele ↻".
+- Üç sütun: solda seçili figürün `spec.ts` kartı (renk değerlerinin yanında küçük renk noktası), ortada baş birimi ızgarası üzerinde iki figür, sağda seçili figürün parça listesi (`slot` · `id`).
+- Figürler düğmedir; seçili olanın ayağının altında `--sky` bir zemin lekesi belirir. Seçim ya da seed değişince spec ve liste 0.35 s içinde yeniden belirir (ilk açılışta değil).
+- Notlar: "7 baş boyunda" (ızgaraya oklu), "gölgeler otomatik" (parça listesinin altında). `aria-hidden`; aynı bilgi metinde de geçer.
+- 1180 px altında spec kartı figürlerin altına iner; 640 px altında ızgara ve notlar gizlenir, sütunlar alt alta dizilir.
 
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
@@ -185,8 +189,8 @@ Z Z Y         Y Z Z
 - **İkincil:** `--cream` zemin, `--ink` metin.
 - **Hayalet:** Zemin yok, `--copy` metin, üzerine gelince `--cream`.
 
-### Kod bloğu
-`--cream` zemin (pastel karoda `--on-pastel`), 18 px köşe, `16px 18px`, JetBrains Mono 13 px. Söz dizimi renkleri:
+### Kod ve inline code
+Kod blokları ve inline `code` aynı "yükseltilmiş tuş" görünümündedir: beyaz zemin, 1 px `#1b21301c` kenar, altta 3 px daha koyu kenar. Kod bloğu 18 px köşe, `16px 18px`, 13 px; inline code 8 px köşe, `1px 7px`. Söz dizimi renkleri:
 - anahtar sözcük `--ink` 600,
 - dize `--accent-ink`,
 - yorum `--muted`,

@@ -46,12 +46,17 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
 ---
 <Base title="figurine — veriden 2D insan figürleri" description="Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri çizen TypeScript kütüphanesi.">
   <section class="hero container">
-    <span class="chip">v0 · React + SVG</span>
-    <h1>Karakterleri veriden çiz.</h1>
-    <p class="lead">Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri. Bir JSON nesnesi, bir React bileşeni.</p>
+    <div class="glow" aria-hidden="true"></div>
+    <a class="badge" href="#ozellikler"><span class="badge-dot" aria-hidden="true"></span>v0 · React + SVG <span class="badge-arrow" aria-hidden="true">→</span></a>
+    <h1>Karakterleri <em>veriden<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3,9 C30,3 52,12 80,7 S130,3 155,8 S188,10 197,5" /></svg></em> çiz.</h1>
+    <p class="lead">Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri. Bir JSON nesnesi yaz, figürü React ya da düz SVG olarak al.</p>
     <div class="cta">
       <a class="btn btn-primary" href="#kurulum">Kuruluma geç</a>
-      <a class="btn btn-ghost" href="#ozellikler">Neler yapabilir? <span aria-hidden="true">↓</span></a>
+      <button class="cmd" type="button" data-cmd={install} aria-label="Kurulum komutunu kopyala">
+        <span class="cmd-prompt" aria-hidden="true">$</span>
+        <code>{install}</code>
+        <span class="cmd-state" data-cmd-state>kopyala</span>
+      </button>
     </div>
     <FigureStage client:load />
   </section>
@@ -166,18 +171,45 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   </section>
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-cmd]").forEach((b) => {
+    const state = b.querySelector<HTMLElement>("[data-cmd-state]")!;
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.cmd!);
+      b.classList.add("copied");
+      state.textContent = "kopyalandı";
+      setTimeout(() => { b.classList.remove("copied"); state.textContent = "kopyala"; }, 1400);
+    });
+  });
+</script>
+
 <style>
   /* Hero */
-  .hero { display: grid; justify-items: center; text-align: center; padding-top: clamp(56px, 9vw, 104px); }
-  .hero h1 { margin-top: 20px; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; max-width: 16ch; text-wrap: balance; }
-  .lead { margin-top: 18px; font-size: 1.25rem; line-height: 1.55; font-weight: 450; max-width: 46ch; }
+  .hero { position: relative; display: grid; justify-items: center; text-align: center; padding-top: clamp(48px, 8vw, 92px); }
+  .glow { position: absolute; z-index: -1; top: -40px; left: 50%; width: min(900px, 100%); height: 420px; transform: translateX(-50%); background: radial-gradient(closest-side at 30% 45%, var(--sky), transparent), radial-gradient(closest-side at 70% 40%, var(--peach), transparent), radial-gradient(closest-side at 50% 75%, var(--lavender), transparent); filter: blur(30px); opacity: 0.9; pointer-events: none; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #1b21301a; border-bottom-width: 3px; color: var(--copy); font-size: 0.8125rem; font-weight: 500; padding: 5px 12px 4px 10px; border-radius: 999px; transition: transform var(--t) var(--ease); }
+  .badge:hover { transform: translateY(-1px); }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #c8323f26; }
+  .badge-arrow { color: var(--muted); transition: transform var(--t) var(--ease); }
+  .badge:hover .badge-arrow { transform: translateX(2px); }
+  .hero h1 em { position: relative; font-style: italic; color: var(--accent); white-space: nowrap; }
+  .squiggle { position: absolute; left: 0; bottom: -0.08em; width: 100%; height: 0.22em; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+  .cmd { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 9px 10px 8px 16px; font: inherit; color: var(--ink); transition: transform var(--t) var(--ease); }
+  .cmd:hover { transform: translateY(-1px); }
+  .cmd:active { transform: translateY(1px); }
+  .cmd code { background: none; border: 0; padding: 0; font-size: 0.8125rem; }
+  .cmd-prompt { font: 500 0.8125rem var(--font-mono); color: var(--muted); }
+  .cmd-state { font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 999px; padding: 3px 9px; min-width: 76px; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .cmd.copied .cmd-state { background: var(--sage); color: var(--ink); }
+  .hero h1 { margin-top: 22px; font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1; max-width: 16ch; text-wrap: balance; }
+  .lead { margin-top: 22px; font-size: 1.2rem; line-height: 1.6; font-weight: 420; max-width: 48ch; }
   .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
 
   /* Sections */
   .section { padding-top: clamp(88px, 12vw, 140px); }
   .narrow { max-width: 820px; }
   .head { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: 40px; }
-  .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; font-weight: 650; letter-spacing: -0.03em; }
+  .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; }
   .head p { max-width: 52ch; }
 
   /* Bento */
@@ -190,7 +222,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   .tile-z { grid-area: z; }
   .tile { border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 22px; transition: background-color var(--t) var(--ease); min-width: 0; }
   .tile-text { display: grid; gap: 8px; }
-  .tile h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
+  .tile h3 { font-size: 1.35rem; line-height: 1.2; }
   .tile p { max-width: 48ch; font-size: 0.975rem; }
   .tone-sky { --tone: var(--sky); }
   .tone-lavender { --tone: var(--lavender); }
@@ -198,9 +230,8 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   .tone-butter { --tone: var(--butter); }
   .tone-sage { --tone: var(--sage); }
   .tone-peach { --tone: var(--peach); }
-  .tile { background: var(--tone); --code-bg: var(--on-pastel); }
+  .tile { background: var(--tone); --code-bg: #fff; }
   .tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
-  .tile :global(:not(pre) > code) { background: var(--on-pastel); }
 
   .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; flex: 1; }
   .split-figure { display: grid; place-items: center; }
@@ -214,7 +245,6 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
 
   :global(.shade-demo) { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex: 1; flex-wrap: wrap; }
   :global(.switch) { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; cursor: pointer; padding: 4px; color: var(--ink); font: inherit; }
-  :global(.switch code) { background: var(--bg) !important; }
   :global(.switch-track) { width: 44px; height: 26px; border-radius: 999px; background: var(--muted); position: relative; transition: background-color var(--t) var(--ease); }
   :global(.switch[aria-checked="true"] .switch-track) { background: var(--accent); }
   :global(.switch-thumb) { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform var(--t) var(--ease); }
@@ -236,24 +266,6 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   .frame:last-child { border-right: 0; }
   .frame-n { position: absolute; top: 4px; left: 6px; font: 500 0.625rem var(--font-mono); color: var(--muted); }
 
-  /* Stage (React island) */
-  :global(.stage) { width: 100%; margin: clamp(48px, 7vw, 72px) 0 0; background: var(--cream); border-radius: var(--radius-lg); padding: 18px 22px 28px; }
-  :global(.stage-bar) { display: flex; justify-content: space-between; align-items: center; }
-  :global(.stage-bar .chip) { background: var(--bg); font-family: var(--font-mono); }
-  :global(.stage-shuffle) { background: var(--bg); }
-  :global(.stage-canvas) { position: relative; margin-top: 10px; }
-  :global(.stage-grid) { position: absolute; inset: 0; width: 100%; height: 100%; }
-  :global(.stage-grid line) { stroke: var(--grid); stroke-width: 1; }
-  :global(.stage-units) { position: absolute; inset: 0 auto 0 0; margin: 0; padding: 0; list-style: none; }
-  :global(.stage-units li) { position: absolute; left: 0; transform: translateY(-50%); font: 500 0.6875rem var(--font-mono); color: var(--muted); }
-  :global(.stage-figures) { position: relative; display: flex; justify-content: center; gap: clamp(12px, 6vw, 72px); height: 100%; }
-  :global(.stage-figures.changed) { animation: fade 0.35s var(--ease); }
-  :global(.note) { position: absolute; font-family: var(--font-hand); font-size: 1.3rem; font-weight: 600; line-height: 1.1; color: var(--accent); display: flex; align-items: flex-end; gap: 2px; pointer-events: none; }
-  :global(.note svg) { width: 52px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  :global(.note-a) { left: 9%; top: 6%; }
-  :global(.note-b) { right: 9%; top: 52%; }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-
   /* Install */
   .stack { display: grid; gap: 12px; }
 
@@ -272,16 +284,14 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   @media (width <= 860px) {
     .bento-a, .bento-b { grid-template-columns: 1fr 1fr; grid-template-areas: "x x" "y y" "z z"; }
     .gallery { grid-template-columns: repeat(3, 1fr); }
-    :global(.note) { display: none; }
   }
   @media (width <= 600px) {
+    .cmd { max-width: 100%; border-radius: var(--radius); text-align: left; }
+    .cmd code { white-space: normal; font-size: 0.75rem; }
     .bento-a, .bento-b { grid-template-columns: 1fr; grid-template-areas: "x" "y" "z"; }
     .split { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .poses { flex-wrap: wrap; }
     .strip { max-width: 100%; overflow-x: auto; }
-    :global(.stage-canvas) { height: auto !important; }
-    :global(.stage-figures svg) { width: 46%; height: auto; }
-    :global(.stage-grid), :global(.stage-units) { display: none; }
   }
 </style>

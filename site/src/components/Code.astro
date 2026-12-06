@@ -18,7 +18,7 @@ const { code, lang = "tsx" } = Astro.props;
 </script>
 <style>
   .code { position: relative; }
-  .code :global(pre) { margin: 0; background: var(--code-bg, var(--cream)) !important; border-radius: var(--radius); margin: 0; padding: 16px 18px; font-size: 0.8125rem; line-height: 1.65; overflow-x: auto; }
+  .code :global(pre) { margin: 0; background: var(--code-bg, #fff) !important; border: 1px solid #1b21301a; border-bottom: 3px solid #1b21302b; border-radius: var(--radius); padding: 16px 18px; font-size: 0.8125rem; line-height: 1.65; overflow-x: auto; }
   .code { --astro-code-foreground: var(--copy); --astro-code-background: var(--cream); --astro-code-token-keyword: var(--ink); --astro-code-token-string: var(--accent-ink); --astro-code-token-string-expression: var(--accent-ink); --astro-code-token-comment: var(--muted); --astro-code-token-constant: var(--ink); --astro-code-token-function: var(--ink); --astro-code-token-parameter: var(--copy); --astro-code-token-punctuation: var(--muted); --astro-code-token-link: var(--accent-ink); }
   .copy { position: absolute; top: 10px; right: 10px; opacity: 0; background: var(--bg); }
   .code:hover .copy, .copy:focus-visible { opacity: 1; }
