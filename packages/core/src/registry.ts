@@ -26,6 +26,12 @@ export interface PartDef {
   clips?: (ctx: PartContext) => RenderNode[];
   /** Drawn at the wrist of each arm (shirt cuff, bracelet). Return null to skip a side. */
   cuff?: (ctx: PartContext, side: "left" | "right", wristHalfWidth: number, forearmLength: number) => LayerOutput;
+  /** Held items (slot "items"): drawn in the hand frame, origin at the hand centre, +y along the forearm. */
+  draw?: (ctx: PartContext) => LayerOutput;
+  /** Held item stays vertical however the arm turns. */
+  upright?: boolean;
+  /** Held item is drawn over the hand instead of under it. */
+  overHand?: boolean;
 }
 
 const parts = new Map<string, PartDef>();

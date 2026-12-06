@@ -1,5 +1,5 @@
 import { forearmPath, upperArmPath } from "./body/geometry";
-import type { LayerOutput, PartContext } from "./registry";
+import { getPart, type LayerOutput, type PartContext } from "./registry";
 import { el, shadeNode, type RenderNode } from "./render/node";
 import { HAND_CENTRE, solveArm, type Side } from "./skeleton";
 import type { Hex } from "./types";
@@ -52,6 +52,20 @@ export function drawArm(ctx: PartContext, side: Side, cuffHooks: CuffHook[] = []
 
   const cuff = cuffHooks.flatMap((hook) => flat(hook(side, a.fw[1], a.fl)));
 
+  const itemId = side === "right" ? spec.hands.right : spec.hands.left;
+  const itemPart = itemId ? getPart("items", itemId) : undefined;
+  const item = itemPart
+    ? el(
+        "g",
+        {
+          "data-item": side,
+          transform: `translate(0,${hc})${itemPart.upright ? ` rotate(${-sol.handRotation})` : ""}`,
+        },
+        ...flat(itemPart.draw?.(ctx)),
+      )
+    : null;
+  const handAndItem = itemPart?.overHand ? [...hand, item] : [item, ...hand];
+
   const forearm = el(
     "g",
     { transform: `translate(0,${a.ul}) rotate(${angles.elbow})` },
@@ -67,7 +81,7 @@ export function drawArm(ctx: PartContext, side: Side, cuffHooks: CuffHook[] = []
         "clip-path": `url(#${ctx.id(`arm-${side}-l`)})`,
       }),
     ),
-    ...hand,
+    ...handAndItem,
     ...cuff,
   );
 
