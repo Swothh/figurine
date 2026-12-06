@@ -6,3 +6,6 @@ export { torsoPath, upperArmPath, forearmPath } from "./body/geometry";
 export { mirrorPath } from "./body/mirror";
 export { solveArm, HAND_CENTRE } from "./skeleton";
 export type { Point, Side, ArmSolution } from "./skeleton";
+export { el, shadeNode, isRenderNode } from "./render/node";
+export type { RenderNode, AttrValue } from "./render/node";
+export { toSvgString } from "./render/toSvgString";
