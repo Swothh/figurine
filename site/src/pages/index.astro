@@ -224,6 +224,7 @@ const png = await rasterize(sheet, 1000, 290);`;
       <p>Her karo yalnızca parçanın oturduğu yeri gösterir. Kendi parçanızı <code>registerPart</code> ile ekleyin.</p>
     </header>
     <div class="parts" data-parts>
+      <div class="parts-scrim" data-parts-scrim aria-hidden="true"></div>
       <div class="parts-panel" data-parts-panel role="region" aria-label="Tüm parçalar">
         <div class="parts-bar">
           <div class="parts-title">
@@ -241,8 +242,8 @@ const png = await rasterize(sheet, 1000, 290);`;
           <div class="p-grid p-featured" data-parts-preview>
             {featured.map((p) => (
               <figure class="p-tile">
-                <Fragment set:html={p.svg("f")} />
-                <figcaption><span>{p.label}</span><code>{p.slot}/{p.id}</code></figcaption>
+                <div class="p-art" set:html={p.svg("f")} />
+                <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
                 {p.isNew && <i class="p-new">yeni</i>}
               </figure>
             ))}
@@ -254,8 +255,8 @@ const png = await rasterize(sheet, 1000, 290);`;
                 <div class="p-grid">
                   {c.parts.map((p) => (
                     <figure class="p-tile">
-                      <Fragment set:html={p.svg("a")} />
-                      <figcaption><span>{p.label}</span><code>{p.slot}/{p.id}</code></figcaption>
+                      <div class="p-art" set:html={p.svg("a")} />
+                      <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
                       {p.isNew && <i class="p-new">yeni</i>}
                     </figure>
                   ))}
@@ -289,21 +290,35 @@ const png = await rasterize(sheet, 1000, 290);`;
     const openBtn = parts.querySelector<HTMLButtonElement>("[data-parts-open]")!;
     const closeBtn = parts.querySelector<HTMLButtonElement>("[data-parts-close]")!;
     const scroller = parts.querySelector<HTMLElement>("[data-parts-scroll]")!;
+    const scrim = parts.querySelector<HTMLElement>("[data-parts-scrim]")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let busy = false;
-    // The panel grows out of its own place on the page: clip-path animates from the section's
-    // rectangle to the full viewport, then back again on close.
-    const insetFrom = (r: DOMRect) => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 28px)`;
+    const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+    const EASE_IN = "cubic-bezier(0.5, 0, 0.75, 0)";
+    // The panel unfolds from the gallery's own rectangle on the page, so the section itself
+    // seems to grow into the screen; then the bar drops in and the tiles rise in a wave.
+    const rectInset = (r: { top: number; right: number; bottom: number; left: number }, round: number) =>
+      `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${round}px)`;
     const full = "inset(0px 0px 0px 0px round 0px)";
+    const galleryRect = () => {
+      const r = parts!.getBoundingClientRect();
+      return { top: Math.max(r.top, 0), left: r.left, right: r.right, bottom: Math.min(r.bottom - openBtn.offsetHeight - 16, innerHeight) };
+    };
     const setFull = (on: boolean) => {
       parts.querySelectorAll<HTMLElement>("[data-parts-full]").forEach((el) => (el.hidden = !on));
       parts.querySelector<HTMLElement>("[data-parts-preview]")!.hidden = on;
     };
     setFull(false);
+    /** Tiles and headings that are on screen right after opening, in reading order. */
+    const visibleItems = () => {
+      const limit = scroller.clientHeight + 40;
+      const top = scroller.getBoundingClientRect().top;
+      return [...scroller.querySelectorAll<HTMLElement>(".p-all h3, .p-all .p-tile")].filter((el) => el.getBoundingClientRect().top - top < limit);
+    };
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     function open() {
       if (busy || parts!.classList.contains("is-open")) return;
-      const from = insetFrom(panel.getBoundingClientRect());
+      const from = rectInset(galleryRect(), 28);
       parts!.style.minHeight = `${parts!.offsetHeight}px`;
       setFull(true);
       parts!.classList.add("is-open");
@@ -316,7 +331,19 @@ const png = await rasterize(sheet, 1000, 290);`;
       closeBtn.focus({ preventScroll: true });
       if (reduce.matches) return;
       busy = true;
-      panel.animate([{ clipPath: from }, { clipPath: full }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" }).finished.finally(() => (busy = false));
+      scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "linear" });
+      const grow = panel.animate([{ clipPath: from }, { clipPath: full }], { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      panel.querySelector(".parts-bar")!.animate(
+        [{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }],
+        { duration: 500, delay: 220, easing: EASE_OUT, fill: "backwards" },
+      );
+      visibleItems().forEach((el, i) =>
+        el.animate(
+          [{ opacity: 0, transform: "translateY(26px) scale(0.96)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+          { duration: 620, delay: 260 + Math.min(i, 14) * 38, easing: EASE_OUT, fill: "backwards" },
+        ),
+      );
+      grow.finished.finally(() => (busy = false));
     }
     async function close() {
       if (busy || !parts!.classList.contains("is-open")) return;
@@ -333,11 +360,17 @@ const png = await rasterize(sheet, 1000, 290);`;
       };
       if (reduce.matches) return finish();
       busy = true;
-      const r = parts!.getBoundingClientRect();
-      const to = insetFrom(new DOMRect(r.left, r.top, r.width, r.height - openBtn.offsetHeight - 16));
-      await panel.animate([{ clipPath: full }, { clipPath: to }], { duration: 420, easing: "cubic-bezier(.4,0,.2,1)" }).finished;
-      busy = false;
+      const content = [panel.querySelector<HTMLElement>(".parts-bar")!, scroller];
+      const fade = content.map((el) => el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.985)" }], { duration: 200, easing: EASE_IN, fill: "forwards" }));
+      scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 570, easing: "linear", fill: "forwards" }).finished.then((a) => a.cancel());
+      await panel.animate([{ clipPath: full }, { clipPath: rectInset(galleryRect(), 28) }], { duration: 480, delay: 90, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished;
       finish();
+      fade.forEach((a) => a.cancel());
+      // The featured tiles settle back in where the panel folded down.
+      parts!.querySelectorAll<HTMLElement>("[data-parts-preview] .p-tile").forEach((el, i) =>
+        el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 30, easing: EASE_OUT, fill: "backwards" }),
+      );
+      busy = false;
     }
     openBtn.addEventListener("click", open);
     closeBtn.addEventListener("click", close);
@@ -470,29 +503,34 @@ const png = await rasterize(sheet, 1000, 290);`;
   /* Gallery */
   /* Parts: cropped previews; the panel grows into a fixed full-screen view in place. */
   .parts { position: relative; display: grid; gap: 16px; justify-items: center; }
-  .parts-panel { width: 100%; background: var(--cream); border-radius: var(--radius-lg); padding: 14px; display: grid; gap: 12px; }
+  .parts-panel { width: 100%; display: grid; }
   .parts-bar { display: none; }
   .parts [hidden] { display: none !important; }
-  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .p-tile { --tone: var(--bg); position: relative; margin: 0; background: var(--tone); border-radius: var(--radius); padding: 10px 10px 12px; display: grid; gap: 8px; min-width: 0; transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
+  .parts-scrim { display: none; position: fixed; inset: 0; z-index: 99; background: rgb(27 33 48 / 0.42); backdrop-filter: blur(3px); }
+  .parts.is-open .parts-scrim { display: block; }
+  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .p-tile { --tone: var(--cream); position: relative; margin: 0; background: var(--tone); border-radius: var(--radius-lg); overflow: hidden; display: grid; min-width: 0; transition: transform 260ms var(--ease), background-color 260ms var(--ease); }
   .p-grid > .p-tile:nth-child(6n + 1) { --tone: var(--sky); }
   .p-grid > .p-tile:nth-child(6n + 2) { --tone: var(--peach); }
   .p-grid > .p-tile:nth-child(6n + 3) { --tone: var(--sage); }
   .p-grid > .p-tile:nth-child(6n + 4) { --tone: var(--lavender); }
   .p-grid > .p-tile:nth-child(6n + 5) { --tone: var(--butter); }
   .p-grid > .p-tile:nth-child(6n + 6) { --tone: var(--rose); }
-  .p-tile:hover { transform: translateY(-2px); }
-  .p-tile :global(svg) { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--on-pastel); border-radius: 12px; }
-  .p-tile figcaption { display: grid; gap: 2px; padding: 0 4px; min-width: 0; }
+  .p-tile:hover { transform: translateY(-3px); background: color-mix(in oklab, var(--tone) 94%, var(--ink)); }
+  /* The crop cuts the figure at the tile edge, so the art box clips the outline filter there. */
+  .p-art { overflow: hidden; }
+  /* A hairline contour keeps white shirts and blouses readable on the pale tones. */
+  .p-art :global(svg) { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 0 0.6px rgb(27 33 48 / 0.6)) drop-shadow(0 2px 3px rgb(27 33 48 / 0.08)); }
+  .p-tile figcaption { display: grid; gap: 1px; padding: 12px 16px 14px; min-width: 0; border-top: 1px solid rgb(27 33 48 / 0.06); }
   .p-tile figcaption span { font-weight: 600; font-size: 0.875rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-tile figcaption code { font: 500 0.6875rem var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-new { position: absolute; top: 16px; right: 16px; font: 600 0.625rem/1 var(--font-mono); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 4px 7px; border-radius: 999px; }
+  .p-tile figcaption small { font: 500 0.6875rem var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-new { position: absolute; top: 12px; right: 12px; font: 600 0.625rem/1 var(--font-mono); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 4px 7px; border-radius: 999px; }
   .parts-open { display: inline-flex; align-items: center; gap: 10px; font: 600 0.9375rem var(--font-sans); color: var(--ink); background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 11px 20px; cursor: pointer; transition: transform var(--t) var(--ease); }
   .parts-open:hover { transform: translateY(-1px); }
   .parts-open:active { transform: translateY(1px); border-bottom-width: 2px; }
   .parts-open span { font: 600 0.75rem var(--font-mono); background: var(--cream); padding: 3px 8px; border-radius: 999px; }
 
-  .parts.is-open .parts-panel { position: fixed; inset: 0; width: auto; grid-template-columns: minmax(0, 1fr); z-index: 100; border-radius: 0; padding: 0; gap: 0; grid-template-rows: auto 1fr; background: var(--bg); }
+  .parts.is-open .parts-panel { position: fixed; inset: 0; width: auto; grid-template-columns: minmax(0, 1fr); z-index: 100; grid-template-rows: auto 1fr; background: var(--bg); box-shadow: 0 30px 80px rgb(27 33 48 / 0.25); }
   .parts.is-open .parts-bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #1b213014; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
   .parts.is-open .parts-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(16px, 4vw, 40px) 64px; }
   .parts.is-open .parts-open { visibility: hidden; }

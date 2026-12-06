@@ -208,10 +208,14 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 
 ### Parça galerisi
 - Karolar tüm figürü değil, yalnızca parçanın oturduğu bölgeyi gösterir: SVG'nin `viewBox`'ı parçanın yerine kırpılır (saç → baş, sakal/gözlük/küpe → yüz, üst giyim → gövde, alt giyim → bacaklar, ayakkabı → ayaklar, eşyalar → el). Katalog `site/src/lib/parts-catalog.ts`'de; her parça için sade bir vitrin figürü ve kırpma kutusu tanımlar.
-- Kapalı halde `--cream` zeminli, 28 px köşeli bir panelde 8 öne çıkan karo (çoğu yeni parça). 4 sütun (860 px altında 3, 600 px altında 2).
-- Karo: sırayla pastel ton (sky, peach, sage, lavender, butter, rose), 18 px köşe; içinde kare `--on-pastel` sahne, altında Türkçe ad (600) ve `slot/id` kod çipi. Yeni parçalarda sağ üstte kırmızı "yeni" hapı.
-- Panelin altında yükseltilmiş (keycap) "Tüm parçaları göster · N" düğmesi.
-- **Tam ekran görünüm:** düğme başka sayfa açmaz; aynı panel `position: fixed` olup ekranı kaplar. Açılışta `clip-path: inset(...)` panelin sayfadaki dikdörtgeninden tam ekrana 520 ms büyür, kapanışta geri küçülür (`prefers-reduced-motion`'da animasyonsuz).
+- Kapalı halde 8 öne çıkan karo (çoğu yeni parça), doğrudan sayfa zemininde; kart içinde kart yok. 4 sütun (860 px altında 3, 600 px altında 2).
+- Karo tek yüzeydir: sırayla pastel ton (sky, peach, sage, lavender, butter, rose), 28 px köşe. Üstte kırpılmış figür, altında ince bir ayırıcıyla Türkçe ad (600) ve düz `slot/id` (mono, `--muted`). Yeni parçalarda sağ üstte kırmızı "yeni" hapı.
+- Figüre ince bir mürekkep kontürü (`drop-shadow` 0.6 px) verilir; beyaz gömlek ve bluz açık zeminlerde kaybolmaz. Kontür kırpma kenarında çizgi bırakmasın diye SVG `overflow: hidden` bir kutudadır.
+- Karoların altında yükseltilmiş (keycap) "Tüm parçaları göster · N" düğmesi.
+- **Tam ekran görünüm:** düğme başka sayfa açmaz; aynı alan `position: fixed` olup ekranı kaplar.
+  - Açılış: sayfa bulanıklaşıp kararır (`--ink` %42), panel `clip-path: inset(...)` ile galerinin sayfadaki dikdörtgeninden tam ekrana 760 ms büyür; üst çubuk yukarıdan iner, ekrandaki başlık ve karolar 38 ms arayla bulanıktan netleşerek aşağıdan yükselir.
+  - Kapanış: içerik 200 ms'de söner, panel aynı dikdörtgene geri katlanır, perde kalkar ve öne çıkan karolar sırayla yerine oturur.
+  - `prefers-reduced-motion`'da animasyon yoktur.
   - Üstte bulanık zeminli çubuk: "N parça · K kategori", kategori hapları (panel içinde ilgili başlığa kayar), kapat düğmesi.
   - Altında kategoriler başlık + sayı ile alt alta; ızgara `auto-fill, minmax(176px, 1fr)`, mobilde 2 sütun.
   - Açıkken sayfa kaydırması kilitlenir, odak kapat düğmesine gider; Escape ya da kapat düğmesi kapatır ve odağı açma düğmesine geri verir.
