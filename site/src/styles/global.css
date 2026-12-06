@@ -13,7 +13,8 @@
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+/* Reserve the scrollbar so locking the page under the parts overlay does not shift it sideways. */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; scrollbar-gutter: stable; }
 body {
   margin: 0;
   background: var(--bg);

@@ -4,16 +4,12 @@ import { line, path, sh } from "../util";
 const dark = (ctx: PartContext, a = -0.3) => ctx.shade(ctx.color, a);
 const crownHighlight = (ctx: PartContext) => sh(line("M180,42 Q200,33 222,42", ctx.shade(ctx.color, 0.3), 2.6));
 
-const SIDEBURN = "M173.5,72 L178,72 L178,88 L174,88Z";
-
 export const side: PartDef = {
   id: "side",
   slot: "hair",
   layers: {
     "hair-front": (ctx) => [
       path("M170,82 Q165,33 200,31 Q235,31 230,80 Q229,62 224,56 Q211,48 196,53 Q185,57 180,65 Q177,72 177,84Z", { fill: ctx.color }),
-      path(SIDEBURN, { fill: ctx.color }),
-      path(mirrorPath(SIDEBURN), { fill: ctx.color }),
       sh(path("M224,56 Q229,62 230,80 Q233,52 220,40Z", { fill: dark(ctx) })),
       sh(line("M180,44 Q199,34 220,40", ctx.shade(ctx.color, 0.3), 2.5)),
     ],
@@ -218,8 +214,6 @@ export const quiff: PartDef = {
   layers: {
     "hair-front": (ctx) => [
       path("M171,80 Q165,42 184,32 Q194,14 216,19 Q238,25 232,50 Q233,64 229,80 Q227,58 214,52 Q200,48 186,52 Q173,58 171,80Z", { fill: ctx.color }),
-      path(SIDEBURN, { fill: ctx.color }),
-      path(mirrorPath(SIDEBURN), { fill: ctx.color }),
       sh(path("M216,19 Q238,25 232,50 Q233,64 229,80 Q227,58 218,50 Q228,34 216,19Z", { fill: dark(ctx) })),
       sh(line("M186,31 Q200,18 220,24", ctx.shade(ctx.color, 0.3), 2.4)),
       sh(line("M184,40 Q200,30 222,34", ctx.shade(ctx.color, -0.2), 1.2, { opacity: 0.6 })),
@@ -253,8 +247,6 @@ export const slickBack: PartDef = {
   layers: {
     "hair-front": (ctx) => [
       path("M171,80 Q166,38 200,32 Q234,38 229,80 Q228,62 221,53 Q200,43 179,53 Q172,62 171,80Z", { fill: ctx.color }),
-      path(SIDEBURN, { fill: ctx.color }),
-      path(mirrorPath(SIDEBURN), { fill: ctx.color }),
       sh(path("M221,53 Q228,62 229,80 Q234,46 216,36Z", { fill: dark(ctx) })),
       sh(line("M181,49 Q200,39 219,49", ctx.shade(ctx.color, -0.25), 1.1, { opacity: 0.7 })),
       sh(line("M176,58 Q200,44 224,58", ctx.shade(ctx.color, -0.25), 1.1, { opacity: 0.55 })),

@@ -9,6 +9,8 @@ export interface CatalogPart {
   id: string;
   label: string;
   isNew: boolean;
+  /** Pastel tile tone, a site token name (sky, peach, ...). */
+  tone: string;
   /** Builds the cropped SVG; `prefix` keeps clipPath ids unique when a part is drawn twice. */
   svg: (prefix: string) => string;
 }
@@ -69,6 +71,7 @@ const part = (slot: string, id: string, label: string, spec: CharacterSpec, crop
   id,
   label,
   isNew: NEW.has(id),
+  tone: "",
   svg: (prefix) => cropped(spec, crop, label, `${prefix}-${slot}-${id}`),
 });
 
@@ -180,9 +183,29 @@ export const categories: Category[] = [
   },
 ];
 
+/**
+ * Tile tones come from a hash of the part, not its position, so tones do not line up in columns
+ * whatever the grid width; a tone equal to the previous tile's is moved on to the next one.
+ */
+const TONES = ["sky", "peach", "sage", "lavender", "butter", "rose"];
+const hash = (text: string) => [...text].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 0x01000193) >>> 0, 0x811c9dc5);
+function assignTones(list: CatalogPart[], salt: string): CatalogPart[] {
+  let prev = -1;
+  let prev2 = -1;
+  return list.map((p) => {
+    let t = hash(`${salt}/${p.slot}/${p.id}`) % TONES.length;
+    while (t === prev || t === prev2) t = (t + 1) % TONES.length;
+    prev2 = prev;
+    prev = t;
+    return { ...p, tone: TONES[t]! };
+  });
+}
+for (const c of categories) c.parts = assignTones(c.parts, c.id);
+
 export const allParts = categories.flatMap((c) => c.parts);
 
-/** The parts shown before the section is expanded: mostly the newest. */
-export const featured = ["curlyHalfBun", "afro", "cropTop", "tshirt", "sweatpants", "boots", "sunglasses", "coffee"].map(
-  (id) => allParts.find((p) => p.id === id)!,
+/** The parts shown before the section is expanded: one of each kind, chosen by hand. */
+export const featured = assignTones(
+  ["curlyHalfBun", "suitJacket", "blazer", "jeans", "pencilSkirt", "heels", "roundGlasses", "microphone"].map((id) => allParts.find((p) => p.id === id)!),
+  "featured",
 );

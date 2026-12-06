@@ -97,6 +97,16 @@ describe("second wardrobe batch", () => {
     }
   });
 
+  test("short men's styles draw no loose block beside the eyes: every hair shape starts at the hairline", () => {
+    for (const style of ["side", "short", "quiff", "slickBack", "buzz"]) {
+      const front = toSvgString(layer(compose(baseSpec("male", { hair: style })), "hair-front"));
+      for (const [, d] of front.matchAll(/<path d="([^"]+)" fill="#2e211a"/g)) {
+        const top = Math.min(...samplePath(d!).map(([, y]) => y));
+        expect(top, `${style}: ${d}`).toBeLessThan(60);
+      }
+    }
+  });
+
   test("loafers default to brown and take an outfit colour", () => {
     const plain = toSvgString(layer(compose(withOutfit("male", { slot: "feet", id: "loafers" })), "shoes"));
     expect(plain).toContain('fill="#6b3f24"');

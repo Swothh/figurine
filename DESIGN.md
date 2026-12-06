@@ -208,14 +208,14 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 
 ### Parça galerisi
 - Karolar tüm figürü değil, yalnızca parçanın oturduğu bölgeyi gösterir: SVG'nin `viewBox`'ı parçanın yerine kırpılır (saç → baş, sakal/gözlük/küpe → yüz, üst giyim → gövde, alt giyim → bacaklar, ayakkabı → ayaklar, eşyalar → el). Katalog `site/src/lib/parts-catalog.ts`'de; her parça için sade bir vitrin figürü ve kırpma kutusu tanımlar.
-- Kapalı halde 8 öne çıkan karo (çoğu yeni parça), doğrudan sayfa zemininde; kart içinde kart yok. 4 sütun (860 px altında 3, 600 px altında 2).
-- Karo tek yüzeydir: sırayla pastel ton (sky, peach, sage, lavender, butter, rose), 28 px köşe. Üstte kırpılmış figür, altında ince bir ayırıcıyla Türkçe ad (600) ve düz `slot/id` (mono, `--muted`). Yeni parçalarda sağ üstte kırmızı "yeni" hapı.
+- Kapalı halde elle seçilmiş 8 öne çıkan karo (her türden biri), doğrudan sayfa zemininde; kart içinde kart yok. Bu karolar tam ekran görünümün dışında durur, açılıp kapanırken yerinden oynamaz. 4 sütun (860 px altında 3, 600 px altında 2).
+- Karo tek yüzeydir: pastel ton (sky, peach, sage, lavender, butter, rose), 28 px köşe. Ton sıradan değil parçanın kimliğinin özetinden seçilir, böylece hangi sütun sayısında olursa olsun tonlar alt alta dizilmez; önceki iki karoyla aynı ton gelirse bir sonrakine geçilir. Üstte kırpılmış figür, altında ince bir ayırıcıyla Türkçe ad (600) ve düz `slot/id` (mono, `--muted`). Yeni parçalarda sağ üstte kırmızı "yeni" hapı.
 - Figüre ince bir mürekkep kontürü (`drop-shadow` 0.6 px) verilir; beyaz gömlek ve bluz açık zeminlerde kaybolmaz. Kontür kırpma kenarında çizgi bırakmasın diye SVG `overflow: hidden` bir kutudadır.
 - Karoların altında yükseltilmiş (keycap) "Tüm parçaları göster · N" düğmesi.
 - **Tam ekran görünüm:** düğme başka sayfa açmaz; aynı alan `position: fixed` olup ekranı kaplar.
-  - Açılış: düğme kendisi büyür. Sayfa bulanıklaşıp kararırken (`--ink` %42) düğmenin üstünde aynı hap şeklinde beyaz bir yüzey belirir, önce hafifçe şişer, sonra `clip-path: inset(...)` ile köşeleri düzleşerek tam ekrana açılır (820 ms). Üst çubuk yukarıdan iner, ekrandaki başlık ve karolar 36 ms arayla bulanıktan netleşerek aşağıdan yükselir.
-  - Panel `fixed` olunca akıştan çıkar; düğme yerinden kaymasın diye kap `align-content: end` alır.
-  - Kapanış: içerik söner, panel düğmenin hap şekline geri küçülür ve şeffaflaşarak düğmeyi açığa çıkarır; perde kalkar, öne çıkan karolar sırayla yerine oturur.
+  - Açılış: düğme kendisi büyür. Sayfa bulanıklaşıp kararırken (`--ink` %42) düğmenin tam üstünde aynı hap şeklinde bir yüzey şeffaftan beyaza dolar, hafifçe şişer, sonra `clip-path: inset(...)` ile köşeleri düzleşerek tam ekrana açılır (760 ms). Üst çubuk yukarıdan iner; başlıklar ve karolar 34 ms arayla (en fazla 14 adım) bulanıktan netleşerek aşağıdan yükselir.
+  - Kapanış: içerik söner, panel düğmenin hap şekline geri küçülür ve şeffaflaşarak düğmeyi açığa çıkarır; perde aynı anda kalkar.
+  - Hap kutusu panelin kendi ölçüsüne göre hesaplanır; sayfa `scrollbar-gutter: stable` kullanır, kaydırma kilitlenince sayfa yana kaymaz.
   - `prefers-reduced-motion`'da animasyon yoktur.
   - Üstte bulanık zeminli çubuk: "N parça · K kategori", kategori hapları (panel içinde ilgili başlığa kayar), kapat düğmesi.
   - Altında kategoriler başlık + sayı ile alt alta; ızgara `auto-fill, minmax(176px, 1fr)`, mobilde 2 sütun.

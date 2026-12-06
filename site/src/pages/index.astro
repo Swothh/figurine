@@ -224,37 +224,37 @@ const png = await rasterize(sheet, 1000, 290);`;
       <p>Her karo yalnızca parçanın oturduğu yeri gösterir. Kendi parçanızı <code>registerPart</code> ile ekleyin.</p>
     </header>
     <div class="parts" data-parts>
-      <div class="parts-scrim" data-parts-scrim aria-hidden="true"></div>
-      <div class="parts-panel" data-parts-panel role="region" aria-label="Tüm parçalar">
+      <div class="p-grid p-featured">
+        {featured.map((p) => (
+          <figure class="p-tile" style={`--tone: var(--${p.tone})`}>
+            <div class="p-art" set:html={p.svg("f")} />
+            <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
+            {p.isNew && <i class="p-new">yeni</i>}
+          </figure>
+        ))}
+      </div>
+      <div class="parts-scrim" data-parts-scrim aria-hidden="true" hidden></div>
+      <div class="parts-panel" data-parts-panel role="dialog" aria-modal="true" aria-label="Tüm parçalar" hidden>
         <div class="parts-bar">
           <div class="parts-title">
             <strong>{allParts.length} parça</strong>
             <span>{categories.length} kategori</span>
           </div>
-          <nav class="parts-cats" aria-label="Kategoriler" data-parts-full hidden>
+          <nav class="parts-cats" aria-label="Kategoriler">
             {categories.map((c) => <a href={`#k-${c.id}`}>{c.title}</a>)}
           </nav>
-          <button type="button" class="parts-close" data-parts-close aria-label="Kapat" data-parts-full hidden>
+          <button type="button" class="parts-close" data-parts-close aria-label="Kapat">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
         </div>
         <div class="parts-scroll" data-parts-scroll>
-          <div class="p-grid p-featured" data-parts-preview>
-            {featured.map((p) => (
-              <figure class="p-tile">
-                <div class="p-art" set:html={p.svg("f")} />
-                <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
-                {p.isNew && <i class="p-new">yeni</i>}
-              </figure>
-            ))}
-          </div>
-          <div class="p-all" data-parts-full hidden>
+          <div class="p-all">
             {categories.map((c) => (
               <section class="p-cat" id={`k-${c.id}`}>
                 <h3>{c.title} <span>{c.parts.length}</span></h3>
                 <div class="p-grid">
                   {c.parts.map((p) => (
-                    <figure class="p-tile">
+                    <figure class="p-tile" style={`--tone: var(--${p.tone})`}>
                       <div class="p-art" set:html={p.svg("a")} />
                       <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
                       {p.isNew && <i class="p-new">yeni</i>}
@@ -290,104 +290,101 @@ const png = await rasterize(sheet, 1000, 290);`;
     const openBtn = parts.querySelector<HTMLButtonElement>("[data-parts-open]")!;
     const closeBtn = parts.querySelector<HTMLButtonElement>("[data-parts-close]")!;
     const scroller = parts.querySelector<HTMLElement>("[data-parts-scroll]")!;
+    const bar = panel.querySelector<HTMLElement>(".parts-bar")!;
     const scrim = parts.querySelector<HTMLElement>("[data-parts-scrim]")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let busy = false;
     const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
-    const EASE_IN = "cubic-bezier(0.5, 0, 0.75, 0)";
-    // The panel unfolds from the gallery's own rectangle on the page, so the section itself
-    // seems to grow into the screen; then the bar drops in and the tiles rise in a wave.
-    const rectInset = (r: { top: number; right: number; bottom: number; left: number }, round: number) =>
-      `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${round}px)`;
-    const full = "inset(0px 0px 0px 0px round 0px)";
-    const setFull = (on: boolean) => {
-      parts.querySelectorAll<HTMLElement>("[data-parts-full]").forEach((el) => (el.hidden = !on));
-      parts.querySelector<HTMLElement>("[data-parts-preview]")!.hidden = on;
+    let state: "closed" | "opening" | "open" | "closing" = "closed";
+    let running: Animation[] = [];
+
+    // The overlay grows out of the button: it starts as the pill, swells a little, then opens to
+    // the full screen. The featured tiles stay on the page underneath, so nothing jumps.
+    // Insets are measured against the panel's own box (the viewport minus any scrollbar gutter).
+    const pill = (r: DOMRect, grow = 0) => {
+      const { width: w, height: h } = panel.getBoundingClientRect();
+      return `inset(${r.top - grow}px ${w - r.right - grow}px ${h - r.bottom - grow}px ${r.left - grow}px round ${r.height / 2 + grow}px)`;
     };
-    setFull(false);
-    /** Tiles and headings that are on screen right after opening, in reading order. */
-    const visibleItems = () => {
-      const limit = scroller.clientHeight + 40;
-      const top = scroller.getBoundingClientRect().top;
-      return [...scroller.querySelectorAll<HTMLElement>(".p-all h3, .p-all .p-tile")].filter((el) => el.getBoundingClientRect().top - top < limit);
-    };
+    const FULL = "inset(0px 0px 0px 0px round 0px)";
+    const stopAll = () => { running.forEach((a) => a.cancel()); running = []; };
+    const track = (a: Animation) => (running.push(a), a);
+    /** Every heading and tile: those off screen still start hidden, or a half-visible row would show inside the pill. */
+    const items = () => [...scroller.querySelectorAll<HTMLElement>(".p-all h3, .p-all .p-tile")];
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
-    function open() {
-      if (busy || parts!.classList.contains("is-open")) return;
-      // The panel grows out of the button itself: it starts as the pill and swells to the screen.
+
+    async function open() {
+      if (state !== "closed") return;
+      state = "opening";
       const b = openBtn.getBoundingClientRect();
-      const from = rectInset(b, b.height / 2);
-      parts!.style.minHeight = `${parts!.offsetHeight}px`;
-      setFull(true);
-      parts!.classList.add("is-open");
+      panel.hidden = false;
+      scrim.hidden = false;
+      scroller.scrollTop = 0;
       document.documentElement.classList.add("parts-lock");
       openBtn.setAttribute("aria-expanded", "true");
-      panel.setAttribute("aria-modal", "true");
-      panel.setAttribute("role", "dialog");
-      scroller.scrollTop = 0;
       document.addEventListener("keydown", onKey);
       closeBtn.focus({ preventScroll: true });
-      if (reduce.matches) return;
-      busy = true;
-      scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "linear" });
-      const grow = panel.animate(
-        [
-          { clipPath: from, backgroundColor: "rgb(255 255 255 / 0)" },
-          { clipPath: rectInset({ top: b.top - 24, right: b.right + 24, bottom: b.bottom + 24, left: b.left - 24 }, b.height / 2 + 24), backgroundColor: "#ffffff", offset: 0.14 },
-          { clipPath: full, backgroundColor: getComputedStyle(panel).backgroundColor },
-        ],
-        { duration: 820, easing: "cubic-bezier(0.65, 0, 0.2, 1)" },
-      );
-      panel.querySelector(".parts-bar")!.animate(
-        [{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }],
-        { duration: 500, delay: 380, easing: EASE_OUT, fill: "backwards" },
-      );
-      visibleItems().forEach((el, i) =>
-        el.animate(
-          [{ opacity: 0, transform: "translateY(26px) scale(0.96)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
-          { duration: 620, delay: 420 + Math.min(i, 14) * 36, easing: EASE_OUT, fill: "backwards" },
-        ),
-      );
-      grow.finished.finally(() => (busy = false));
+      if (!reduce.matches) {
+        const bg = getComputedStyle(panel).backgroundColor;
+        track(scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" }));
+        const grow = track(
+          panel.animate(
+            [
+              { clipPath: pill(b), backgroundColor: "rgb(255 255 255 / 0)" },
+              { clipPath: pill(b, 14), backgroundColor: "#ffffff", offset: 0.18, easing: "cubic-bezier(0.5, 0, 0.2, 1)" },
+              { clipPath: FULL, backgroundColor: bg },
+            ],
+            { duration: 760, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
+          ),
+        );
+        track(bar.animate([{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 380, easing: EASE_OUT, fill: "backwards" }));
+        items().forEach((el, i) =>
+          track(
+            el.animate(
+              [{ opacity: 0, transform: "translateY(24px) scale(0.96)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+              { duration: 600, delay: 420 + Math.min(i, 14) * 34, easing: EASE_OUT, fill: "backwards" },
+            ),
+          ),
+        );
+        try { await grow.finished; } catch { return; } // cancelled by a close
+      }
+      state = "open";
     }
+
     async function close() {
-      if (busy || !parts!.classList.contains("is-open")) return;
+      if (state === "closed" || state === "closing") return;
+      state = "closing";
+      stopAll();
       document.removeEventListener("keydown", onKey);
-      const finish = () => {
-        parts!.classList.remove("is-open");
-        document.documentElement.classList.remove("parts-lock");
-        panel.removeAttribute("aria-modal");
-        panel.setAttribute("role", "region");
-        setFull(false);
-        parts!.style.minHeight = "";
-        openBtn.setAttribute("aria-expanded", "false");
-        openBtn.focus({ preventScroll: true });
-      };
-      if (reduce.matches) return finish();
-      busy = true;
-      const content = [panel.querySelector<HTMLElement>(".parts-bar")!, scroller];
-      const fade = content.map((el) => el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.985)" }], { duration: 200, easing: EASE_IN, fill: "forwards" }));
-      scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 570, easing: "linear", fill: "forwards" }).finished.then((a) => a.cancel());
       const b = openBtn.getBoundingClientRect();
-      await panel.animate(
-        [
-          { clipPath: full, backgroundColor: getComputedStyle(panel).backgroundColor },
-          { clipPath: rectInset(b, b.height / 2), backgroundColor: "#ffffff", offset: 0.86 },
-          { clipPath: rectInset(b, b.height / 2), backgroundColor: "rgb(255 255 255 / 0)" },
-        ],
-        { duration: 560, delay: 90, easing: "cubic-bezier(0.7, 0, 0.25, 1)" },
-      ).finished;
-      finish();
-      fade.forEach((a) => a.cancel());
-      // The featured tiles settle back in where the panel folded down.
-      parts!.querySelectorAll<HTMLElement>("[data-parts-preview] .p-tile").forEach((el, i) =>
-        el.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: i * 30, easing: EASE_OUT, fill: "backwards" }),
-      );
-      busy = false;
+      if (!reduce.matches) {
+        const bg = getComputedStyle(panel).backgroundColor;
+        const fade = { duration: 180, easing: "ease-in", fill: "forwards" as const };
+        track(bar.animate([{ opacity: 1 }, { opacity: 0 }], fade));
+        track(scroller.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.985)" }], fade));
+        track(scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, delay: 80, easing: "ease-in", fill: "forwards" }));
+        const shrink = track(
+          panel.animate(
+            [
+              { clipPath: FULL, backgroundColor: bg },
+              { clipPath: pill(b), backgroundColor: "#ffffff", offset: 0.82 },
+              { clipPath: pill(b), backgroundColor: "rgb(255 255 255 / 0)" },
+            ],
+            { duration: 600, delay: 60, easing: "cubic-bezier(0.6, 0, 0.3, 1)", fill: "forwards" },
+          ),
+        );
+        try { await shrink.finished; } catch { return; }
+      }
+      panel.hidden = true;
+      scrim.hidden = true;
+      stopAll();
+      document.documentElement.classList.remove("parts-lock");
+      openBtn.setAttribute("aria-expanded", "false");
+      openBtn.focus({ preventScroll: true });
+      state = "closed";
     }
+
     openBtn.addEventListener("click", open);
     closeBtn.addEventListener("click", close);
-    parts.querySelectorAll<HTMLAnchorElement>(".parts-cats a").forEach((a) =>
+    panel.querySelectorAll<HTMLAnchorElement>(".parts-cats a").forEach((a) =>
       a.addEventListener("click", (e) => {
         e.preventDefault();
         const target = scroller.querySelector<HTMLElement>(a.getAttribute("href")!);
@@ -514,21 +511,13 @@ const png = await rasterize(sheet, 1000, 290);`;
   .extra p { font-size: 0.95rem; margin-bottom: 6px; }
 
   /* Gallery */
-  /* Parts: cropped previews; the panel grows into a fixed full-screen view in place. */
+  /* Parts: cropped previews on the page; the full list is a fixed overlay that grows out of the button. */
   .parts { position: relative; display: grid; gap: 16px; justify-items: center; }
-  .parts-panel { width: 100%; display: grid; }
-  .parts-bar { display: none; }
+  .parts > .p-featured { width: 100%; }
   .parts [hidden] { display: none !important; }
-  .parts-scrim { display: none; position: fixed; inset: 0; z-index: 99; background: rgb(27 33 48 / 0.42); backdrop-filter: blur(3px); }
-  .parts.is-open .parts-scrim { display: block; }
+  .parts-scrim { position: fixed; inset: 0; z-index: 99; background: rgb(27 33 48 / 0.42); backdrop-filter: blur(3px); }
   .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .p-tile { --tone: var(--cream); position: relative; margin: 0; background: var(--tone); border-radius: var(--radius-lg); overflow: hidden; display: grid; min-width: 0; transition: transform 260ms var(--ease), background-color 260ms var(--ease); }
-  .p-grid > .p-tile:nth-child(6n + 1) { --tone: var(--sky); }
-  .p-grid > .p-tile:nth-child(6n + 2) { --tone: var(--peach); }
-  .p-grid > .p-tile:nth-child(6n + 3) { --tone: var(--sage); }
-  .p-grid > .p-tile:nth-child(6n + 4) { --tone: var(--lavender); }
-  .p-grid > .p-tile:nth-child(6n + 5) { --tone: var(--butter); }
-  .p-grid > .p-tile:nth-child(6n + 6) { --tone: var(--rose); }
   .p-tile:hover { transform: translateY(-3px); background: color-mix(in oklab, var(--tone) 94%, var(--ink)); }
   /* The crop cuts the figure at the tile edge, so the art box clips the outline filter there. */
   .p-art { overflow: hidden; }
@@ -543,11 +532,9 @@ const png = await rasterize(sheet, 1000, 290);`;
   .parts-open:active { transform: translateY(1px); border-bottom-width: 2px; }
   .parts-open span { font: 600 0.75rem var(--font-mono); background: var(--cream); padding: 3px 8px; border-radius: 999px; }
 
-  /* The panel leaves the flow when fixed; the button stays where it was, at the bottom. */
-  .parts.is-open { align-content: end; }
-  .parts.is-open .parts-panel { position: fixed; inset: 0; width: auto; grid-template-columns: minmax(0, 1fr); z-index: 100; grid-template-rows: auto 1fr; background: var(--bg); box-shadow: 0 30px 80px rgb(27 33 48 / 0.25); }
-  .parts.is-open .parts-bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #1b213014; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
-  .parts.is-open .parts-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(16px, 4vw, 40px) 64px; }
+  .parts-panel { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: var(--bg); }
+  .parts-bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #1b213014; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
+  .parts-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(16px, 4vw, 40px) 64px; }
   .parts-title { display: grid; line-height: 1.2; flex: none; }
   .parts-title strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.25rem; color: var(--ink); }
   .parts-title span { font: 500 0.75rem var(--font-mono); color: var(--muted); }
