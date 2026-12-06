@@ -1,0 +1,18 @@
+{
+  "name": "figurine-monorepo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/each.mjs build",
+    "test": "vitest run",
+    "typecheck": "node scripts/each.mjs typecheck"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
