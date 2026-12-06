@@ -178,14 +178,6 @@ Z Z Y         Y Z Z
 - Notlar: "7 baş boyunda" (ızgaraya oklu), "gölgeler otomatik" (parça listesinin altında). `aria-hidden`; aynı bilgi metinde de geçer.
 - 1180 px altında spec kartı figürlerin altına iner; 640 px altında ızgara ve notlar gizlenir, sütunlar alt alta dizilir.
 
-### Oyun alanı (playground)
-- Hero'nun hemen altında, `#oyun`. `--cream` zeminli tek kart; ortada 300 px figür.
-- Figürün baş, gövde ve bacak hizasında üç yatay halka var: Saç, Üst, Alt. Her halkada o parçanın diğer seçenekleri, figürün aynı hizasından kesilmiş dilimler olarak iki yana dizilir (her yanda 2). Merkezden uzaklaştıkça küçülür (0.78, 0.58) ve solar; halka dönünce dilimler 0.45 s içinde yer değiştirir.
-- Merkezdeki dilim figürün kendisidir: halkayı çevirmek seçilen parçayı figürün üstüne getirir. Halkanın ortasından geçen kesikli ray, üzerine gelince kırmızılaşır.
-- Döndürme: fare tekerleği ya da trackpad (bir tık bir adım), yana sürükleme (48 px bir adım), yandaki parçaya tıklama, ‹ › düğmeleri, odaktayken ← → tuşları (`role="listbox"`, yatay).
-- Sahnenin altında seçili parçaları gösteren üç çip (Saç, Üst, Alt). Altında kontroller: Vücut, İfade, Eşya grupları; saç rengi ve ten için renk noktaları; Gözlük, Sakal (erkek) veya İnci küpe (kadın); "Karıştır" ve "Spec'i kopyala".
-- Seçenekler `site/src/lib/playground.ts` içinde; her görünüm `lookToSpec()` ile bir spec'e dönüşür.
-
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
 - Üstte h3 ve tek cümlelik açıklama, altta gösterim alanı.
@@ -215,8 +207,14 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 - 860 px altında adımlar tek sütun olur, çizgi gizlenir.
 
 ### Parça galerisi
-- 4 sütun (860 px altında 3, 600 px altında 2).
-- Karolar sırayla pastel tonları alır (sky, peach, sage, lavender, butter, rose), 18 px köşe; altta `slot/id` JetBrains Mono 12 px.
+- Karolar tüm figürü değil, yalnızca parçanın oturduğu bölgeyi gösterir: SVG'nin `viewBox`'ı parçanın yerine kırpılır (saç → baş, sakal/gözlük/küpe → yüz, üst giyim → gövde, alt giyim → bacaklar, ayakkabı → ayaklar, eşyalar → el). Katalog `site/src/lib/parts-catalog.ts`'de; her parça için sade bir vitrin figürü ve kırpma kutusu tanımlar.
+- Kapalı halde `--cream` zeminli, 28 px köşeli bir panelde 8 öne çıkan karo (çoğu yeni parça). 4 sütun (860 px altında 3, 600 px altında 2).
+- Karo: sırayla pastel ton (sky, peach, sage, lavender, butter, rose), 18 px köşe; içinde kare `--on-pastel` sahne, altında Türkçe ad (600) ve `slot/id` kod çipi. Yeni parçalarda sağ üstte kırmızı "yeni" hapı.
+- Panelin altında yükseltilmiş (keycap) "Tüm parçaları göster · N" düğmesi.
+- **Tam ekran görünüm:** düğme başka sayfa açmaz; aynı panel `position: fixed` olup ekranı kaplar. Açılışta `clip-path: inset(...)` panelin sayfadaki dikdörtgeninden tam ekrana 520 ms büyür, kapanışta geri küçülür (`prefers-reduced-motion`'da animasyonsuz).
+  - Üstte bulanık zeminli çubuk: "N parça · K kategori", kategori hapları (panel içinde ilgili başlığa kayar), kapat düğmesi.
+  - Altında kategoriler başlık + sayı ile alt alta; ızgara `auto-fill, minmax(176px, 1fr)`, mobilde 2 sütun.
+  - Açıkken sayfa kaydırması kilitlenir, odak kapat düğmesine gider; Escape ya da kapat düğmesi kapatır ve odağı açma düğmesine geri verir.
 
 ### Footer
 - Kap genişliğinde, `--butter` zeminli, 28 px köşeli kart.
@@ -228,10 +226,8 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 
 | Sayfa | İçerik |
 |---|---|
-| `/` tanıtım | Hero ve sahne → Oyun alanı → Özellikler (Blok A, Blok B) → Kurulum → Parçalar (8 karo) → footer |
+| `/` tanıtım | Hero ve sahne → Özellikler (Blok A, Blok B) → Kurulum → Parçalar (8 karo + tam ekran tüm parçalar) → footer |
 | `/docs/*` | Başlangıç, Spec, Katmanlar, Parça yazmak, Vücut tipleri, Dışa aktarma |
-| `/parcalar` | Tam parça galerisi |
-| `/oyun-alani` | Playground |
 
 ## 10. Ses ve metin
 

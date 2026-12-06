@@ -4,9 +4,9 @@ import Code from "../components/Code.astro";
 import FigureStage from "../components/FigureStage.tsx";
 import ShadingToggle from "../components/ShadingToggle.tsx";
 import SeedGrid from "../components/SeedGrid.tsx";
-import Playground from "../components/Playground.tsx";
 import { Character } from "@figurine/react";
-import { dressingSteps, galleryTiles, newsAnchorFemale, posedMale, poses, spriteFrames } from "../lib/figures";
+import { allParts, categories, featured } from "../lib/parts-catalog";
+import { dressingSteps, newsAnchorFemale, posedMale, poses, spriteFrames } from "../lib/figures";
 import type { CharacterSpec } from "@figurine/core";
 
 const demoSpec: CharacterSpec = {
@@ -71,15 +71,6 @@ const png = await rasterize(sheet, 1000, 290);`;
       </button>
     </div>
     <FigureStage client:load />
-  </section>
-
-  <section id="oyun" class="section container">
-    <header class="head">
-      <span class="eyebrow">Oyun alanı</span>
-      <h2>Kendi karakterini giydir.</h2>
-      <p>Tekerlekleri çevir; ortaya gelen parça figürün üstüne giyilir. Beğendiğin görünümün spec'ini kopyala.</p>
-    </header>
-    <Playground client:visible />
   </section>
 
   <section id="ozellikler" class="section container">
@@ -230,15 +221,54 @@ const png = await rasterize(sheet, 1000, 290);`;
     <header class="head">
       <span class="eyebrow">Parçalar</span>
       <h2>Hazır parça seti.</h2>
-      <p>Saç, sakal, kıyafet, aksesuar ve eldeki eşyalar. Kendi parçanızı <code>registerPart</code> ile ekleyin.</p>
+      <p>Her karo yalnızca parçanın oturduğu yeri gösterir. Kendi parçanızı <code>registerPart</code> ile ekleyin.</p>
     </header>
-    <div class="gallery">
-      {galleryTiles.map((t) => (
-        <figure class="g-tile">
-          <Character spec={t.spec} size={120} title={`Figür, ${t.part} parçasıyla`} />
-          <figcaption>{t.part}</figcaption>
-        </figure>
-      ))}
+    <div class="parts" data-parts>
+      <div class="parts-panel" data-parts-panel role="region" aria-label="Tüm parçalar">
+        <div class="parts-bar">
+          <div class="parts-title">
+            <strong>{allParts.length} parça</strong>
+            <span>{categories.length} kategori</span>
+          </div>
+          <nav class="parts-cats" aria-label="Kategoriler" data-parts-full hidden>
+            {categories.map((c) => <a href={`#k-${c.id}`}>{c.title}</a>)}
+          </nav>
+          <button type="button" class="parts-close" data-parts-close aria-label="Kapat" data-parts-full hidden>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <div class="parts-scroll" data-parts-scroll>
+          <div class="p-grid p-featured" data-parts-preview>
+            {featured.map((p) => (
+              <figure class="p-tile">
+                <Fragment set:html={p.svg("f")} />
+                <figcaption><span>{p.label}</span><code>{p.slot}/{p.id}</code></figcaption>
+                {p.isNew && <i class="p-new">yeni</i>}
+              </figure>
+            ))}
+          </div>
+          <div class="p-all" data-parts-full hidden>
+            {categories.map((c) => (
+              <section class="p-cat" id={`k-${c.id}`}>
+                <h3>{c.title} <span>{c.parts.length}</span></h3>
+                <div class="p-grid">
+                  {c.parts.map((p) => (
+                    <figure class="p-tile">
+                      <Fragment set:html={p.svg("a")} />
+                      <figcaption><span>{p.label}</span><code>{p.slot}/{p.id}</code></figcaption>
+                      {p.isNew && <i class="p-new">yeni</i>}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="parts-open" data-parts-open aria-expanded="false">
+        Tüm parçaları göster <span>{allParts.length}</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
     </div>
   </section>
 </Base>
@@ -253,6 +283,72 @@ const png = await rasterize(sheet, 1000, 290);`;
       }),
     );
   });
+  const parts = document.querySelector<HTMLElement>("[data-parts]");
+  if (parts) {
+    const panel = parts.querySelector<HTMLElement>("[data-parts-panel]")!;
+    const openBtn = parts.querySelector<HTMLButtonElement>("[data-parts-open]")!;
+    const closeBtn = parts.querySelector<HTMLButtonElement>("[data-parts-close]")!;
+    const scroller = parts.querySelector<HTMLElement>("[data-parts-scroll]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let busy = false;
+    // The panel grows out of its own place on the page: clip-path animates from the section's
+    // rectangle to the full viewport, then back again on close.
+    const insetFrom = (r: DOMRect) => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 28px)`;
+    const full = "inset(0px 0px 0px 0px round 0px)";
+    const setFull = (on: boolean) => {
+      parts.querySelectorAll<HTMLElement>("[data-parts-full]").forEach((el) => (el.hidden = !on));
+      parts.querySelector<HTMLElement>("[data-parts-preview]")!.hidden = on;
+    };
+    setFull(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    function open() {
+      if (busy || parts!.classList.contains("is-open")) return;
+      const from = insetFrom(panel.getBoundingClientRect());
+      parts!.style.minHeight = `${parts!.offsetHeight}px`;
+      setFull(true);
+      parts!.classList.add("is-open");
+      document.documentElement.classList.add("parts-lock");
+      openBtn.setAttribute("aria-expanded", "true");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("role", "dialog");
+      scroller.scrollTop = 0;
+      document.addEventListener("keydown", onKey);
+      closeBtn.focus({ preventScroll: true });
+      if (reduce.matches) return;
+      busy = true;
+      panel.animate([{ clipPath: from }, { clipPath: full }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" }).finished.finally(() => (busy = false));
+    }
+    async function close() {
+      if (busy || !parts!.classList.contains("is-open")) return;
+      document.removeEventListener("keydown", onKey);
+      const finish = () => {
+        parts!.classList.remove("is-open");
+        document.documentElement.classList.remove("parts-lock");
+        panel.removeAttribute("aria-modal");
+        panel.setAttribute("role", "region");
+        setFull(false);
+        parts!.style.minHeight = "";
+        openBtn.setAttribute("aria-expanded", "false");
+        openBtn.focus({ preventScroll: true });
+      };
+      if (reduce.matches) return finish();
+      busy = true;
+      const r = parts!.getBoundingClientRect();
+      const to = insetFrom(new DOMRect(r.left, r.top, r.width, r.height - openBtn.offsetHeight - 16));
+      await panel.animate([{ clipPath: full }, { clipPath: to }], { duration: 420, easing: "cubic-bezier(.4,0,.2,1)" }).finished;
+      busy = false;
+      finish();
+    }
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    parts.querySelectorAll<HTMLAnchorElement>(".parts-cats a").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = scroller.querySelector<HTMLElement>(a.getAttribute("href")!);
+        if (target) scroller.scrollTo({ top: target.offsetTop - 8, behavior: reduce.matches ? "auto" : "smooth" });
+      }),
+    );
+  }
   document.querySelectorAll<HTMLButtonElement>("[data-cmd]").forEach((b) => {
     const state = b.querySelector<HTMLElement>("[data-cmd-state]")!;
     b.addEventListener("click", async () => {
@@ -372,23 +468,55 @@ const png = await rasterize(sheet, 1000, 290);`;
   .extra p { font-size: 0.95rem; margin-bottom: 6px; }
 
   /* Gallery */
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .g-tile { --tone: var(--cream); margin: 0; background: var(--tone); border-radius: var(--radius); padding: 18px 10px 14px; display: grid; justify-items: center; gap: 8px; transition: background-color var(--t) var(--ease); }
-  .g-tile:nth-child(6n + 1) { --tone: var(--sky); }
-  .g-tile:nth-child(6n + 2) { --tone: var(--peach); }
-  .g-tile:nth-child(6n + 3) { --tone: var(--sage); }
-  .g-tile:nth-child(6n + 4) { --tone: var(--lavender); }
-  .g-tile:nth-child(6n + 5) { --tone: var(--butter); }
-  .g-tile:nth-child(6n + 6) { --tone: var(--rose); }
-  .g-tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
-  .g-tile figcaption { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+  /* Parts: cropped previews; the panel grows into a fixed full-screen view in place. */
+  .parts { position: relative; display: grid; gap: 16px; justify-items: center; }
+  .parts-panel { width: 100%; background: var(--cream); border-radius: var(--radius-lg); padding: 14px; display: grid; gap: 12px; }
+  .parts-bar { display: none; }
+  .parts [hidden] { display: none !important; }
+  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .p-tile { --tone: var(--bg); position: relative; margin: 0; background: var(--tone); border-radius: var(--radius); padding: 10px 10px 12px; display: grid; gap: 8px; min-width: 0; transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
+  .p-grid > .p-tile:nth-child(6n + 1) { --tone: var(--sky); }
+  .p-grid > .p-tile:nth-child(6n + 2) { --tone: var(--peach); }
+  .p-grid > .p-tile:nth-child(6n + 3) { --tone: var(--sage); }
+  .p-grid > .p-tile:nth-child(6n + 4) { --tone: var(--lavender); }
+  .p-grid > .p-tile:nth-child(6n + 5) { --tone: var(--butter); }
+  .p-grid > .p-tile:nth-child(6n + 6) { --tone: var(--rose); }
+  .p-tile:hover { transform: translateY(-2px); }
+  .p-tile :global(svg) { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--on-pastel); border-radius: 12px; }
+  .p-tile figcaption { display: grid; gap: 2px; padding: 0 4px; min-width: 0; }
+  .p-tile figcaption span { font-weight: 600; font-size: 0.875rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-tile figcaption code { font: 500 0.6875rem var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-new { position: absolute; top: 16px; right: 16px; font: 600 0.625rem/1 var(--font-mono); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 4px 7px; border-radius: 999px; }
+  .parts-open { display: inline-flex; align-items: center; gap: 10px; font: 600 0.9375rem var(--font-sans); color: var(--ink); background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 11px 20px; cursor: pointer; transition: transform var(--t) var(--ease); }
+  .parts-open:hover { transform: translateY(-1px); }
+  .parts-open:active { transform: translateY(1px); border-bottom-width: 2px; }
+  .parts-open span { font: 600 0.75rem var(--font-mono); background: var(--cream); padding: 3px 8px; border-radius: 999px; }
+
+  .parts.is-open .parts-panel { position: fixed; inset: 0; width: auto; grid-template-columns: minmax(0, 1fr); z-index: 100; border-radius: 0; padding: 0; gap: 0; grid-template-rows: auto 1fr; background: var(--bg); }
+  .parts.is-open .parts-bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #1b213014; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
+  .parts.is-open .parts-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(16px, 4vw, 40px) 64px; }
+  .parts.is-open .parts-open { visibility: hidden; }
+  .parts-title { display: grid; line-height: 1.2; flex: none; }
+  .parts-title strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.25rem; color: var(--ink); }
+  .parts-title span { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+  .parts-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .parts-cats a { flex: none; font-size: 0.8125rem; font-weight: 500; color: var(--copy); text-decoration: none; padding: 7px 12px; border-radius: 999px; background: var(--cream); }
+  .parts-cats a:hover { background: var(--cream-2); color: var(--ink); }
+  .parts-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink); background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 12px; cursor: pointer; }
+  .parts-close:active { border-bottom-width: 2px; transform: translateY(1px); }
+  .p-all { display: grid; gap: 36px; max-width: 1180px; margin: 0 auto; }
+  .p-cat { scroll-margin-top: 8px; padding-top: 20px; }
+  .p-cat h3 { margin: 0 0 14px; font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.375rem; color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
+  .p-cat h3 span { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+  .p-all .p-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+  :global(html.parts-lock), :global(html.parts-lock body) { overflow: hidden; }
 
   @media (width <= 860px) {
     .istep { grid-template-columns: 1fr; gap: 14px; }
     .istep:not(:last-child)::before { display: none; }
     .extras { grid-template-columns: 1fr; }
     .bento-a, .bento-b { grid-template-columns: 1fr 1fr; grid-template-areas: "x x" "y y" "z z"; }
-    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .p-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (width <= 600px) {
     .result { grid-template-columns: 1fr; }
@@ -396,7 +524,9 @@ const png = await rasterize(sheet, 1000, 290);`;
     .cmd code { white-space: normal; font-size: 0.75rem; }
     .bento-a, .bento-b { grid-template-columns: 1fr; grid-template-areas: "x" "y" "z"; }
     .split { grid-template-columns: 1fr; }
-    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .p-all .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts-title span { display: none; }
     .poses { flex-wrap: wrap; }
     .strip { max-width: 100%; overflow-x: auto; }
   }

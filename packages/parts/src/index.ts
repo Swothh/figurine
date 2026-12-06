@@ -7,12 +7,14 @@ import { bald } from "./hair/bald";
 import { hairStyles } from "./hair/styles";
 import { accessoryParts } from "./accessories";
 import { itemParts } from "./items";
-import { dressShoes, heels, pencilSkirt, trousers } from "./outfit/bottoms";
+import { aLineSkirt, dressShoes, heels, jeans, pencilSkirt, shorts, sneakers, trousers } from "./outfit/bottoms";
+import { knitTops } from "./outfit/knits";
 import { blazer, suitJacket } from "./outfit/jackets";
 import { blouse, shirt, tie } from "./outfit/shirts";
 
 export const defaultParts: PartDef[] = [bodyBase, ...eyeParts, ...mouthParts, ...facialHairParts, bald, ...hairStyles,
-  suitJacket, blazer, shirt, blouse, tie, trousers, pencilSkirt, dressShoes, heels, ...accessoryParts, ...itemParts];
+  suitJacket, blazer, ...knitTops, shirt, blouse, tie, trousers, jeans, shorts, pencilSkirt, aLineSkirt, dressShoes, heels, sneakers,
+  ...accessoryParts, ...itemParts];
 
 /** Registers the default part set with @figurine/core. Safe to call more than once. */
 export function registerDefaultParts(): void {

@@ -85,4 +85,73 @@ export const bun: PartDef = {
   },
 };
 
-export const hairStyles = [side, short, long, bob, bun];
+/** Pulled back, with the tail hanging behind the right shoulder. */
+export const ponytail: PartDef = {
+  id: "ponytail",
+  slot: "hair",
+  layers: {
+    "hair-back": (ctx) => [
+      path("M212,50 Q248,58 246,108 Q248,150 234,188 Q228,198 222,188 Q232,150 228,110 Q226,80 208,62Z", { fill: ctx.shade(ctx.color, -0.08) }),
+      sh(path("M240,100 Q244,150 232,188 Q228,198 226,190 Q236,150 234,104Z", { fill: "#000", opacity: 0.18 })),
+      el("circle", { cx: 229, cy: 66, r: 5, fill: ctx.shade(ctx.color, -0.45) }),
+    ],
+    "hair-front": (ctx) => [
+      path("M172,80 Q168,34 200,32 Q232,34 228,80 Q226,57 214,50 Q200,45 186,50 Q174,57 172,80Z", { fill: ctx.color }),
+      sh(path("M214,50 Q226,57 228,80 Q232,47 218,37Z", { fill: dark(ctx) })),
+      sh(line("M182,43 Q200,36 218,43", ctx.shade(ctx.color, 0.25), 1.6)),
+    ],
+  },
+};
+
+/** Round curls framing the face: a cloud behind the head and a bumpy hairline. */
+export const curly: PartDef = {
+  id: "curly",
+  slot: "hair",
+  layers: {
+    "hair-back": (ctx) => {
+      const back = ctx.shade(ctx.color, -0.1);
+      return [
+        ...([[200, 50, 34], [170, 62, 22], [230, 62, 22], [164, 88, 18], [236, 88, 18], [168, 110, 14], [232, 110, 14]] as const).map(
+          ([cx, cy, r]) => el("circle", { cx, cy, r, fill: back }),
+        ),
+        sh(el("circle", { cx: 236, cy: 88, r: 18, fill: "#000", opacity: 0.14 })),
+        sh(el("circle", { cx: 232, cy: 110, r: 14, fill: "#000", opacity: 0.14 })),
+      ];
+    },
+    "hair-front": (ctx) => [
+      path("M172,78 Q168,42 200,36 Q232,42 228,78 Q224,62 214,58 Q206,66 198,58 Q190,66 182,60 Q176,66 172,78Z", { fill: ctx.color }),
+      ...([[181, 52, 9], [198, 47, 10], [216, 52, 9]] as const).map(([cx, cy, r]) => el("circle", { cx, cy, r, fill: ctx.color })),
+      sh(el("circle", { cx: 216, cy: 52, r: 9, fill: "#000", opacity: 0.12 })),
+      sh(line("M188,44 Q196,40 204,42", ctx.shade(ctx.color, 0.3), 1.8)),
+    ],
+  },
+};
+
+/** Clipped close to the scalp; the head shape shows through. */
+export const buzz: PartDef = {
+  id: "buzz",
+  slot: "hair",
+  layers: {
+    "hair-front": (ctx) => [
+      path("M173,74 Q172,41 200,40 Q228,41 227,74 Q224,57 200,53 Q176,57 173,74Z", { fill: ctx.color, opacity: 0.88 }),
+      sh(path("M214,46 Q226,52 227,74 Q224,57 212,52Z", { fill: "#000", opacity: 0.16 })),
+    ],
+  },
+};
+
+/** Short crop with a fringe swept to one side. */
+export const pixie: PartDef = {
+  id: "pixie",
+  slot: "hair",
+  layers: {
+    "hair-back": (ctx) => path("M170,70 Q168,98 176,104 L224,104 Q232,98 230,70Z", { fill: ctx.shade(ctx.color, -0.14) }),
+    "hair-front": (ctx) => [
+      path("M171,86 Q166,34 200,32 Q234,34 229,84 Q228,64 222,56 Q206,70 182,64 Q176,70 174,88Z", { fill: ctx.color }),
+      path("M176,64 Q194,44 226,56 Q206,54 184,70Z", { fill: ctx.shade(ctx.color, 0.08) }),
+      sh(path("M222,56 Q228,64 229,84 Q234,50 220,38Z", { fill: dark(ctx) })),
+      crownHighlight(ctx),
+    ],
+  },
+};
+
+export const hairStyles = [side, short, long, bob, bun, ponytail, curly, buzz, pixie];
