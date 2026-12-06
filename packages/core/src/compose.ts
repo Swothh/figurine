@@ -2,29 +2,13 @@ import { armClips, drawArm, type CuffHook } from "./arm";
 import { getBodyType } from "./body/bodyTypes";
 import { shade } from "./color";
 import { getPart, type LayerOutput, type PartContext, type PartDef } from "./registry";
+import { InvalidSpecError } from "./errors";
+import { DEFAULT_LAYER_ORDER } from "./layers";
 import { el, type RenderNode } from "./render/node";
+import { validateSpec } from "./validate";
 import type { CharacterSpec, Hex, LayerId, OutfitItem } from "./types";
 
-export const DEFAULT_LAYER_ORDER: LayerId[] = [
-  "ground",
-  "hair-back",
-  "legs",
-  "bottom",
-  "shoes",
-  "neck",
-  "torso",
-  "torso-inner",
-  "torso-outer",
-  "arm-left",
-  "ears",
-  "head",
-  "face-skin",
-  "face",
-  "earrings",
-  "hair-front",
-  "headwear",
-  "arm-right",
-];
+export { DEFAULT_LAYER_ORDER };
 
 export interface ComposeOptions {
   /** Prefix for clipPath ids; give each character on a page its own. */
@@ -92,6 +76,8 @@ function referencedIds(nodes: RenderNode[], into = new Set<string>()): Set<strin
 
 /** Turns a character spec into an SVG render tree. */
 export function compose(spec: CharacterSpec, opts: ComposeOptions = {}): RenderNode {
+  const checked = validateSpec(spec);
+  if (!checked.ok) throw new InvalidSpecError(checked.errors);
   const prefix = opts.idPrefix ?? "fig";
   const shading = opts.shading ?? true;
   const body = getBodyType(spec.body.type);

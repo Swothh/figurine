@@ -18,3 +18,7 @@ export const defaultParts: PartDef[] = [bodyBase, ...eyeParts, ...mouthParts, ..
 export function registerDefaultParts(): void {
   for (const part of defaultParts) registerPart(part);
 }
+
+export { newsAnchorMale, newsAnchorFemale } from "./presets";
+export { generateCharacter } from "./generate";
+export type { GenerateOptions } from "./generate";

@@ -7,3 +7,10 @@ export class PartNotFoundError extends Error {
     this.name = "PartNotFoundError";
   }
 }
+
+export class InvalidSpecError extends Error {
+  constructor(public readonly errors: { path: string; message: string }[]) {
+    super(`Invalid character spec: ${errors.map((e) => `${e.path} ${e.message}`).join("; ")}`);
+    this.name = "InvalidSpecError";
+  }
+}
