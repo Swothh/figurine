@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "paths": {
+      "@figurine/core": ["../packages/core/src/index.ts"],
+      "@figurine/parts": ["../packages/parts/src/index.ts"],
+      "@figurine/react": ["../packages/react/src/index.ts"]
+    }
+  },
+  "include": ["src", ".astro/types.d.ts"]
+}

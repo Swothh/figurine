@@ -20,6 +20,19 @@
         "assets/logo"
       ],
       "port": 6070
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/astro/bin/astro.mjs",
+        "dev",
+        "--root",
+        "site",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
     }
   ]
 }

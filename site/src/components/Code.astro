@@ -1,0 +1,25 @@
+---
+import { Code as Shiki } from "astro:components";
+interface Props { code: string; lang?: "ts" | "tsx" | "bash" | "json" }
+const { code, lang = "tsx" } = Astro.props;
+---
+<div class="code">
+  <Shiki code={code} lang={lang} theme="css-variables" />
+  <button class="pill copy" type="button" data-copy={code}>Kopyala</button>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      b.textContent = "Kopyalandı";
+      setTimeout(() => (b.textContent = "Kopyala"), 1400);
+    }),
+  );
+</script>
+<style>
+  .code { position: relative; }
+  .code :global(pre) { margin: 0; background: var(--surface) !important; border-radius: var(--radius-sm); padding: 16px 18px; font-size: 0.8125rem; line-height: 1.65; overflow-x: auto; }
+  .code { --astro-code-foreground: var(--copy); --astro-code-background: var(--surface); --astro-code-token-keyword: var(--ink); --astro-code-token-string: var(--accent-ink); --astro-code-token-string-expression: var(--accent-ink); --astro-code-token-comment: var(--muted); --astro-code-token-constant: var(--ink); --astro-code-token-function: var(--ink); --astro-code-token-parameter: var(--copy); --astro-code-token-punctuation: var(--muted); --astro-code-token-link: var(--accent-ink); }
+  .copy { position: absolute; top: 10px; right: 10px; opacity: 0; background: var(--paper); }
+  .code:hover .copy, .copy:focus-visible { opacity: 1; }
+</style>

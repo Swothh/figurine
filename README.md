@@ -24,6 +24,7 @@ pnpm test            # vitest, tüm paketler
 pnpm typecheck
 pnpm build
 pnpm storybook       # http://localhost:6006
+pnpm site:dev        # docs ve tanıtım sitesi, http://localhost:4321
 ```
 
 Windows'ta uzun yol sorunları yüzünden `pnpm-workspace.yaml` içinde `nodeLinker: hoisted` var ve paket betikleri `pnpm -r` yerine `scripts/each.mjs` ile çalışıyor.

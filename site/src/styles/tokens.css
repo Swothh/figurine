@@ -1,0 +1,49 @@
+/* Single source for the site's design tokens. Keep in step with DESIGN.md §2–6. */
+:root {
+  color-scheme: light;
+  --paper: #f7f5f0;
+  --surface: #eeece6;
+  --surface-hover: #e9e6df;
+  --ink: #1f2330;
+  --copy: #45464d;
+  --muted: #68686f;
+  --faint: #a6a49e;
+  --accent: #c8323f;
+  --accent-ink: #b02a37;
+  --brand-navy: #2b3446;
+  --brand-cream: #f3ede1;
+  --line: #1f23301a;
+  --soft-line: #1f233012;
+  --chip: #f7f5f0b8;
+  --watermark: #e4e0d8;
+  --mobile-header: #f7f5f0e6;
+
+  --radius: 22px;
+  --radius-sm: 14px;
+  --column: 714px;
+  --wide: 960px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t: 0.2s;
+
+  --font-sans: "Manrope Variable", Manrope, system-ui, sans-serif;
+  --font-hand: "Gochi Hand", cursive;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111319;
+  --surface: #1a1d26;
+  --surface-hover: #222633;
+  --ink: #f2efe8;
+  --copy: #c9c6bf;
+  --muted: #a29f99;
+  --faint: #6f6d6a;
+  --accent: #ff6b77;
+  --accent-ink: #ff6b77;
+  --line: #ffffff17;
+  --soft-line: #ffffff12;
+  --chip: #111319b3;
+  --watermark: #222633;
+  --mobile-header: #111319e6;
+}

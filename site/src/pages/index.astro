@@ -1,0 +1,178 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import Code from "../components/Code.astro";
+import FigureStage from "../components/FigureStage.tsx";
+import { Character } from "@figurine/react";
+import { dressingSteps, galleryTiles, newsAnchorFemale } from "../lib/figures";
+
+const install = `pnpm add @figurine/react @figurine/parts`;
+const usage = `import { Character } from "@figurine/react";
+import { registerDefaultParts, newsAnchorFemale } from "@figurine/parts";
+
+registerDefaultParts(); // uygulama açılışında bir kez
+
+export function Studio() {
+  return <Character spec={newsAnchorFemale} size={240} title="Haber sunucusu" />;
+}`;
+const spec = `{
+  body: { type: "female", skin: "#eac09a" },
+  hair: { style: "bun", color: "#2e211a" },
+  outfit: [
+    { slot: "top", id: "blazer", color: "#a3202f" },
+    { slot: "bottom", id: "pencilSkirt", color: "#a3202f" },
+  ],
+  hands: { right: "microphone" },
+}`;
+
+const exportsList = [
+  ["toSvgString", "Render ağacını SVG metnine çevirir; sunucuda, Node'da, her yerde.", "@figurine/core"],
+  ["spriteSheetSvg", "Aynı karakteri birçok pozda tek bir sprite sheet'e dizer.", "@figurine/export"],
+  ["rasterize", "SVG'yi tarayıcıda PNG'ye çevirir; PixiJS ve Phaser dokusu için.", "@figurine/export"],
+];
+---
+<Base title="figurine — veriden 2D insan figürleri" description="Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri çizen TypeScript kütüphanesi.">
+  <section id="genel" class="hero">
+    <header class="top" data-hero-logo>
+      <Logo id="hero" height={40} />
+      <a class="pill" href="#kurulum">Kurulum <span aria-hidden="true">↓</span></a>
+    </header>
+    <h1>Karakterleri veriden çiz.</h1>
+    <p class="lead">Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri. Bir JSON nesnesi, bir React bileşeni.</p>
+    <FigureStage client:load />
+  </section>
+
+  <section id="kavramlar">
+    <h2 class="label">Kavramlar</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Karakter bir veri nesnesi</h3>
+        <p>Çizim tamamen <code>CharacterSpec</code>'ten türetilir. Kaydedin, ağdan gönderin, seed ile yeniden üretin.</p>
+        <Code code={spec} lang="ts" />
+      </article>
+      <article class="card">
+        <h3>Katman katman giydirme</h3>
+        <p>Her parça kendi katmanına çizilir; gövde, gömlek, ceket ve yaka doğru sırada üst üste biner.</p>
+        <div class="steps">
+          {dressingSteps.map((s) => (
+            <figure>
+              <Character spec={s.spec} size={96} title={`Figür, ${s.label}`} />
+              <figcaption class="chip">{s.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </article>
+      <article class="card">
+        <h3>Gölgeler otomatik</h3>
+        <p>Işık sol üstten gelir; gölge tonları ana renkten türetilir ve parçanın şekline kırpılır. <code>shading={"{false}"}</code> hepsini kaldırır.</p>
+        <div class="steps two">
+          <figure>
+            <Character spec={newsAnchorFemale} size={110} shading={false} title="Gölgesiz figür" />
+            <figcaption class="chip">shading: false</figcaption>
+          </figure>
+          <figure>
+            <Character spec={newsAnchorFemale} size={110} title="Gölgeli figür" />
+            <figcaption class="chip">varsayılan</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="kurulum">
+    <h2 class="label">Kurulum</h2>
+    <div class="stack">
+      <Code code={install} lang="bash" />
+      <Code code={usage} lang="tsx" />
+      <p class="note-text">React olmadan da çalışır: <code>toSvgString(compose(spec))</code> düz SVG metni verir.</p>
+    </div>
+  </section>
+
+  <section id="parcalar" class="wide">
+    <h2 class="label">Parçalar</h2>
+    <div class="gallery">
+      {galleryTiles.map((t) => (
+        <figure class="tile">
+          <Character spec={t.spec} size={120} title={`Figür, ${t.part} parçasıyla`} />
+          <figcaption>{t.part}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="disa-aktarma">
+    <h2 class="label">Dışa aktarma</h2>
+    <ul class="rows">
+      {exportsList.map(([name, text, pkg], i) => (
+        <li class="row">
+          <span class="num">0{i + 1}</span>
+          <span class="body"><h3><code>{name}</code></h3><span class="desc">{text}</span></span>
+          <span class="meta">{pkg}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  section { padding-top: 116px; }
+  .hero { padding-top: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 92px; }
+  h1 { font-size: 3.2rem; line-height: 1.08; font-weight: 520; letter-spacing: -0.055em; }
+  .lead { margin-top: 14px; font-size: 1.984rem; line-height: 1.35; font-weight: 480; letter-spacing: -0.04em; color: var(--copy); max-width: 30ch; }
+  h2.label { margin-bottom: 20px; }
+  h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 650; letter-spacing: -0.02em; }
+
+  .cards { display: grid; gap: 14px; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 26px 28px 28px; display: grid; gap: 12px; transition: background-color var(--t) var(--ease); }
+  .card > p { max-width: 52ch; }
+  .card :global(:not(pre) > code) { background: var(--paper); }
+  .card :global(.code pre) { background: var(--paper) !important; }
+  .steps { display: flex; gap: 18px; align-items: flex-end; margin-top: 6px; }
+  .steps figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+
+  .stack { display: grid; gap: 12px; }
+  .note-text { font-size: 0.875rem; color: var(--muted); }
+
+  .wide { width: min(var(--wide), calc(100vw - 200px)); }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { margin: 0; background: var(--surface); border-radius: var(--radius-sm); padding: 14px 10px 12px; display: grid; justify-items: center; gap: 8px; }
+  .tile figcaption { font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); }
+
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 32px 1fr auto; gap: 14px; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); transition: padding var(--t) var(--ease); }
+  .row:hover { padding-left: 8px; }
+  .num { font-size: 0.6875rem; color: var(--faint); }
+  .body { display: grid; gap: 2px; padding: 12px 0; }
+  .body h3 code { background: none; padding: 0; font-size: 0.95rem; }
+  .desc { font-size: 0.875rem; color: var(--muted); }
+  .meta { font-size: 0.75rem; color: var(--muted); }
+
+  /* Figure stage (React island) */
+  :global(.stage) { margin: 56px 0 0; background: var(--surface); border-radius: var(--radius); padding: 22px 28px 26px; }
+  :global(.stage-top) { display: flex; justify-content: space-between; align-items: center; }
+  :global(.stage-top .pill) { background: var(--paper); }
+  :global(.stage-num) { font-size: 0.6875rem; color: var(--faint); }
+  :global(.stage-figures) { position: relative; display: flex; justify-content: center; gap: 28px; padding: 6px 0 4px; }
+  :global(.stage-figures.changed) { animation: fade 0.2s var(--ease); }
+  :global(.stage-chips) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  :global(.note) { position: absolute; font-family: var(--font-hand); font-size: 1.05rem; line-height: 1.2; color: var(--accent); display: flex; align-items: flex-end; gap: 2px; pointer-events: none; }
+  :global(.note svg) { width: 52px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  :global(.note-arm) { left: 2%; top: 22%; }
+  :global(.note-shade) { right: 2%; top: 46%; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (width <= 600px) {
+    section { padding-top: 72px; }
+    .top { margin-bottom: 48px; }
+    h1 { font-size: 2.4rem; }
+    .lead { font-size: 1.5rem; }
+    .wide { width: auto; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .steps { gap: 8px; }
+    :global(.stage) { padding: 18px 14px 20px; }
+    :global(.stage-figures) { gap: 4px; }
+    :global(.stage-figures svg) { width: 46%; height: auto; }
+    :global(.note) { display: none; }
+  }
+</style>

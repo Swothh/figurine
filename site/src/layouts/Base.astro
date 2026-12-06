@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+import favicon from "../../../assets/logo/mark.svg?url";
+import Sidebar from "../components/Sidebar.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Footer from "../components/Footer.astro";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <script is:inline>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <Sidebar />
+      <div class="page">
+        <main><slot /></main>
+        <Footer />
+      </div>
+    </div>
+    <ThemeToggle />
+  </body>
+</html>
+<style>
+  .shell { display: flex; max-width: calc(150px + var(--column) + 160px); }
+  .page { width: min(var(--column), 100% - 48px); padding-top: 82px; }
+  @media (width <= 600px) {
+    .shell { display: block; }
+    .page { width: auto; padding: 40px 20px 0; }
+  }
+</style>

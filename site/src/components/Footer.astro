@@ -1,0 +1,17 @@
+---
+import { wordmark } from "../lib/logo";
+---
+<footer class="footer">
+  <div class="row">
+    <span>© 2026 figurine</span>
+    <span>MIT lisansı</span>
+  </div>
+  <div class="watermark" aria-hidden="true" set:html={wordmark("wm")} />
+</footer>
+<style>
+  .footer { margin-top: 124px; border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; padding: 22px 0; font-size: 0.75rem; color: var(--muted); }
+  .watermark { color: var(--watermark); height: 150px; overflow: hidden; margin-top: 8px; }
+  .watermark :global(svg) { width: 100%; height: auto; display: block; }
+  .watermark :global(circle) { fill: var(--watermark); }
+</style>

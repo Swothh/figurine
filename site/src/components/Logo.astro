@@ -1,0 +1,15 @@
+---
+import { mark, wordmark } from "../lib/logo";
+interface Props { id: string; height?: number }
+const { id, height = 36 } = Astro.props;
+---
+<a href="/" class="logo" aria-label="figurine, ana sayfa" style={`--h:${height}px`}>
+  <span class="mark" set:html={mark(id)} />
+  <span class="word" set:html={wordmark(id)} />
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: calc(var(--h) * 0.22); color: var(--ink); height: var(--h); }
+  .logo :global(svg) { display: block; height: 100%; width: auto; }
+  .mark { height: 100%; }
+  .word { height: 92%; margin-top: 4%; }
+</style>
