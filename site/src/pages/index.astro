@@ -59,10 +59,9 @@ const png = await rasterize(sheet, 1000, 290);`;
 ---
 <Base title="figurine — 2D people drawn from data" description="A TypeScript library that draws layered, shaded 2D human figures, from the haircut down to the shoes.">
   <section class="hero container">
-    <div class="glow" aria-hidden="true"></div>
     <div class="hero-top">
       <h1>
-        <span class="h1-line">Draw people</span>
+        <span class="h1-line"><span class="h1-ink">Draw people</span></span>
         <span class="h1-line"><HeroFaces client:load /> <em>from data.</em></span>
       </h1>
       <div class="hero-side">
@@ -419,11 +418,14 @@ const png = await rasterize(sheet, 1000, 290);`;
 <style>
   /* Hero */
   .hero { position: relative; padding-top: clamp(40px, 7vw, 84px); }
-  .glow { position: absolute; z-index: -1; top: -60px; left: 50%; transform: translateX(-50%); width: min(820px, 100%); height: 440px; background: radial-gradient(closest-side at 30% 45%, var(--sky), transparent), radial-gradient(closest-side at 70% 55%, var(--peach), transparent); filter: blur(34px); opacity: 0.75; pointer-events: none; }
   .hero-top { display: grid; justify-items: center; gap: 26px; text-align: center; }
-  .hero h1 { font-size: calc(clamp(2.6rem, 9.4vw, 5.4rem) * var(--display-scale, 1)); line-height: var(--display-leading, 0.96); }
+  /* The hero title is heavier than other headings; one-weight faces get a synthesized bold. */
+  .hero h1 { font-size: calc(clamp(2.6rem, 9.4vw, 5.4rem) * var(--display-scale, 1)); line-height: var(--display-leading, 0.96); font-weight: 700; font-synthesis: weight style; }
   .h1-line { display: block; white-space: nowrap; }
-  .hero h1 em { font-style: italic; color: var(--accent); }
+  /* Ink that lifts slightly towards the baseline, and a red that warms into coral. */
+  .h1-ink, .hero h1 em { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .h1-ink { background-image: linear-gradient(180deg, #141a28 20%, #3a4566 100%); }
+  .hero h1 em { font-style: italic; padding-right: 0.08em; background-image: linear-gradient(95deg, #b8283a 0%, #d8433f 45%, #ee7a4a 100%); }
   /* The faces and the row swap to a fresh seed right after hydration; keep the first draw hidden. */
   .hero :global(.faces[data-ready="false"] .face) { opacity: 0; }
   .hero :global(.face) { animation: face-in 0.45s cubic-bezier(.3, 1.4, .5, 1) both; }
