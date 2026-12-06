@@ -76,6 +76,7 @@
         "@fontsource-variable/onest": "^5.3.2",
         "@fontsource/bebas-neue": "^5.3.1",
         "@fontsource/kalam": "^5.3.1",
+        "@fontsource/special-gothic-expanded-one": "^5.3.1",
         "astro": "~7.3.8",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -248,6 +249,8 @@
     "@fontsource/bebas-neue": ["@fontsource/bebas-neue@5.3.1", "", {}, "sha512-HGNIidfZwrosUnhuajVMR76AsXsvCXqIAs4/dHcNri/kWXmKBKu08304SgqAIx3FVhLAimwpioSsBgNQGEFC8w=="],
 
     "@fontsource/kalam": ["@fontsource/kalam@5.3.1", "", {}, "sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw=="],
+
+    "@fontsource/special-gothic-expanded-one": ["@fontsource/special-gothic-expanded-one@5.3.1", "", {}, "sha512-lK5uyxUom+gt2GAaCcpxXVgYCvp5E21p9rQ2+DlgcMKhQdW1hmb1F3yT1PbKAJF6rKJMjnJQlTgZzTUInFFbAA=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

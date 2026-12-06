@@ -25,7 +25,7 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
 | Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
-| Başlık fontu | Manrope | Bebas Neue (diğer setler: Bricolage Grotesque, Fraunces) |
+| Başlık fontu | Manrope | Special Gothic Expanded One (diğer setler: Bebas Neue, Bricolage Grotesque, Fraunces) |
 | Gövde fontu | Manrope | Manrope |
 | El yazısı | Gochi Hand, proje adlarında | Caveat, yalnızca figür üzerindeki notlarda |
 | Aksan | Mavi `#2450e6` | Logo kırmızısı `#c8323f` |
@@ -87,14 +87,14 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
 
 ## 4. Tipografi
 
-Üç font seti vardır. Etkin set `site/src/layouts/Base.astro` içindeki `<html data-fonts>` ile seçilir (şu an `poster`; `classic` ya da özniteliği kaldırınca `editorial`); setler `site/src/styles/tokens.css` içinde tanımlıdır. Kullanılmayan setin dosyaları indirilmez.
+Dört font seti vardır. Etkin set `site/src/layouts/Base.astro` içindeki `<html data-fonts>` ile seçilir (şu an `expanded`; `poster`, `classic` ya da özniteliği kaldırınca `editorial`); setler `site/src/styles/tokens.css` içinde tanımlıdır. Kullanılmayan setin dosyaları indirilmez.
 
-| Rol | `poster` (etkin) | `editorial` | `classic` |
-|---|---|---|---|
-| Başlık (`--font-display`) | Bebas Neue, 400, +0.01em, büyük harf; boyutlar ×1.22, hero satır aralığı 0.92 | Fraunces, 560, −0.025em, `SOFT 60` | Bricolage Grotesque, 680, −0.035em |
-| Gövde (`--font-sans`) | Manrope | Onest | Figtree |
-| Not (`--font-hand`) | Caveat 700, 1.3rem | Kalam 700, 1.15rem | Caveat 700, 1.3rem |
-| Kod (`--font-mono`) | JetBrains Mono | Geist Mono | JetBrains Mono |
+| Rol | `expanded` (etkin) | `poster` | `editorial` | `classic` |
+|---|---|---|---|---|
+| Başlık (`--font-display`) | Special Gothic Expanded One, 400, −0.02em; boyutlar ×0.8, hero satır aralığı 1.04 | Bebas Neue, 400, +0.01em, büyük harf; boyutlar ×1.22, hero satır aralığı 0.92 | Fraunces, 560, −0.025em, `SOFT 60` | Bricolage Grotesque, 680, −0.035em |
+| Gövde (`--font-sans`) | Manrope | Manrope | Onest | Figtree |
+| Not (`--font-hand`) | Caveat 700, 1.3rem | Caveat 700, 1.3rem | Kalam 700, 1.15rem | Caveat 700, 1.3rem |
+| Kod (`--font-mono`) | JetBrains Mono | JetBrains Mono | Geist Mono | JetBrains Mono |
 
 Bir set başlık boyutunu `--display-scale` ve hero satır aralığını `--display-leading` ile ayarlayabilir; aşağıdaki boyutlar bu çarpandan öncedir.
 
