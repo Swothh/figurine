@@ -72,7 +72,9 @@
         "@fontsource-variable/fraunces": "^5.3.1",
         "@fontsource-variable/geist-mono": "^5.3.1",
         "@fontsource-variable/jetbrains-mono": "^5.3.1",
+        "@fontsource-variable/manrope": "^5.3.2",
         "@fontsource-variable/onest": "^5.3.2",
+        "@fontsource/bebas-neue": "^5.3.1",
         "@fontsource/kalam": "^5.3.1",
         "astro": "~7.3.8",
         "react": "^19.3.1",
@@ -239,7 +241,11 @@
 
     "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
 
+    "@fontsource-variable/manrope": ["@fontsource-variable/manrope@5.3.2", "", {}, "sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw=="],
+
     "@fontsource-variable/onest": ["@fontsource-variable/onest@5.3.2", "", {}, "sha512-rxvxSvCVTwzIX8tg6GCrvhlumgTmLF1ehIVlUXrw+uiX4neFgS5g8eT3zalksoXjlUzY3igg9Rr72h3hKbwc4w=="],
+
+    "@fontsource/bebas-neue": ["@fontsource/bebas-neue@5.3.1", "", {}, "sha512-HGNIidfZwrosUnhuajVMR76AsXsvCXqIAs4/dHcNri/kWXmKBKu08304SgqAIx3FVhLAimwpioSsBgNQGEFC8w=="],
 
     "@fontsource/kalam": ["@fontsource/kalam@5.3.1", "", {}, "sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw=="],
 

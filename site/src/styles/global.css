@@ -10,6 +10,8 @@
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/caveat";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/bebas-neue/400.css";
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
