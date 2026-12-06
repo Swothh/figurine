@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-transparent-light.svg">
+    <img src="assets/logo/logo-transparent.svg" alt="figurine" width="360">
+  </picture>
+</p>
+
 # figurine
 
 Katmanlı SVG insan figürleri çizen TypeScript kütüphanesi. Bir karakter tamamen veridir (`CharacterSpec`): kıyafet, yüz, saç, aksesuar ve eldeki eşyalar parça olarak eklenir, renkler parametre, gölgeler otomatik.
@@ -120,3 +127,7 @@ registerBodyType({
 ```
 
 Ölçüler baş birimine (72) göre verilir. Bacaklar ve kıyafet kalıpları `sex` alanına göre seçildiği için yeni tip mevcut bir `sex` değerini kullanır.
+
+## Logo
+
+`assets/logo/` altında: `mark.svg` / `logo.svg` (lacivert kartlı, favicon ve avatar için), `*-transparent.svg` (açık zemin), `*-transparent-light.svg` (koyu zemin), `wordmark*.svg` (sadece yazı). Hepsi `python scripts/build-logo.py` ile üretilir; renkleri ve şekilleri orada değiştirin. `assets/logo/preview.html` hepsini yan yana gösterir.

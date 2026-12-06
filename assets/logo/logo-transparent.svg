@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140">
+  <svg width="120" height="120" viewBox="0 0 120 120"><defs>
+  <mask id="fgtransparentl-f" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M47.5,68 L64.5,68 L56,93Z" fill="#000"/></mask>
+  <mask id="fgtransparentl-b" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"><circle cx="56" cy="38" r="17"/><path d="M20,114 Q20,70 56,68 Q92,70 92,114Z"/></g><path d="M47.5,68 L64.5,68 L56,93Z" fill="#fff"/></mask>
+  </defs>
+  <g>
+  <g mask="url(#fgtransparentl-b)" fill="#c8323f"><circle cx="67" cy="44" r="17"/><path d="M31,114 Q31,76 67,74 Q103,76 103,114Z"/></g>
+  <g mask="url(#fgtransparentl-f)" fill="#2b3446"><circle cx="56" cy="38" r="17"/><path d="M20,114 Q20,70 56,68 Q92,70 92,114Z"/></g>
+  </g></svg><g transform="translate(146,14)"><g transform="translate(14,0) skewX(-9)"><g fill="none" stroke="#2b3446" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36,30 C31,20 16,21 16,38 L16,86"/><path d="M5,58 L31,57"/><path d="M46,60 L46,86"/><path d="M84,63 C80,56 60,55 60,72 C60,89 82,89 84,72 L84,101 C84,118 61,119 57,106"/><path d="M101,60 L101,75 C101,92 124,92 124,73 L124,60 L124,86"/><path d="M141,86 L141,60 M141,73 C143,61 153,57 162,60"/><path d="M175,60 L175,86"/><path d="M192,86 L192,60 M192,73 C194,59 217,55 217,72 L217,86"/><path d="M235,74 L260,74 C261,57 235,55 233,73 C231,90 253,93 262,82"/></g><g fill="#c8323f"><circle cx="46" cy="43" r="6.5"/><circle cx="175" cy="43" r="6.5"/></g></g></g>
+</svg>

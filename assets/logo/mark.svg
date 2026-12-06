@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+  <mask id="fgcard-f" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M47.5,68 L64.5,68 L56,93Z" fill="#000"/></mask>
+  <mask id="fgcard-b" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"><circle cx="56" cy="38" r="17"/><path d="M20,114 Q20,70 56,68 Q92,70 92,114Z"/></g><path d="M47.5,68 L64.5,68 L56,93Z" fill="#fff"/></mask>
+  <clipPath id="fgcard-c"><rect width="120" height="120" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#fgcard-c)">
+  <rect width="120" height="120" fill="#2b3446"/>
+  <g mask="url(#fgcard-b)" fill="#c8323f"><circle cx="67" cy="44" r="17"/><path d="M31,130 Q31,76 67,74 Q103,76 103,130Z"/></g>
+  <g mask="url(#fgcard-f)" fill="#f3ede1"><circle cx="56" cy="38" r="17"/><path d="M20,130 Q20,70 56,68 Q92,70 92,130Z"/></g>
+  </g>
+</svg>

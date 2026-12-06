@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+  <mask id="fgtransparentlight-f" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><path d="M47.5,68 L64.5,68 L56,93Z" fill="#000"/></mask>
+  <mask id="fgtransparentlight-b" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><rect width="120" height="120" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"><circle cx="56" cy="38" r="17"/><path d="M20,114 Q20,70 56,68 Q92,70 92,114Z"/></g><path d="M47.5,68 L64.5,68 L56,93Z" fill="#fff"/></mask>
+  </defs>
+  <g>
+  <g mask="url(#fgtransparentlight-b)" fill="#c8323f"><circle cx="67" cy="44" r="17"/><path d="M31,114 Q31,76 67,74 Q103,76 103,114Z"/></g>
+  <g mask="url(#fgtransparentlight-f)" fill="#f3ede1"><circle cx="56" cy="38" r="17"/><path d="M20,114 Q20,70 56,68 Q92,70 92,114Z"/></g>
+  </g>
+</svg>

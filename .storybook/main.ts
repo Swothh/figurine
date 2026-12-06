@@ -7,6 +7,7 @@ const config: StorybookConfig = {
   stories: ["../packages/*/stories/**/*.stories.tsx"],
   framework: { name: "@storybook/react-vite", options: {} },
   core: { disableTelemetry: true },
+  staticDirs: [{ from: "../assets/logo", to: "/logo" }],
   viteFinal: async (cfg) => {
     cfg.resolve ??= {};
     cfg.resolve.alias = {
