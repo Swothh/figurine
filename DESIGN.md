@@ -25,9 +25,9 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
 | Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
-| Başlık fontu | Manrope | Fraunces (yedek set: Bricolage Grotesque) |
+| Başlık fontu | Manrope | Bricolage Grotesque (deneme seti: Fraunces) |
 | Gövde fontu | Manrope | Figtree |
-| El yazısı | Gochi Hand, proje adlarında | Kalam, yalnızca figür üzerindeki notlarda |
+| El yazısı | Gochi Hand, proje adlarında | Caveat, yalnızca figür üzerindeki notlarda |
 | Aksan | Mavi `#2450e6` | Logo kırmızısı `#c8323f` |
 | İmza öğe | Dev "SWOTH" yazısı | Baş birimi ızgarası (7 baş) ve el çizimi wordmark |
 
@@ -87,9 +87,9 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
 
 ## 4. Tipografi
 
-İki font seti vardır. Etkin set `site/src/layouts/Base.astro` içindeki `<html data-fonts>` ile seçilir; setler `site/src/styles/tokens.css` içinde tanımlıdır. Kullanılmayan setin dosyaları indirilmez.
+İki font seti vardır. Etkin set `site/src/layouts/Base.astro` içindeki `<html data-fonts>` ile seçilir (şu an `classic`; özniteliği kaldırınca `editorial`); setler `site/src/styles/tokens.css` içinde tanımlıdır. Kullanılmayan setin dosyaları indirilmez.
 
-| Rol | `editorial` (varsayılan) | `classic` (ilk sürüm) |
+| Rol | `editorial` (deneme) | `classic` (etkin) |
 |---|---|---|
 | Başlık (`--font-display`) | Fraunces, 560, −0.025em, `SOFT 60` | Bricolage Grotesque, 680, −0.035em |
 | Gövde (`--font-sans`) | Onest | Figtree |
@@ -197,6 +197,14 @@ Kod blokları ve inline `code` aynı "yükseltilmiş tuş" görünümündedir: b
 - geri kalan `--copy`.
 
 Sağ üstte, üzerine gelince görünen "Kopyala".
+
+### Kurulum bölümü
+- Üç numaralı adım alt alta: solda numara balonu (beyaz, yükseltilmiş), başlık ve tek cümle; sağda kod. Balonları kesikli dikey bir çizgi bağlar.
+  1. **Paketleri ekle:** paket yöneticisi sekmeleri (bun varsayılan, npm, pnpm, yarn) ve tek satırlık komut.
+  2. **Parçaları kaydet:** `registerDefaultParts()`.
+  3. **Figürü çiz:** `<Character>` kodu ve yanında `--lavender` zeminli "çıktı" kartında kodun çizdiği figür.
+- Altında iki pastel kart: "React kullanmıyor musun?" (`toSvgString`, sky) ve "Oyun motoruna aktar" (`spriteSheetSvg`, `rasterize`, peach).
+- 860 px altında adımlar tek sütun olur, çizgi gizlenir.
 
 ### Parça galerisi
 - 4 sütun (860 px altında 3, 600 px altında 2).

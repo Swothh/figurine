@@ -33,11 +33,11 @@
 .stage-units li { position: absolute; left: 0; transform: translateY(-50%); font: 500 0.6875rem var(--font-mono); color: var(--muted); }
 .stage-figures { position: relative; display: flex; justify-content: center; gap: clamp(8px, 3vw, 36px); height: 100%; padding-left: 18px; }
 .stage-figures.changed { animation: stage-fade 0.35s var(--ease); }
-.stage-fig { position: relative; border: 0; padding: 0; background: none; cursor: pointer; border-radius: var(--radius); }
-.stage-fig::before { content: ""; position: absolute; inset: auto 12% 1% 12%; height: 9%; border-radius: 50%; background: var(--sky); opacity: 0; transform: scaleX(0.6); transition: opacity var(--t) var(--ease), transform 0.35s var(--ease); }
+.stage-fig { position: relative; isolation: isolate; border: 0; padding: 0; background: none; cursor: pointer; border-radius: var(--radius); }
+.stage-fig::before { content: ""; position: absolute; z-index: 0; inset: auto 14% 1.5% 14%; height: 7%; border-radius: 50%; background: var(--sky); opacity: 0; transform: scaleX(0.6); transition: opacity var(--t) var(--ease), transform 0.35s var(--ease); }
 .stage-fig[aria-pressed="true"]::before { opacity: 1; transform: none; }
 .stage-fig:not([aria-pressed="true"]):hover::before { opacity: 0.5; transform: scaleX(0.85); }
-.stage-fig :global(svg), .stage-fig svg { position: relative; display: block; }
+.stage-fig svg { position: relative; z-index: 1; display: block; }
 
 .stage-parts ul { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #1b21301a; border-bottom: 3px solid #1b21302b; border-radius: var(--radius); overflow: hidden; }
 .stage-parts li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 12px; }
