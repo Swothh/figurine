@@ -213,8 +213,9 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 - Figüre ince bir mürekkep kontürü (`drop-shadow` 0.6 px) verilir; beyaz gömlek ve bluz açık zeminlerde kaybolmaz. Kontür kırpma kenarında çizgi bırakmasın diye SVG `overflow: hidden` bir kutudadır.
 - Karoların altında yükseltilmiş (keycap) "Tüm parçaları göster · N" düğmesi.
 - **Tam ekran görünüm:** düğme başka sayfa açmaz; aynı alan `position: fixed` olup ekranı kaplar.
-  - Açılış: sayfa bulanıklaşıp kararır (`--ink` %42), panel `clip-path: inset(...)` ile galerinin sayfadaki dikdörtgeninden tam ekrana 760 ms büyür; üst çubuk yukarıdan iner, ekrandaki başlık ve karolar 38 ms arayla bulanıktan netleşerek aşağıdan yükselir.
-  - Kapanış: içerik 200 ms'de söner, panel aynı dikdörtgene geri katlanır, perde kalkar ve öne çıkan karolar sırayla yerine oturur.
+  - Açılış: düğme kendisi büyür. Sayfa bulanıklaşıp kararırken (`--ink` %42) düğmenin üstünde aynı hap şeklinde beyaz bir yüzey belirir, önce hafifçe şişer, sonra `clip-path: inset(...)` ile köşeleri düzleşerek tam ekrana açılır (820 ms). Üst çubuk yukarıdan iner, ekrandaki başlık ve karolar 36 ms arayla bulanıktan netleşerek aşağıdan yükselir.
+  - Panel `fixed` olunca akıştan çıkar; düğme yerinden kaymasın diye kap `align-content: end` alır.
+  - Kapanış: içerik söner, panel düğmenin hap şekline geri küçülür ve şeffaflaşarak düğmeyi açığa çıkarır; perde kalkar, öne çıkan karolar sırayla yerine oturur.
   - `prefers-reduced-motion`'da animasyon yoktur.
   - Üstte bulanık zeminli çubuk: "N parça · K kategori", kategori hapları (panel içinde ilgili başlığa kayar), kapat düğmesi.
   - Altında kategoriler başlık + sayı ile alt alta; ızgara `auto-fill, minmax(176px, 1fr)`, mobilde 2 sütun.

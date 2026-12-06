@@ -192,3 +192,129 @@ const shoes = (id: string, d: string, glint: [number, number]): PartDef => ({
 
 export const dressShoes = shoes("dressShoes", MEN_SHOE, [172, 540]);
 export const heels = shoes("heels", HEEL, [179, 538]);
+
+const LEGGING = {
+  male: "M148,300 L199,300 L196,404 Q195,468 193,524 L171,524 Q151,452 159,404 Q150,350 148,300Z",
+  female: "M144,292 L199,292 L197,404 Q195,468 192,524 L177,524 Q151,452 159,404 Q148,350 144,292Z",
+};
+
+/** Skin-tight to the ankle, with a soft sheen down the front of each leg. */
+export const leggings: PartDef = {
+  id: "leggings",
+  slot: "bottom",
+  clips: (ctx) => [el("clipPath", { id: ctx.id("lgg") }, path(LEGGING[ctx.body.sex]), path(mirrorPath(LEGGING[ctx.body.sex])))],
+  layers: {
+    bottom: (ctx) => {
+      const su = ctx.color;
+      const leg = LEGGING[ctx.body.sex];
+      const top = ctx.body.sex === "male" ? 300 : 292;
+      return [
+        path(leg, { fill: su }),
+        path(mirrorPath(leg), { fill: su }),
+        sh(
+          el(
+            "g",
+            { "clip-path": `url(#${ctx.id("lgg")})` },
+            el("rect", { x: 186, y: 280, width: 14, height: 260, fill: ctx.shade(su, -0.2) }),
+            el("rect", { x: 226, y: 280, width: 40, height: 260, fill: ctx.shade(su, -0.3) }),
+            line("M170,318 Q166,404 178,500", ctx.shade(su, 0.28), 3, { opacity: 0.55 }),
+            line("M214,318 Q216,404 210,500", ctx.shade(su, 0.16), 2, { opacity: 0.45 }),
+          ),
+        ),
+        line(`M${ctx.body.sex === "male" ? 148 : 144},${top + 8} L${ctx.body.sex === "male" ? 252 : 256},${top + 8}`, ctx.shade(su, -0.25), 1.2),
+      ];
+    },
+  },
+};
+
+const SWEAT_LEG = {
+  male: "M146,300 L199,300 L197,404 Q199,478 195,516 L161,516 Q152,478 154,404Z",
+  female: "M143,292 L199,292 L197,404 Q199,478 194,514 L162,514 Q151,478 152,404Z",
+};
+
+/** Loose joggers: drawstring waist, a stripe down the outside, gathered ankle cuffs. */
+export const sweatpants: PartDef = {
+  id: "sweatpants",
+  slot: "bottom",
+  clips: (ctx) => [el("clipPath", { id: ctx.id("swp") }, path(SWEAT_LEG[ctx.body.sex]), path(mirrorPath(SWEAT_LEG[ctx.body.sex])))],
+  layers: {
+    bottom: (ctx) => {
+      const su = ctx.color;
+      const male = ctx.body.sex === "male";
+      const leg = SWEAT_LEG[ctx.body.sex];
+      const top = male ? 300 : 292;
+      const ankle = male ? 516 : 514;
+      const cuff = `M${male ? 162 : 163},${ankle} L${male ? 194 : 193},${ankle} L193,${ankle + 16} L${male ? 164 : 166},${ankle + 16}Z`;
+      const stripe = "#f3ede1";
+      return [
+        path(leg, { fill: su }),
+        path(mirrorPath(leg), { fill: su }),
+        sh(
+          el(
+            "g",
+            { "clip-path": `url(#${ctx.id("swp")})` },
+            el("rect", { x: 200, y: 280, width: 70, height: 260, fill: "#000", opacity: 0.08 }),
+            el("rect", { x: 228, y: 280, width: 40, height: 260, fill: ctx.shade(su, -0.28) }),
+            line("M176,330 Q172,420 180,500", ctx.shade(su, -0.18), 1.4, { opacity: 0.7 }),
+            line("M178,452 Q186,458 194,452 M180,474 Q188,480 196,474", ctx.shade(su, -0.18), 1.2, { opacity: 0.6 }),
+          ),
+        ),
+        path(cuff, { fill: ctx.shade(su, -0.14) }),
+        path(mirrorPath(cuff), { fill: ctx.shade(su, -0.24) }),
+        line(`M${male ? 149 : 146},${top + 14} L${male ? 156 : 154},${ankle - 4}`, stripe, 2.4, { opacity: 0.9 }),
+        line(`M${male ? 251 : 254},${top + 14} L${male ? 244 : 246},${ankle - 4}`, stripe, 2.4, { opacity: 0.7 }),
+        el("rect", { x: male ? 146 : 143, y: top, width: male ? 108 : 114, height: 10, fill: ctx.shade(su, -0.1) }),
+        line(`M196,${top + 8} Q192,${top + 24} 194,${top + 32} M204,${top + 8} Q208,${top + 24} 206,${top + 32}`, stripe, 1.6),
+      ];
+    },
+  },
+};
+
+const BOOT = "M159,412 L198,412 L196,520 L197,540 Q197,552 186,552 L166,552 Q160,544 172,532 Q160,470 159,412Z";
+
+/** Knee-high boots with a block heel; drawn over the trouser leg, as if tucked in. */
+export const boots: PartDef = {
+  id: "boots",
+  slot: "feet",
+  layers: {
+    shoes: (ctx) => {
+      const fill = ctx.item?.color ?? "#3b2a22";
+      const d = ctx.shade(fill, -0.25);
+      const band = "M159,412 L198,412 L198,422 L159,422Z";
+      const heel = "M188,546 L196,546 L196,556 L189,556Z";
+      return [
+        path(BOOT, { fill }),
+        path(mirrorPath(BOOT), { fill }),
+        sh(path(mirrorPath(BOOT), { fill: "#000", opacity: 0.14 })),
+        path(band, { fill: d }),
+        path(mirrorPath(band), { fill: d }),
+        path(heel, { fill: d }),
+        path(mirrorPath(heel), { fill: d }),
+        sh(line("M166,430 Q164,480 174,526", ctx.shade(fill, 0.3), 2.4, { opacity: 0.6 })),
+      ];
+    },
+  },
+};
+
+const LOAFER = "M164,532 L196,532 L196,546 Q196,554 188,554 L155,554 Q150,541 164,532Z";
+
+/** Slip-on loafers with a penny strap across the vamp. */
+export const loafers: PartDef = {
+  id: "loafers",
+  slot: "feet",
+  layers: {
+    shoes: (ctx) => {
+      const fill = ctx.item?.color ?? "#6b3f24";
+      const d = ctx.shade(fill, -0.3);
+      return [
+        path(LOAFER, { fill }),
+        path(mirrorPath(LOAFER), { fill }),
+        line("M162,540 Q176,536 190,540", d, 2.2),
+        line(mirrorPath("M162,540 Q176,536 190,540"), d, 2.2),
+        path("M150,551 L196,551 L196,554 L154,554Z", { fill: d }),
+        path(mirrorPath("M150,551 L196,551 L196,554 L154,554Z"), { fill: d }),
+        sh(el("ellipse", { cx: 168, cy: 545, rx: 5, ry: 1.8, fill: "#fff", opacity: 0.3 })),
+      ];
+    },
+  },
+};

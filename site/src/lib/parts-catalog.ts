@@ -62,7 +62,7 @@ function cropped(spec: CharacterSpec, [x, y, w, h]: Crop, label: string, prefix:
   );
 }
 
-const NEW = new Set(["ponytail", "curly", "buzz", "pixie", "sweater", "cardigan", "hoodie", "jeans", "shorts", "aLineSkirt", "sneakers"]);
+const NEW = new Set(["curly", "curlyHalfBun", "quiff", "afro", "slickBack", "tshirt", "cropTop", "ruffleBlouse", "leggings", "sweatpants", "boots", "loafers", "roundGlasses", "sunglasses", "catEyeGlasses", "coffee", "phone", "book", "umbrella"]);
 
 const part = (slot: string, id: string, label: string, spec: CharacterSpec, crop: Crop): CatalogPart => ({
   slot,
@@ -77,6 +77,7 @@ const FACE: Crop = [152, 40, 96, 96];
 const TORSO: Crop = [108, 116, 184, 236];
 const CHEST: Crop = [118, 112, 164, 176];
 const LEGS: Crop = [104, 268, 192, 292];
+const HAND_UP: Crop = [112, 150, 150, 150];
 const FEET: Crop = [130, 486, 140, 84];
 
 const hairColors: Hex[] = ["#2e211a", "#6b3a22", "#1c1410", "#b8452e", "#d9b26a", "#8a5a2b"];
@@ -86,10 +87,10 @@ export const categories: Category[] = [
     id: "sac",
     title: "Saç",
     parts: [
-      ...([["long", "Uzun"], ["bob", "Küt"], ["bun", "Topuz"], ["ponytail", "At kuyruğu"], ["curly", "Kıvırcık"], ["pixie", "Pixie"]] as const).map(
+      ...([["long", "Uzun"], ["bob", "Küt"], ["bun", "Topuz"], ["ponytail", "At kuyruğu"], ["curly", "Kıvırcık"], ["curlyHalfBun", "Kıvırcık yarım topuz"], ["pixie", "Pixie"]] as const).map(
         ([id, label], i) => part("hair", id, label, female({ hair: { style: id, color: hairColors[i % hairColors.length]! } }), HEAD),
       ),
-      ...([["side", "Yana tarama"], ["short", "Kısa"], ["buzz", "Asker tıraşı"], ["bald", "Kel"]] as const).map(([id, label], i) =>
+      ...([["side", "Yana tarama"], ["short", "Kısa"], ["quiff", "Kabarık perçem"], ["slickBack", "Geriye tarama"], ["afro", "Afro"], ["buzz", "Asker tıraşı"], ["bald", "Kel"]] as const).map(([id, label], i) =>
         part("hair", id, label, male({ hair: { style: id, color: hairColors[(i + 2) % hairColors.length]! } }), HEAD),
       ),
     ],
@@ -109,6 +110,9 @@ export const categories: Category[] = [
       part("top", "blazer", "Blazer", wear(female(), { slot: "top", id: "blazer", color: "#a3202f" }), TORSO),
       part("top", "sweater", "Kazak", wear(male(), { slot: "top", id: "sweater", color: "#3d6b8f" }), TORSO),
       part("top", "cardigan", "Hırka", wear(female(), { slot: "top", id: "cardigan", color: "#7a5c8f" }), TORSO),
+      part("top", "tshirt", "Tişört", wear(male({ hair: { style: "quiff", color: "#3a2a1e" } }), { slot: "top", id: "tshirt", color: "#c8323f" }, { slot: "bottom", id: "jeans", color: "#3b5a85" }), TORSO),
+      part("top", "cropTop", "Crop", { ...female({ hair: { style: "ponytail", color: "#6b3a22" } }), outfit: [{ slot: "top", id: "cropTop", color: "#2b3446" }, { slot: "bottom", id: "leggings", color: "#1f2024" }, { slot: "feet", id: "sneakers" }] }, TORSO),
+      part("top", "ruffleBlouse", "Fırfırlı bluz", wear(female(), { slot: "top", id: "ruffleBlouse", color: "#e9b8c0" }), TORSO),
       part("top", "hoodie", "Kapüşonlu", wear(male({ hair: { style: "buzz", color: "#1c1410" } }), { slot: "top", id: "hoodie", color: "#2f5d50" }), TORSO),
     ],
   },
@@ -128,6 +132,8 @@ export const categories: Category[] = [
       part("bottom", "trousers", "Kumaş pantolon", male(), LEGS),
       part("bottom", "jeans", "Kot", wear(male(), { slot: "bottom", id: "jeans", color: "#3b5a85" }, { slot: "feet", id: "sneakers" }), LEGS),
       part("bottom", "shorts", "Şort", wear(male(), { slot: "bottom", id: "shorts", color: "#b59a6b" }, { slot: "feet", id: "sneakers" }), LEGS),
+      part("bottom", "sweatpants", "Eşofman", { ...male(), outfit: [{ slot: "top", id: "tshirt", color: "#8a95a5" }, { slot: "bottom", id: "sweatpants", color: "#3a3f4a" }, { slot: "feet", id: "sneakers" }] }, LEGS),
+      part("bottom", "leggings", "Tayt", { ...female(), outfit: [{ slot: "top", id: "sweater", color: "#d9cbb8" }, { slot: "bottom", id: "leggings", color: "#1f2024" }, { slot: "feet", id: "sneakers" }] }, LEGS),
       part("bottom", "pencilSkirt", "Kalem etek", wear(female(), { slot: "bottom", id: "pencilSkirt", color: "#2b3446" }), LEGS),
       part("bottom", "aLineSkirt", "A kesim etek", wear(female(), { slot: "bottom", id: "aLineSkirt", color: "#c8323f" }), LEGS),
     ],
@@ -138,6 +144,8 @@ export const categories: Category[] = [
     parts: [
       part("feet", "dressShoes", "Klasik ayakkabı", male(), FEET),
       part("feet", "heels", "Topuklu", female(), FEET),
+      part("feet", "boots", "Çizme", { ...female(), outfit: [{ slot: "inner", id: "blouse", color: "#f3ede1" }, { slot: "bottom", id: "aLineSkirt", color: "#7a5c8f" }, { slot: "feet", id: "boots" }] }, [126, 400, 148, 168]),
+      part("feet", "loafers", "Makosen", wear(male(), { slot: "feet", id: "loafers" }), FEET),
       part("feet", "sneakers", "Spor ayakkabı", wear(male(), { slot: "feet", id: "sneakers" }), FEET),
     ],
   },
@@ -146,6 +154,9 @@ export const categories: Category[] = [
     title: "Aksesuar",
     parts: [
       part("accessory", "glasses", "Gözlük", male({ accessories: [{ id: "glasses" }] }), FACE),
+      part("accessory", "roundGlasses", "Yuvarlak gözlük", female({ hair: { style: "bun", color: "#6b3a22" }, accessories: [{ id: "roundGlasses" }] }), FACE),
+      part("accessory", "catEyeGlasses", "Kedi gözü gözlük", female({ hair: { style: "bob", color: "#1c1410" }, accessories: [{ id: "catEyeGlasses" }] }), FACE),
+      part("accessory", "sunglasses", "Güneş gözlüğü", male({ hair: { style: "slickBack", color: "#1c1410" }, accessories: [{ id: "sunglasses" }] }), FACE),
       part("accessory", "pearlEarrings", "İnci küpe", female({ hair: { style: "bun", color: "#2e211a" }, accessories: [{ id: "pearlEarrings" }] }), FACE),
       part("accessory", "necklace", "Kolye", female({ hair: { style: "bun", color: "#2e211a" }, accessories: [{ id: "necklace" }] }), [150, 96, 100, 100]),
       part("accessory", "pocketSquare", "Mendil", wear(male({ accessories: [{ id: "pocketSquare" }] }), { slot: "top", id: "suitJacket", color: "#2b3446" }), CHEST),
@@ -159,6 +170,10 @@ export const categories: Category[] = [
       part("items", "microphone", "Mikrofon",
         female({ hands: { right: "microphone" }, pose: { armRight: { shoulder: 14, elbow: -150 }, armLeft: relaxed.armLeft } }), [130, 120, 140, 150]),
       part("items", "pen", "Kalem", male({ hands: { right: "pen" } }), [96, 262, 120, 124]),
+      part("items", "coffee", "Kahve", female({ hands: { right: "coffee" }, pose: { armRight: { shoulder: 12, elbow: -112 }, armLeft: relaxed.armLeft } }), HAND_UP),
+      part("items", "phone", "Telefon", male({ hands: { right: "phone" }, pose: { armRight: { shoulder: 12, elbow: -112 }, armLeft: relaxed.armLeft } }), HAND_UP),
+      part("items", "book", "Kitap", female({ hands: { right: "book" } }), [90, 270, 132, 132]),
+      part("items", "umbrella", "Şemsiye", male({ hands: { right: "umbrella" } }), [70, 300, 150, 260]),
       part("items", "cueCards", "Not kartları",
         female({ hands: { left: "cueCards" }, pose: { armRight: relaxed.armRight, armLeft: { shoulder: -10, elbow: 32 } } }), [186, 222, 124, 130]),
     ],
@@ -168,6 +183,6 @@ export const categories: Category[] = [
 export const allParts = categories.flatMap((c) => c.parts);
 
 /** The parts shown before the section is expanded: mostly the newest. */
-export const featured = ["curly", "ponytail", "hoodie", "cardigan", "jeans", "aLineSkirt", "sneakers", "glasses"].map(
+export const featured = ["curlyHalfBun", "afro", "cropTop", "tshirt", "sweatpants", "boots", "sunglasses", "coffee"].map(
   (id) => allParts.find((p) => p.id === id)!,
 );

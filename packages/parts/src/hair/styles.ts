@@ -1,4 +1,4 @@
-import { el, mirrorPath, type PartContext, type PartDef, type RenderNode } from "@figurine/core";
+import { el, mirrorPath, type Hex, type PartContext, type PartDef, type RenderNode } from "@figurine/core";
 import { line, path, sh } from "../util";
 
 const dark = (ctx: PartContext, a = -0.3) => ctx.shade(ctx.color, a);
@@ -104,25 +104,82 @@ export const ponytail: PartDef = {
 };
 
 /** Round curls framing the face: a cloud behind the head and a bumpy hairline. */
+type Curl = readonly [number, number, number];
+
+/** Curls spaced along an elliptical arc (angles in degrees, 0 = right, 90 = top), sizes varied a little. */
+function curlArc(cx: number, cy: number, rx: number, ry: number, from: number, to: number, n: number, r: number): Curl[] {
+  return Array.from({ length: n }, (_, i) => {
+    const t = ((from + ((to - from) * i) / (n - 1)) * Math.PI) / 180;
+    const jitter = 0.86 + (((i * 37) % 7) / 7) * 0.28;
+    return [Number((cx + rx * Math.cos(t)).toFixed(1)), Number((cy - ry * Math.sin(t)).toFixed(1)), Number((r * jitter).toFixed(1))] as const;
+  });
+}
+
+/**
+ * One ringlet: a round mass with a lit spiral stroke at its upper left and a shadow crescent at
+ * its lower right, so a cluster reads as separate curls rather than one blob.
+ */
+function drawCurl(ctx: PartContext, [x, y, r]: Curl, base: Hex): RenderNode[] {
+  const k = r * 0.52;
+  return [
+    el("circle", { cx: x, cy: y, r, fill: base }),
+    sh(path(`M${x + r * 0.2},${y + r * 0.9} A${r},${r} 0 0 0 ${x + r * 0.92},${y + r * 0.1} A${r * 0.8},${r * 0.8} 0 0 1 ${x + r * 0.2},${y + r * 0.9}Z`, { fill: ctx.shade(base, -0.25) })),
+    sh(el("path", { d: `M${x - k},${y + k * 0.2} A${k},${k} 0 1 1 ${x + k * 0.3},${y + k}`, fill: "none", stroke: ctx.shade(base, 0.28), "stroke-width": Math.max(1, r * 0.16), "stroke-linecap": "round", opacity: 0.8 })),
+  ];
+}
+
+const curls = (ctx: PartContext, list: Curl[], base: Hex) => list.flatMap((c) => drawCurl(ctx, c, base));
+
+/** Ringlets all round: a dark mass behind the head, lighter curls framing the forehead. */
 export const curly: PartDef = {
   id: "curly",
   slot: "hair",
   layers: {
     "hair-back": (ctx) => {
-      const back = ctx.shade(ctx.color, -0.1);
+      const back = ctx.shade(ctx.color, -0.14);
+      const mass: Curl[] = [
+        ...curlArc(200, 72, 44, 42, -46, 226, 16, 13),
+        ...curlArc(200, 92, 44, 30, -70, -30, 3, 11),
+        ...curlArc(200, 92, 44, 30, 210, 250, 3, 11),
+        [160, 124, 10], [240, 124, 10], [166, 136, 8], [234, 136, 8],
+      ];
+      return [el("ellipse", { cx: 200, cy: 80, rx: 42, ry: 46, fill: ctx.shade(back, -0.1) }), ...curls(ctx, mass, back)];
+    },
+    "hair-front": (ctx) => [
+      path("M172,78 Q168,42 200,36 Q232,42 228,78 Q224,62 214,58 Q206,64 198,58 Q190,64 182,60 Q176,66 172,78Z", { fill: ctx.color }),
+      ...curls(ctx, [...curlArc(200, 66, 29, 26, 162, 18, 7, 7.5), [200, 38, 8], [186, 42, 7], [214, 42, 7]], ctx.color),
+      ...curls(ctx, [[171, 80, 6], [229, 80, 6]], ctx.shade(ctx.color, -0.06)),
+    ],
+  },
+};
+
+/** Top smoothed back into a curly half bun on the crown; the sides fall in loose curls. */
+export const curlyHalfBun: PartDef = {
+  id: "curlyHalfBun",
+  slot: "hair",
+  layers: {
+    "hair-back": (ctx) => {
+      const back = ctx.shade(ctx.color, -0.14);
+      const sides: Curl[] = [
+        ...curlArc(200, 92, 42, 40, -64, 16, 6, 12),
+        ...curlArc(200, 92, 42, 40, 164, 244, 6, 12),
+        [160, 134, 10], [240, 134, 10], [168, 146, 8], [232, 146, 8],
+      ];
+      const bun: Curl[] = [[200, 24, 9], [189, 28, 7.5], [211, 28, 7.5], [194, 17, 7], [207, 17, 7], [200, 33, 6.5]];
       return [
-        ...([[200, 50, 34], [170, 62, 22], [230, 62, 22], [164, 88, 18], [236, 88, 18], [168, 110, 14], [232, 110, 14]] as const).map(
-          ([cx, cy, r]) => el("circle", { cx, cy, r, fill: back }),
-        ),
-        sh(el("circle", { cx: 236, cy: 88, r: 18, fill: "#000", opacity: 0.14 })),
-        sh(el("circle", { cx: 232, cy: 110, r: 14, fill: "#000", opacity: 0.14 })),
+        el("ellipse", { cx: 200, cy: 106, rx: 38, ry: 30, fill: ctx.shade(back, -0.1) }),
+        ...curls(ctx, sides, back),
+        el("circle", { cx: 200, cy: 25, r: 12, fill: ctx.shade(ctx.color, -0.08) }),
+        ...curls(ctx, bun, ctx.color),
       ];
     },
     "hair-front": (ctx) => [
-      path("M172,78 Q168,42 200,36 Q232,42 228,78 Q224,62 214,58 Q206,66 198,58 Q190,66 182,60 Q176,66 172,78Z", { fill: ctx.color }),
-      ...([[181, 52, 9], [198, 47, 10], [216, 52, 9]] as const).map(([cx, cy, r]) => el("circle", { cx, cy, r, fill: ctx.color })),
-      sh(el("circle", { cx: 216, cy: 52, r: 9, fill: "#000", opacity: 0.12 })),
-      sh(line("M188,44 Q196,40 204,42", ctx.shade(ctx.color, 0.3), 1.8)),
+      path("M171,84 Q166,36 200,33 Q234,36 229,84 Q228,62 220,54 Q206,47 200,48 Q194,47 180,54 Q172,62 171,84Z", { fill: ctx.color }),
+      sh(path("M220,54 Q228,62 229,84 Q234,48 218,38Z", { fill: dark(ctx) })),
+      sh(line("M182,50 Q190,40 199,36 M218,50 Q210,40 201,36 M188,56 Q194,44 200,38 M212,56 Q206,44 200,38", ctx.shade(ctx.color, -0.22), 1, { opacity: 0.6 })),
+      sh(line("M184,42 Q200,34 216,42", ctx.shade(ctx.color, 0.3), 2)),
+      el("rect", { x: 193, y: 32, width: 14, height: 4, rx: 2, fill: ctx.shade(ctx.color, -0.35) }),
+      ...curls(ctx, [[170, 82, 6.5], [168, 95, 6], [230, 82, 6.5], [232, 95, 6]], ctx.color),
     ],
   },
 };
@@ -154,4 +211,56 @@ export const pixie: PartDef = {
   },
 };
 
-export const hairStyles = [side, short, long, bob, bun, ponytail, curly, buzz, pixie];
+/** Short sides, volume swept up and back at the front. */
+export const quiff: PartDef = {
+  id: "quiff",
+  slot: "hair",
+  layers: {
+    "hair-front": (ctx) => [
+      path("M171,80 Q165,42 184,32 Q194,14 216,19 Q238,25 232,50 Q233,64 229,80 Q227,58 214,52 Q200,48 186,52 Q173,58 171,80Z", { fill: ctx.color }),
+      path(SIDEBURN, { fill: ctx.color }),
+      path(mirrorPath(SIDEBURN), { fill: ctx.color }),
+      sh(path("M216,19 Q238,25 232,50 Q233,64 229,80 Q227,58 218,50 Q228,34 216,19Z", { fill: dark(ctx) })),
+      sh(line("M186,31 Q200,18 220,24", ctx.shade(ctx.color, 0.3), 2.4)),
+      sh(line("M184,40 Q200,30 222,34", ctx.shade(ctx.color, -0.2), 1.2, { opacity: 0.6 })),
+    ],
+  },
+};
+
+/** Full rounded afro: the volume sits behind the head, the hairline in front. */
+export const afro: PartDef = {
+  id: "afro",
+  slot: "hair",
+  layers: {
+    "hair-back": (ctx) => [
+      el("ellipse", { cx: 200, cy: 62, rx: 47, ry: 43, fill: ctx.shade(ctx.color, -0.08) }),
+      sh(el("ellipse", { cx: 214, cy: 66, rx: 32, ry: 36, fill: "#000", opacity: 0.12 })),
+    ],
+    "hair-front": (ctx) => [
+      path("M168,80 Q160,30 200,23 Q240,30 232,80 Q229,60 215,54 Q200,50 185,54 Q171,60 168,80Z", { fill: ctx.color }),
+      sh(path("M215,54 Q229,60 232,80 Q238,40 222,30Z", { fill: dark(ctx, -0.22) })),
+      ...[[184, 34], [198, 29], [212, 33], [190, 44], [206, 41]].map(([cx, cy]) =>
+        sh(el("circle", { cx: cx!, cy: cy!, r: 3, fill: ctx.shade(ctx.color, 0.18), opacity: 0.55 })),
+      ),
+    ],
+  },
+};
+
+/** Combed straight back, flat and glossy. */
+export const slickBack: PartDef = {
+  id: "slickBack",
+  slot: "hair",
+  layers: {
+    "hair-front": (ctx) => [
+      path("M171,80 Q166,38 200,32 Q234,38 229,80 Q228,62 221,53 Q200,43 179,53 Q172,62 171,80Z", { fill: ctx.color }),
+      path(SIDEBURN, { fill: ctx.color }),
+      path(mirrorPath(SIDEBURN), { fill: ctx.color }),
+      sh(path("M221,53 Q228,62 229,80 Q234,46 216,36Z", { fill: dark(ctx) })),
+      sh(line("M181,49 Q200,39 219,49", ctx.shade(ctx.color, -0.25), 1.1, { opacity: 0.7 })),
+      sh(line("M176,58 Q200,44 224,58", ctx.shade(ctx.color, -0.25), 1.1, { opacity: 0.55 })),
+      sh(line("M186,38 Q200,34 214,38", ctx.shade(ctx.color, 0.4), 2.2)),
+    ],
+  },
+};
+
+export const hairStyles = [side, short, long, bob, bun, ponytail, curly, buzz, pixie, quiff, afro, slickBack, curlyHalfBun];

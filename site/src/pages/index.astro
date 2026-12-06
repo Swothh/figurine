@@ -300,10 +300,6 @@ const png = await rasterize(sheet, 1000, 290);`;
     const rectInset = (r: { top: number; right: number; bottom: number; left: number }, round: number) =>
       `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${round}px)`;
     const full = "inset(0px 0px 0px 0px round 0px)";
-    const galleryRect = () => {
-      const r = parts!.getBoundingClientRect();
-      return { top: Math.max(r.top, 0), left: r.left, right: r.right, bottom: Math.min(r.bottom - openBtn.offsetHeight - 16, innerHeight) };
-    };
     const setFull = (on: boolean) => {
       parts.querySelectorAll<HTMLElement>("[data-parts-full]").forEach((el) => (el.hidden = !on));
       parts.querySelector<HTMLElement>("[data-parts-preview]")!.hidden = on;
@@ -318,7 +314,9 @@ const png = await rasterize(sheet, 1000, 290);`;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     function open() {
       if (busy || parts!.classList.contains("is-open")) return;
-      const from = rectInset(galleryRect(), 28);
+      // The panel grows out of the button itself: it starts as the pill and swells to the screen.
+      const b = openBtn.getBoundingClientRect();
+      const from = rectInset(b, b.height / 2);
       parts!.style.minHeight = `${parts!.offsetHeight}px`;
       setFull(true);
       parts!.classList.add("is-open");
@@ -332,15 +330,22 @@ const png = await rasterize(sheet, 1000, 290);`;
       if (reduce.matches) return;
       busy = true;
       scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "linear" });
-      const grow = panel.animate([{ clipPath: from }, { clipPath: full }], { duration: 760, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      const grow = panel.animate(
+        [
+          { clipPath: from, backgroundColor: "rgb(255 255 255 / 0)" },
+          { clipPath: rectInset({ top: b.top - 24, right: b.right + 24, bottom: b.bottom + 24, left: b.left - 24 }, b.height / 2 + 24), backgroundColor: "#ffffff", offset: 0.14 },
+          { clipPath: full, backgroundColor: getComputedStyle(panel).backgroundColor },
+        ],
+        { duration: 820, easing: "cubic-bezier(0.65, 0, 0.2, 1)" },
+      );
       panel.querySelector(".parts-bar")!.animate(
         [{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "none" }],
-        { duration: 500, delay: 220, easing: EASE_OUT, fill: "backwards" },
+        { duration: 500, delay: 380, easing: EASE_OUT, fill: "backwards" },
       );
       visibleItems().forEach((el, i) =>
         el.animate(
           [{ opacity: 0, transform: "translateY(26px) scale(0.96)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
-          { duration: 620, delay: 260 + Math.min(i, 14) * 38, easing: EASE_OUT, fill: "backwards" },
+          { duration: 620, delay: 420 + Math.min(i, 14) * 36, easing: EASE_OUT, fill: "backwards" },
         ),
       );
       grow.finished.finally(() => (busy = false));
@@ -363,7 +368,15 @@ const png = await rasterize(sheet, 1000, 290);`;
       const content = [panel.querySelector<HTMLElement>(".parts-bar")!, scroller];
       const fade = content.map((el) => el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.985)" }], { duration: 200, easing: EASE_IN, fill: "forwards" }));
       scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 570, easing: "linear", fill: "forwards" }).finished.then((a) => a.cancel());
-      await panel.animate([{ clipPath: full }, { clipPath: rectInset(galleryRect(), 28) }], { duration: 480, delay: 90, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished;
+      const b = openBtn.getBoundingClientRect();
+      await panel.animate(
+        [
+          { clipPath: full, backgroundColor: getComputedStyle(panel).backgroundColor },
+          { clipPath: rectInset(b, b.height / 2), backgroundColor: "#ffffff", offset: 0.86 },
+          { clipPath: rectInset(b, b.height / 2), backgroundColor: "rgb(255 255 255 / 0)" },
+        ],
+        { duration: 560, delay: 90, easing: "cubic-bezier(0.7, 0, 0.25, 1)" },
+      ).finished;
       finish();
       fade.forEach((a) => a.cancel());
       // The featured tiles settle back in where the panel folded down.
@@ -530,10 +543,11 @@ const png = await rasterize(sheet, 1000, 290);`;
   .parts-open:active { transform: translateY(1px); border-bottom-width: 2px; }
   .parts-open span { font: 600 0.75rem var(--font-mono); background: var(--cream); padding: 3px 8px; border-radius: 999px; }
 
+  /* The panel leaves the flow when fixed; the button stays where it was, at the bottom. */
+  .parts.is-open { align-content: end; }
   .parts.is-open .parts-panel { position: fixed; inset: 0; width: auto; grid-template-columns: minmax(0, 1fr); z-index: 100; grid-template-rows: auto 1fr; background: var(--bg); box-shadow: 0 30px 80px rgb(27 33 48 / 0.25); }
   .parts.is-open .parts-bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #1b213014; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
   .parts.is-open .parts-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(16px, 4vw, 40px) 64px; }
-  .parts.is-open .parts-open { visibility: hidden; }
   .parts-title { display: grid; line-height: 1.2; flex: none; }
   .parts-title strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.25rem; color: var(--ink); }
   .parts-title span { font: 500 0.75rem var(--font-mono); color: var(--muted); }
