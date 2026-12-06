@@ -21,7 +21,7 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | | swoth.dev | figurine |
 |---|---|---|
 | Düzen | Sola yaslı sütun, solda yapışkan menü | Ortalanmış 1120 px kap, üstte yapışkan menü |
-| Hero | Sola yaslı metin | İki sütunlu sola yaslı metin, altında yedi kişilik figür dizisi |
+| Hero | Sola yaslı metin | Ortalanmış metin, altında yedi kişilik figür dizisi |
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
 | Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
@@ -118,16 +118,16 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
   - Yapışkan, 68 px yükseklik.
   - Sayfanın en üstünde zemin yok. Kayınca 0.35 s içinde bulanık bir zemin belirir: `backdrop-filter: blur(14px)`, `--bg` rengi aşağı doğru şeffaflaşır ve maske ile 28 px kadar menünün altına taşarak söner. Alt çizgi yok.
   - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
-- **Hero:** Üstte iki sütunlu metin bloğu, altında figür dizisi.
-  - Arkasında sol üstte gök ve şeftali tonlarından bulanık bir ışıma.
-  - Solda iki satırlık başlık: "Draw people" / [yüz hapı] "from data." İkinci satır italik ve `--accent`. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır.
-  - Sağda, başlığın alt çizgisine hizalı: rozet ("v0 · React + SVG"), açıklama, birincil düğme ve kopyalanan kurulum komutu (`$ bun add …` · "copy"), kesikli çizginin altında üç sayı (parça, paket, çekirdek bağımlılığı).
-  - 1180 px altında sütunlar alt alta, her şey sola yaslı.
+- **Hero:** Ortalanmış metin, altında figür dizisi.
+  - Arkasında ortada gök ve şeftali tonlarından bulanık bir ışıma.
+  - İki satırlık başlık, ortalı: "Draw people" / [yüz hapı] "from data." İkinci satır italik ve `--accent`. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır; yüzler yaylanarak belirir.
+  - Altında ortalı açıklama, birincil düğme ve kopyalanan kurulum komutu (`$ bun add …` · "copy"), kesikli çizginin altında üç sayı (parça, paket, çekirdek bağımlılığı). Rozet yok.
   - Ardından tam kap genişliğinde, krem zeminli figür dizisi (`HeroLineup`):
     - Yedi kişi, `lineup(seed)` ile tüm gardıroptan rastgele giydirilir (`site/src/lib/lineup.ts`). Kadın ve erkek sırayla dizilir; takım ceketi hep kumaş pantolon ve klasik ayakkabıyla gelir.
     - Ortadaki en büyük, kenarlara doğru küçülür (ölçek 1 → 0.84); komşular hafifçe üst üste biner, her birinin altında yumuşak bir zemin gölgesi var.
     - Bir kişiye tıklayınca 10 px yükselir ve göğüs hizasında beyaz bir kart açılır: parçalar `slot` · renk noktası · `id`. Dışarı tıklamak kartı kapatır.
-    - Sağ üstte "Shuffle": yeni seed, figürler 45 ms arayla aşağıdan yaylanarak gelir. Solda `lineup(seed)` hapı, ortada el yazısıyla "click anyone".
+    - Düğme yok: her ziyarette sayfa yüklenince yeni bir seed seçilir (`lineup-seed.ts`), başlıktaki yüzler ve dizi aynı kişileri gösterir. Sunucu seed 7 ile çizer, o çizim seed değişene kadar gizli kalır; figürler 45 ms arayla aşağıdan yaylanarak gelir. Üstte el yazısıyla "click anyone".
+    - Zemin kutu değil: ortada `--cream`, kenarlara doğru her yönde sayfaya karışan dairesel bir gradyan. Zemin çizgisi de iki yanda söner.
     - Tablette beş, telefonda üç kişi; telefonda kart dizinin üstünde ortalanır.
 - **Bölümler arası:** `clamp(88px, 12vw, 140px)`.
 - **Bölüm başlığı:** Ortalanmış etiket ve h2, h2'nin altında en fazla 52ch genişlikte açıklama.
@@ -177,7 +177,7 @@ Z Z Y         Y Z Z
 ## 8. Bileşenler
 
 ### Figür dizisi (hero)
-- `--cream` zemin, 28 px köşe, alt kenarda kesikli bir zemin çizgisi. Ayrıntılar Hero maddesinde.
+- Ortadan dışa sönen `--cream` dairesel gradyan, ayakların altında iki yanda sönen kesikli bir zemin çizgisi. Ayrıntılar Hero maddesinde.
 - Figürler düğmedir (`aria-pressed`); kart `role="note"`. Hareket `prefers-reduced-motion` ile kapanır.
 
 ### Kaydırma çubuğu

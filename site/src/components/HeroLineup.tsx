@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CharacterSpec } from "@figurine/core";
 import { Character } from "@figurine/react";
 import { lineup } from "../lib/lineup";
+import { FIRST_SEED, useLineupSeed } from "../lib/lineup-seed";
 import "./HeroLineup.css";
 
 /** Scale per place, centre largest: a shallow arc that reads as a group photo. */
 const SCALE = [0.84, 0.9, 0.96, 1, 0.96, 0.9, 0.84];
-const FIRST_SEED = 7;
 
 type Row = { slot: string; id: string; color?: string };
 
@@ -24,14 +24,14 @@ const label = (spec: CharacterSpec) =>
 
 /**
  * Hero line-up: seven people dressed from the whole wardrobe. Clicking one lifts it and shows
- * the spec it is drawn from; Shuffle redresses the row with a new seed.
+ * the spec it is drawn from. Every visit dresses a new group (see lineup-seed.ts).
  */
 export default function HeroLineup() {
-  const [seed, setSeed] = useState(FIRST_SEED);
+  const seed = useLineupSeed();
   const [picked, setPicked] = useState<number | null>(null);
   const specs = useMemo(() => lineup(seed), [seed]);
   const root = useRef<HTMLDivElement>(null);
-  const shuffled = seed !== FIRST_SEED;
+  const ready = seed !== FIRST_SEED;
 
   // A click outside the row closes the card.
   useEffect(() => {
@@ -44,26 +44,11 @@ export default function HeroLineup() {
 
   return (
     <div className="lineup" ref={root}>
-      <div className="lineup-bar">
-        <span className="lineup-seed">
-          <code>lineup({seed})</code>
-        </span>
-        <span className="lineup-hint" aria-hidden="true">
-          click anyone
-        </span>
-        <button
-          type="button"
-          className="lineup-shuffle"
-          onClick={() => {
-            setSeed(Math.floor(Math.random() * 9000) + 1000);
-            setPicked(null);
-          }}
-        >
-          Shuffle <span aria-hidden="true">↻</span>
-        </button>
-      </div>
+      <span className="lineup-hint" aria-hidden="true">
+        click anyone
+      </span>
 
-      <ol className="lineup-row" aria-label="Seven generated figures">
+      <ol className="lineup-row" aria-label="Seven generated figures" data-ready={ready}>
         {specs.map((spec, i) => {
           const on = picked === i;
           const side = i < 3 ? "start" : i > 3 ? "end" : "mid";
@@ -71,7 +56,7 @@ export default function HeroLineup() {
             <li key={`${seed}-${i}`} className={`lineup-slot slot-${i}`} data-on={on} style={{ "--i": i, "--r": SCALE[i] } as React.CSSProperties}>
               <button
                 type="button"
-                className={`lineup-fig${shuffled ? " pop" : ""}`}
+                className={`lineup-fig${ready ? " pop" : ""}`}
                 aria-pressed={on}
                 aria-label={label(spec)}
                 onClick={() => setPicked(on ? null : i)}
