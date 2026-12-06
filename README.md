@@ -1,0 +1,119 @@
+# figurine
+
+Katmanlı SVG insan figürleri çizen TypeScript kütüphanesi. Bir karakter tamamen veridir (`CharacterSpec`): kıyafet, yüz, saç, aksesuar ve eldeki eşyalar parça olarak eklenir, renkler parametre, gölgeler otomatik.
+
+| Paket | Ne yapar |
+|---|---|
+| `@figurine/core` | Spec → `RenderNode` ağacı, iskelet, katmanlar, parça kayıt sistemi, `toSvgString`. Framework'ten bağımsız. |
+| `@figurine/parts` | Varsayılan parça seti (yüz, saç, kıyafet, aksesuar, eşya), hazır karakterler, rastgele üretici. |
+| `@figurine/react` | `<Character />` bileşeni. |
+| `@figurine/export` | Sprite sheet SVG'si ve tarayıcıda PNG'ye çevirme (PixiJS/Phaser için). |
+
+## Geliştirme
+
+```bash
+pnpm install
+pnpm test            # vitest, tüm paketler
+pnpm typecheck
+pnpm build
+pnpm storybook       # http://localhost:6006
+```
+
+Windows'ta uzun yol sorunları yüzünden `pnpm-workspace.yaml` içinde `nodeLinker: hoisted` var ve paket betikleri `pnpm -r` yerine `scripts/each.mjs` ile çalışıyor.
+
+## Kullanım
+
+```tsx
+import { Character } from "@figurine/react";
+import { registerDefaultParts, newsAnchorFemale } from "@figurine/parts";
+
+registerDefaultParts(); // uygulama açılışında bir kez
+
+export function Studio() {
+  return <Character spec={newsAnchorFemale} size={240} title="Haber sunucusu" />;
+}
+```
+
+`shading={false}` gölgeleri kaldırır. Aynı sayfada birden fazla karakter olabilir: clipPath id'leri her bileşen için ayrı önekle üretilir.
+
+React olmadan:
+
+```ts
+import { compose, toSvgString } from "@figurine/core";
+import { registerDefaultParts, generateCharacter } from "@figurine/parts";
+
+registerDefaultParts();
+const svg = toSvgString(compose(generateCharacter(42), { idPrefix: "npc42" }));
+```
+
+### Spec
+
+```ts
+const spec: CharacterSpec = {
+  body: { type: "female", skin: "#eac09a" },   // kayıtlı bir vücut tipi
+  face: { eyes: "female", mood: "smile", lip: "#b03a4a" },
+  hair: { style: "long", color: "#6b3a22" },
+  outfit: [
+    { slot: "top", id: "blazer", color: "#a3202f" },
+    { slot: "inner", id: "blouse", color: "#f3ede1" },
+    { slot: "bottom", id: "pencilSkirt", color: "#a3202f" },
+    { slot: "feet", id: "heels" },
+  ],
+  accessories: [{ id: "necklace" }, { id: "pearlEarrings" }],
+  hands: { right: "microphone", left: "cueCards" },
+  pose: {
+    armRight: { shoulder: 14, elbow: -150 },   // derece, SVG saat yönü
+    armLeft: { shoulder: -10, elbow: 34 },
+  },
+};```
+
+Spec `compose` içinde doğrulanır: hatalı renk (`#rrggbb` değilse) ya da eksik alan, hatalı alanların yollarını taşıyan `InvalidSpecError` fırlatır; kayıtlı olmayan parça, slot ve id'yi söyleyen `PartNotFoundError` fırlatır.
+
+## Yeni parça eklemek
+
+Parça, bir slot ve id ile kaydedilen bir `PartDef`'tir. Her katman için bir fonksiyon döndürür; koordinatlar 400 birim genişlikte, merkezi x=200 olan çerçevededir (kafa tepesi y=40, ayak tabanı y=544).
+
+```ts
+import { el, registerPart, shadeNode, type PartDef } from "@figurine/core";
+
+const beanie: PartDef = {
+  id: "beanie",
+  slot: "accessory",
+  clips: (ctx) => [
+    el("clipPath", { id: ctx.id("beanie") }, el("path", { d: "M170,72 Q170,30 200,30 Q230,30 230,72Z" })),
+  ],
+  layers: {
+    headwear: (ctx) => [
+      el("path", { d: "M170,72 Q170,30 200,30 Q230,30 230,72Z", fill: ctx.color }),
+      // Gölge düğümleri shading:false ile kalkar; clip ile parçanın şekline kırpılır.
+      shadeNode(el("rect", { x: 210, y: 28, width: 24, height: 48, fill: ctx.shade(ctx.color, -0.3), "clip-path": `url(#${ctx.id("beanie")})` })),
+    ],
+  },
+};
+
+registerPart(beanie);
+// spec.accessories: [{ id: "beanie", color: "#2e6b4f" }]
+```
+
+- `ctx.body` vücut ölçülerini verir; sabit sayı yerine bunları kullanın ki parça her vücut tipine otursun.
+- `ctx.id()` ile üretilmeyen clip id'leri sayfada çakışır.
+- Bilekte çizilecekler için `cuff(ctx, side, wristHalfWidth, forearmLength)`.
+- Eldeki eşyalar `slot: "items"` ve `draw(ctx)` kullanır: orijin el merkezi, +y ön kol yönü. `upright: true` eşyayı kol nasıl dönerse dönsün dik tutar, `overHand: true` eli kapatır.
+
+Katman sırası `DEFAULT_LAYER_ORDER`'dadır; bir poz `pose.layerOrder` ile seçtiği katmanları en üste taşıyabilir (örn. mikrofonlu kolu kafanın önüne).
+
+## Yeni vücut tipi eklemek
+
+```ts
+import { registerBodyType, MALE } from "@figurine/core";
+
+registerBodyType({
+  ...MALE,
+  id: "broad",
+  torso: { ...MALE.torso, sh: 72, wa: 60 },
+  arm: { ...MALE.arm, jx: 62, uw: [16, 12] },
+});
+// spec.body: { type: "broad", skin: "#dba977" }
+```
+
+Ölçüler baş birimine (72) göre verilir. Bacaklar ve kıyafet kalıpları `sex` alanına göre seçildiği için yeni tip mevcut bir `sex` değerini kullanır.
