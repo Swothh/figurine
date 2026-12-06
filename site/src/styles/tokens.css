@@ -1,49 +1,50 @@
-/* Single source for the site's design tokens. Keep in step with DESIGN.md §2–6. */
+/* Single source for the site's design tokens. Keep in step with DESIGN.md §3–7. */
 :root {
   color-scheme: light;
-  --paper: #f7f5f0;
-  --surface: #eeece6;
-  --surface-hover: #e9e6df;
-  --ink: #1f2330;
-  --copy: #45464d;
-  --muted: #68686f;
-  --faint: #a6a49e;
+  --bg: #fbf9f4;
+  --cream: #f3ede1;
+  --cream-2: #ece4d4;
+  --navy: #2b3446;
+  --navy-ink: #f3ede1;
+  --navy-soft: #c4c2c0;
+  --rose: #f6e3e1;
+  --ink: #1b2130;
+  --copy: #474b57;
+  --muted: #666a75;
   --accent: #c8323f;
-  --accent-ink: #b02a37;
-  --brand-navy: #2b3446;
-  --brand-cream: #f3ede1;
-  --line: #1f23301a;
-  --soft-line: #1f233012;
-  --chip: #f7f5f0b8;
-  --watermark: #e4e0d8;
-  --mobile-header: #f7f5f0e6;
+  --accent-ink: #a92a36;
+  --line: #1b213014;
+  --grid: #1b21300f;
+  --nav-bg: #fbf9f4d9;
 
-  --radius: 22px;
-  --radius-sm: 14px;
-  --column: 714px;
-  --wide: 960px;
+  --radius-lg: 28px;
+  --radius: 18px;
+  --radius-sm: 8px;
+  --container: 1120px;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --t: 0.2s;
 
-  --font-sans: "Manrope Variable", Manrope, system-ui, sans-serif;
-  --font-hand: "Gochi Hand", cursive;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #111319;
-  --surface: #1a1d26;
-  --surface-hover: #222633;
-  --ink: #f2efe8;
-  --copy: #c9c6bf;
-  --muted: #a29f99;
-  --faint: #6f6d6a;
+  --bg: #0f131c;
+  --cream: #171c28;
+  --cream-2: #1f2635;
+  --navy: #243049;
+  --navy-ink: #f3ede1;
+  --navy-soft: #c4c2c0;
+  --rose: #2a1c24;
+  --ink: #f1ede4;
+  --copy: #c3c1bb;
+  --muted: #9a9a9f;
   --accent: #ff6b77;
   --accent-ink: #ff6b77;
-  --line: #ffffff17;
-  --soft-line: #ffffff12;
-  --chip: #111319b3;
-  --watermark: #222633;
-  --mobile-header: #111319e6;
+  --line: #ffffff14;
+  --grid: #ffffff0d;
+  --nav-bg: #0f131cd9;
 }

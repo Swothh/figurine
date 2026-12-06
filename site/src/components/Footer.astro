@@ -2,16 +2,22 @@
 import { wordmark } from "../lib/logo";
 ---
 <footer class="footer">
-  <div class="row">
-    <span>© 2026 figurine</span>
-    <span>MIT lisansı</span>
+  <div class="container inner">
+    <div class="word" set:html={wordmark("ft")} />
+    <nav aria-label="Alt bağlantılar">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#kurulum">Kurulum</a>
+      <a href="#parcalar">Parçalar</a>
+    </nav>
+    <p>© 2026 figurine · MIT</p>
   </div>
-  <div class="watermark" aria-hidden="true" set:html={wordmark("wm")} />
 </footer>
 <style>
-  .footer { margin-top: 124px; border-top: 1px solid var(--line); }
-  .row { display: flex; justify-content: space-between; padding: 22px 0; font-size: 0.75rem; color: var(--muted); }
-  .watermark { color: var(--watermark); height: 150px; overflow: hidden; margin-top: 8px; }
-  .watermark :global(svg) { width: 100%; height: auto; display: block; }
-  .watermark :global(circle) { fill: var(--watermark); }
+  .footer { margin-top: clamp(88px, 12vw, 140px); background: var(--cream); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .inner { display: grid; justify-items: center; gap: 14px; padding: 48px 0 40px; text-align: center; }
+  .word { height: 44px; color: var(--ink); }
+  .word :global(svg) { height: 100%; width: auto; display: block; }
+  nav { display: flex; gap: 20px; font-size: 0.9375rem; font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+  p { font-size: 0.8125rem; color: var(--muted); }
 </style>

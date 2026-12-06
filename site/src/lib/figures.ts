@@ -62,3 +62,19 @@ export const galleryTiles: { part: string; spec: CharacterSpec }[] = [
     spec: { ...male, hands: { right: "pen" }, pose: { ...newsAnchorMale.pose, armLeft: relaxed.armLeft }, outfit: male.outfit.map((o) => (o.slot === "top" || o.slot === "bottom" ? { ...o, color: "#4b3a2a" } : o)) },
   },
 ];
+
+/** The same figure in a few arm poses, for the skeleton tile. */
+export const poses: { label: string; pose: CharacterSpec["pose"] }[] = [
+  { label: "dinlenme", pose: relaxed },
+  { label: "sunum", pose: newsAnchorMale.pose },
+  { label: "kollar açık", pose: { armRight: { shoulder: 62, elbow: 10 }, armLeft: { shoulder: -62, elbow: -10 } } },
+  { label: "el sallama", pose: { armRight: { shoulder: 150, elbow: 28 }, armLeft: { shoulder: -8, elbow: 12 } } },
+];
+
+/** Frames for the sprite-sheet strip: one arm swinging. */
+export const spriteFrames: CharacterSpec["pose"][] = [0, 30, 60, 90, 120].map((a) => ({
+  armRight: { shoulder: a, elbow: -a / 3 },
+  armLeft: { shoulder: -8, elbow: 12 },
+}));
+
+export const posedMale = male;

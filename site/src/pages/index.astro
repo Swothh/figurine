@@ -1,12 +1,37 @@
 ---
 import Base from "../layouts/Base.astro";
-import Logo from "../components/Logo.astro";
 import Code from "../components/Code.astro";
 import FigureStage from "../components/FigureStage.tsx";
+import ShadingToggle from "../components/ShadingToggle.tsx";
+import SeedGrid from "../components/SeedGrid.tsx";
 import { Character } from "@figurine/react";
-import { dressingSteps, galleryTiles, newsAnchorFemale } from "../lib/figures";
+import { dressingSteps, galleryTiles, posedMale, poses, spriteFrames } from "../lib/figures";
+import type { CharacterSpec } from "@figurine/core";
 
-const install = `pnpm add @figurine/react @figurine/parts`;
+const demoSpec: CharacterSpec = {
+  body: { type: "female", skin: "#eac09a" },
+  face: { eyes: "female", mood: "smile", lip: "#b03a4a" },
+  hair: { style: "bun", color: "#2e211a" },
+  outfit: [
+    { slot: "top", id: "blazer", color: "#2b3446" },
+    { slot: "inner", id: "blouse", color: "#f3ede1" },
+    { slot: "bottom", id: "pencilSkirt", color: "#2b3446" },
+    { slot: "feet", id: "heels" },
+  ],
+  hands: { right: "microphone" },
+  pose: { armRight: { shoulder: 14, elbow: -150 }, armLeft: { shoulder: -8, elbow: 12 } },
+};
+const demoCode = `{
+  body: { type: "female", skin: "#eac09a" },
+  hair: { style: "bun", color: "#2e211a" },
+  outfit: [
+    { slot: "top", id: "blazer", color: "#2b3446" },
+    { slot: "bottom", id: "pencilSkirt", color: "#2b3446" },
+  ],
+  hands: { right: "microphone" },
+}`;
+
+const install = `bun add @figurine/react @figurine/parts`;
 const usage = `import { Character } from "@figurine/react";
 import { registerDefaultParts, newsAnchorFemale } from "@figurine/parts";
 
@@ -15,164 +40,242 @@ registerDefaultParts(); // uygulama açılışında bir kez
 export function Studio() {
   return <Character spec={newsAnchorFemale} size={240} title="Haber sunucusu" />;
 }`;
-const spec = `{
-  body: { type: "female", skin: "#eac09a" },
-  hair: { style: "bun", color: "#2e211a" },
-  outfit: [
-    { slot: "top", id: "blazer", color: "#a3202f" },
-    { slot: "bottom", id: "pencilSkirt", color: "#a3202f" },
-  ],
-  hands: { right: "microphone" },
-}`;
+const noReact = `import { compose, toSvgString } from "@figurine/core";
 
-const exportsList = [
-  ["toSvgString", "Render ağacını SVG metnine çevirir; sunucuda, Node'da, her yerde.", "@figurine/core"],
-  ["spriteSheetSvg", "Aynı karakteri birçok pozda tek bir sprite sheet'e dizer.", "@figurine/export"],
-  ["rasterize", "SVG'yi tarayıcıda PNG'ye çevirir; PixiJS ve Phaser dokusu için.", "@figurine/export"],
-];
+const svg = toSvgString(compose(spec)); // düz SVG metni`;
 ---
 <Base title="figurine — veriden 2D insan figürleri" description="Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri çizen TypeScript kütüphanesi.">
-  <section id="genel" class="hero">
-    <header class="top" data-hero-logo>
-      <Logo id="hero" height={40} />
-      <a class="pill" href="#kurulum">Kurulum <span aria-hidden="true">↓</span></a>
-    </header>
+  <section class="hero container">
+    <span class="chip">v0 · React + SVG</span>
     <h1>Karakterleri veriden çiz.</h1>
     <p class="lead">Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri. Bir JSON nesnesi, bir React bileşeni.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#kurulum">Kuruluma geç</a>
+      <a class="btn btn-ghost" href="#ozellikler">Neler yapabilir? <span aria-hidden="true">↓</span></a>
+    </div>
     <FigureStage client:load />
   </section>
 
-  <section id="kavramlar">
-    <h2 class="label">Kavramlar</h2>
-    <div class="cards">
-      <article class="card">
-        <h3>Karakter bir veri nesnesi</h3>
-        <p>Çizim tamamen <code>CharacterSpec</code>'ten türetilir. Kaydedin, ağdan gönderin, seed ile yeniden üretin.</p>
-        <Code code={spec} lang="ts" />
+  <section id="ozellikler" class="section container">
+    <header class="head">
+      <span class="eyebrow">Özellikler</span>
+      <h2>Bir figür, birçok katman.</h2>
+      <p>Her parça kendi katmanına, kendi gölgesiyle çizilir. Hepsi aynı veri nesnesinden.</p>
+    </header>
+
+    <div class="bento bento-a">
+      <article class="tile tile-x tone-cream">
+        <div class="tile-text">
+          <h3>Karakter bir veri nesnesi</h3>
+          <p>Çizim tamamen <code>CharacterSpec</code>'ten türetilir. Kaydedin, ağdan gönderin, aynı spec her zaman aynı figürü verir.</p>
+        </div>
+        <div class="split">
+          <Code code={demoCode} lang="ts" />
+          <div class="split-figure"><Character spec={demoSpec} size={150} title="Spec'ten çizilen figür: topuz saç, lacivert blazer, mikrofon" /></div>
+        </div>
       </article>
-      <article class="card">
-        <h3>Katman katman giydirme</h3>
-        <p>Her parça kendi katmanına çizilir; gövde, gömlek, ceket ve yaka doğru sırada üst üste biner.</p>
-        <div class="steps">
-          {dressingSteps.map((s) => (
+
+      <article class="tile tile-y tone-navy">
+        <div class="tile-text">
+          <h3>Katman katman giydirme</h3>
+          <p>Gövde, gömlek, ceket ve yaka doğru sırada üst üste biner; kıyafet dizisinin sırası önemli değil.</p>
+        </div>
+        <ol class="steps">
+          {dressingSteps.map((s, i) => (
+            <li>
+              <span class="step-fig"><Character spec={s.spec} size={74} title={`Figür, ${s.label}`} /></span>
+              <span class="step-label"><span class="step-n">0{i + 1}</span>{s.label}</span>
+            </li>
+          ))}
+        </ol>
+      </article>
+
+      <article class="tile tile-z tone-rose">
+        <div class="tile-text">
+          <h3>Gölgeler otomatik</h3>
+          <p>Işık sol üstten gelir; gölge tonları ana renkten türetilir ve parçanın şekline kırpılır.</p>
+        </div>
+        <ShadingToggle client:visible />
+      </article>
+    </div>
+
+    <div class="bento bento-b">
+      <article class="tile tile-y tone-cream">
+        <div class="tile-text">
+          <h3>Rastgele NPC</h3>
+          <p><code>generateCharacter(seed)</code> aynı seed'den hep aynı karakteri üretir.</p>
+        </div>
+        <SeedGrid client:visible />
+      </article>
+
+      <article class="tile tile-x tone-navy">
+        <div class="tile-text">
+          <h3>İskelet ve pozlar</h3>
+          <p>Kollar omuz ve dirsek açısıyla döner; eldeki eşya elle birlikte gider.</p>
+        </div>
+        <div class="inner-stage poses">
+          {poses.map((p) => (
             <figure>
-              <Character spec={s.spec} size={96} title={`Figür, ${s.label}`} />
-              <figcaption class="chip">{s.label}</figcaption>
+              <Character spec={{ ...posedMale, pose: p.pose }} size={104} title={`Figür, ${p.label} pozu`} />
+              <figcaption class="chip">{p.label}</figcaption>
             </figure>
           ))}
         </div>
       </article>
-      <article class="card">
-        <h3>Gölgeler otomatik</h3>
-        <p>Işık sol üstten gelir; gölge tonları ana renkten türetilir ve parçanın şekline kırpılır. <code>shading={"{false}"}</code> hepsini kaldırır.</p>
-        <div class="steps two">
-          <figure>
-            <Character spec={newsAnchorFemale} size={110} shading={false} title="Gölgesiz figür" />
-            <figcaption class="chip">shading: false</figcaption>
-          </figure>
-          <figure>
-            <Character spec={newsAnchorFemale} size={110} title="Gölgeli figür" />
-            <figcaption class="chip">varsayılan</figcaption>
-          </figure>
+
+      <article class="tile tile-z tone-cream">
+        <div class="tile-text">
+          <h3>Oyun motoruna hazır</h3>
+          <p><code>spriteSheetSvg</code> pozları tek sayfaya dizer, <code>rasterize</code> PNG'ye çevirir; PixiJS ve Phaser için.</p>
+        </div>
+        <div class="strip" role="img" aria-label="Kolunu kaldıran figürün beş karelik sprite sheet'i">
+          {spriteFrames.map((pose, i) => (
+            <span class="frame"><Character spec={{ ...posedMale, pose }} size={74} /><span class="frame-n">{i}</span></span>
+          ))}
         </div>
       </article>
     </div>
   </section>
 
-  <section id="kurulum">
-    <h2 class="label">Kurulum</h2>
+  <section id="kurulum" class="section container narrow">
+    <header class="head">
+      <span class="eyebrow">Kurulum</span>
+      <h2>Üç satırda ilk karakter.</h2>
+    </header>
     <div class="stack">
       <Code code={install} lang="bash" />
       <Code code={usage} lang="tsx" />
-      <p class="note-text">React olmadan da çalışır: <code>toSvgString(compose(spec))</code> düz SVG metni verir.</p>
+      <Code code={noReact} lang="ts" />
     </div>
   </section>
 
-  <section id="parcalar" class="wide">
-    <h2 class="label">Parçalar</h2>
+  <section id="parcalar" class="section container">
+    <header class="head">
+      <span class="eyebrow">Parçalar</span>
+      <h2>Hazır parça seti.</h2>
+      <p>Saç, sakal, kıyafet, aksesuar ve eldeki eşyalar. Kendi parçanızı <code>registerPart</code> ile ekleyin.</p>
+    </header>
     <div class="gallery">
       {galleryTiles.map((t) => (
-        <figure class="tile">
+        <figure class="g-tile">
           <Character spec={t.spec} size={120} title={`Figür, ${t.part} parçasıyla`} />
           <figcaption>{t.part}</figcaption>
         </figure>
       ))}
     </div>
   </section>
-
-  <section id="disa-aktarma">
-    <h2 class="label">Dışa aktarma</h2>
-    <ul class="rows">
-      {exportsList.map(([name, text, pkg], i) => (
-        <li class="row">
-          <span class="num">0{i + 1}</span>
-          <span class="body"><h3><code>{name}</code></h3><span class="desc">{text}</span></span>
-          <span class="meta">{pkg}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
 </Base>
 
 <style>
-  section { padding-top: 116px; }
-  .hero { padding-top: 0; }
-  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 92px; }
-  h1 { font-size: 3.2rem; line-height: 1.08; font-weight: 520; letter-spacing: -0.055em; }
-  .lead { margin-top: 14px; font-size: 1.984rem; line-height: 1.35; font-weight: 480; letter-spacing: -0.04em; color: var(--copy); max-width: 30ch; }
-  h2.label { margin-bottom: 20px; }
-  h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 650; letter-spacing: -0.02em; }
+  /* Hero */
+  .hero { display: grid; justify-items: center; text-align: center; padding-top: clamp(56px, 9vw, 104px); }
+  .hero h1 { margin-top: 20px; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; max-width: 16ch; text-wrap: balance; }
+  .lead { margin-top: 18px; font-size: 1.25rem; line-height: 1.55; font-weight: 450; max-width: 46ch; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
 
-  .cards { display: grid; gap: 14px; }
-  .card { background: var(--surface); border-radius: var(--radius); padding: 26px 28px 28px; display: grid; gap: 12px; transition: background-color var(--t) var(--ease); }
-  .card > p { max-width: 52ch; }
-  .card :global(:not(pre) > code) { background: var(--paper); }
-  .card :global(.code pre) { background: var(--paper) !important; }
-  .steps { display: flex; gap: 18px; align-items: flex-end; margin-top: 6px; }
-  .steps figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  /* Sections */
+  .section { padding-top: clamp(88px, 12vw, 140px); }
+  .narrow { max-width: 820px; }
+  .head { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: 40px; }
+  .head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.1; font-weight: 650; letter-spacing: -0.03em; }
+  .head p { max-width: 52ch; }
 
-  .stack { display: grid; gap: 12px; }
-  .note-text { font-size: 0.875rem; color: var(--muted); }
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(300px, auto); gap: 16px; }
+  .bento + .bento { margin-top: 16px; }
+  .bento-a { grid-template-areas: "x x y" "z z y"; }
+  .bento-b { grid-template-areas: "y x x" "y z z"; }
+  .tile-x { grid-area: x; }
+  .tile-y { grid-area: y; }
+  .tile-z { grid-area: z; }
+  .tile { border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 22px; transition: background-color var(--t) var(--ease); min-width: 0; }
+  .tile-text { display: grid; gap: 8px; }
+  .tile h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
+  .tile p { max-width: 48ch; font-size: 0.975rem; }
+  .tone-cream { background: var(--cream); }
+  .tone-cream:hover { background: var(--cream-2); }
+  .tone-cream :global(:not(pre) > code) { background: var(--bg); }
+  .tone-cream { --code-bg: var(--bg); }
+  .tone-rose { background: var(--rose); }
+  .tone-rose { --code-bg: var(--bg); }
+  .tone-navy { background: var(--navy); color: var(--navy-soft); }
+  .tone-navy h3 { color: var(--navy-ink); }
+  .tone-navy :global(:not(pre) > code) { background: #ffffff14; color: var(--navy-ink); }
 
-  .wide { width: min(var(--wide), calc(100vw - 200px)); }
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .tile { margin: 0; background: var(--surface); border-radius: var(--radius-sm); padding: 14px 10px 12px; display: grid; justify-items: center; gap: 8px; }
-  .tile figcaption { font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); }
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; flex: 1; }
+  .split-figure { display: grid; place-items: center; }
 
-  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .row { display: grid; grid-template-columns: 32px 1fr auto; gap: 14px; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); transition: padding var(--t) var(--ease); }
-  .row:hover { padding-left: 8px; }
-  .num { font-size: 0.6875rem; color: var(--faint); }
-  .body { display: grid; gap: 2px; padding: 12px 0; }
-  .body h3 code { background: none; padding: 0; font-size: 0.95rem; }
-  .desc { font-size: 0.875rem; color: var(--muted); }
-  .meta { font-size: 0.75rem; color: var(--muted); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: center; }
+  .steps li { display: flex; align-items: center; gap: 16px; background: var(--cream); border-radius: var(--radius); padding: 8px 16px; }
+  .step-fig { display: block; height: 74px; overflow: hidden; }
+  .step-fig :global(svg) { margin-top: -6px; }
+  .step-label { display: grid; color: var(--ink); font-weight: 600; font-size: 0.9375rem; }
+  .step-n { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
 
-  /* Figure stage (React island) */
-  :global(.stage) { margin: 56px 0 0; background: var(--surface); border-radius: var(--radius); padding: 22px 28px 26px; }
-  :global(.stage-top) { display: flex; justify-content: space-between; align-items: center; }
-  :global(.stage-top .pill) { background: var(--paper); }
-  :global(.stage-num) { font-size: 0.6875rem; color: var(--faint); }
-  :global(.stage-figures) { position: relative; display: flex; justify-content: center; gap: 28px; padding: 6px 0 4px; }
-  :global(.stage-figures.changed) { animation: fade 0.2s var(--ease); }
-  :global(.stage-chips) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  :global(.note) { position: absolute; font-family: var(--font-hand); font-size: 1.05rem; line-height: 1.2; color: var(--accent); display: flex; align-items: flex-end; gap: 2px; pointer-events: none; }
+  :global(.shade-demo) { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex: 1; flex-wrap: wrap; }
+  :global(.switch) { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; cursor: pointer; padding: 4px; color: var(--ink); font: inherit; }
+  :global(.switch code) { background: var(--bg) !important; }
+  :global(.switch-track) { width: 44px; height: 26px; border-radius: 999px; background: var(--muted); position: relative; transition: background-color var(--t) var(--ease); }
+  :global(.switch[aria-checked="true"] .switch-track) { background: var(--accent); }
+  :global(.switch-thumb) { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform var(--t) var(--ease); }
+  :global(.switch[aria-checked="true"] .switch-thumb) { transform: translateX(18px); }
+  :global(.shade-figures) { display: flex; gap: 8px; }
+
+  :global(.seed-demo) { display: grid; gap: 16px; justify-items: center; flex: 1; align-content: center; }
+  :global(.seed-grid) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  :global(.seed-grid figure) { margin: 0; display: grid; justify-items: center; background: var(--bg); border-radius: 14px; padding: 6px 4px 4px; }
+  :global(.seed-grid figcaption) { font: 500 0.6875rem/1.4 var(--font-mono); color: var(--muted); }
+
+  .inner-stage { background: var(--cream); border-radius: var(--radius); padding: 14px; flex: 1; }
+  .poses { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; }
+  .poses figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  .poses .chip { background: var(--bg); }
+
+  .strip { display: flex; gap: 0; border: 1px dashed var(--muted); border-radius: var(--radius); overflow: hidden; align-self: center; background: var(--bg); }
+  .frame { position: relative; display: block; padding: 4px 8px; border-right: 1px dashed var(--muted); }
+  .frame:last-child { border-right: 0; }
+  .frame-n { position: absolute; top: 4px; left: 6px; font: 500 0.625rem var(--font-mono); color: var(--muted); }
+
+  /* Stage (React island) */
+  :global(.stage) { width: 100%; margin: clamp(48px, 7vw, 72px) 0 0; background: var(--cream); border-radius: var(--radius-lg); padding: 18px 22px 28px; }
+  :global(.stage-bar) { display: flex; justify-content: space-between; align-items: center; }
+  :global(.stage-bar .chip) { background: var(--bg); font-family: var(--font-mono); }
+  :global(.stage-shuffle) { background: var(--bg); }
+  :global(.stage-canvas) { position: relative; margin-top: 10px; }
+  :global(.stage-grid) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  :global(.stage-grid line) { stroke: var(--grid); stroke-width: 1; }
+  :global(.stage-units) { position: absolute; inset: 0 auto 0 0; margin: 0; padding: 0; list-style: none; }
+  :global(.stage-units li) { position: absolute; left: 0; transform: translateY(-50%); font: 500 0.6875rem var(--font-mono); color: var(--muted); }
+  :global(.stage-figures) { position: relative; display: flex; justify-content: center; gap: clamp(12px, 6vw, 72px); height: 100%; }
+  :global(.stage-figures.changed) { animation: fade 0.35s var(--ease); }
+  :global(.note) { position: absolute; font-family: var(--font-hand); font-size: 1.3rem; font-weight: 600; line-height: 1.1; color: var(--accent); display: flex; align-items: flex-end; gap: 2px; pointer-events: none; }
   :global(.note svg) { width: 52px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  :global(.note-arm) { left: 2%; top: 22%; }
-  :global(.note-shade) { right: 2%; top: 46%; }
+  :global(.note-a) { left: 9%; top: 6%; }
+  :global(.note-b) { right: 9%; top: 52%; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-  @media (width <= 600px) {
-    section { padding-top: 72px; }
-    .top { margin-bottom: 48px; }
-    h1 { font-size: 2.4rem; }
-    .lead { font-size: 1.5rem; }
-    .wide { width: auto; }
-    .gallery { grid-template-columns: repeat(2, 1fr); }
-    .steps { gap: 8px; }
-    :global(.stage) { padding: 18px 14px 20px; }
-    :global(.stage-figures) { gap: 4px; }
-    :global(.stage-figures svg) { width: 46%; height: auto; }
+  /* Install */
+  .stack { display: grid; gap: 12px; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .g-tile { margin: 0; background: var(--cream); border-radius: var(--radius); padding: 18px 10px 14px; display: grid; justify-items: center; gap: 8px; transition: background-color var(--t) var(--ease); }
+  .g-tile:hover { background: var(--cream-2); }
+  .g-tile figcaption { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+
+  @media (width <= 860px) {
+    .bento-a, .bento-b { grid-template-columns: 1fr 1fr; grid-template-areas: "x x" "y y" "z z"; }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
     :global(.note) { display: none; }
+  }
+  @media (width <= 600px) {
+    .bento-a, .bento-b { grid-template-columns: 1fr; grid-template-areas: "x" "y" "z"; }
+    .split { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .poses { flex-wrap: wrap; }
+    .strip { max-width: 100%; overflow-x: auto; }
+    :global(.stage-canvas) { height: auto !important; }
+    :global(.stage-figures svg) { width: 46%; height: auto; }
+    :global(.stage-grid), :global(.stage-units) { display: none; }
   }
 </style>
