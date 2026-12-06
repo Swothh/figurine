@@ -313,8 +313,9 @@ const png = await rasterize(sheet, 1000, 290);`;
   .tile { background: var(--tone); --code-bg: #fff; }
   .tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
 
-  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; flex: 1; }
-  .split-figure { display: grid; place-items: center; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: center; flex: 1; }
+  .split-figure { display: grid; place-items: center; min-width: 0; }
+  .split-figure :global(svg) { max-width: 100%; height: auto; }
 
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: center; }
   .steps li { display: flex; align-items: center; gap: 16px; background: var(--on-pastel); border-radius: var(--radius); padding: 8px 16px; }

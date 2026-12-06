@@ -179,12 +179,12 @@ Z Z Y         Y Z Z
 - 1180 px altında spec kartı figürlerin altına iner; 640 px altında ızgara ve notlar gizlenir, sütunlar alt alta dizilir.
 
 ### Oyun alanı (playground)
-- Hero'nun hemen altında, `#oyun`. `--cream` zeminli tek kart; ortada 340 px figür, iki yanında üçer tekerlek.
-- Sol: Saç, Saç rengi, Ten. Sağ: Üst, Alt, Eşya. Seçenekler `site/src/lib/playground.ts` içinde; her seçim `lookToSpec()` ile bir spec'e dönüşür.
-- Tekerlek: beyaz, yükseltilmiş pencere; 5 satır görünür, ortadaki `--butter` bant seçimdir ve bandın figüre bakan ucunda kırmızı bir ok var. Satırlar merkezden uzaklaştıkça `rotateX` ile eğilir ve solar.
-- Fare tekerleğinin bir tıkı ya da bir trackpad kaydırması tam bir satır ilerletir. Dokunmatikte doğal kaydırma ve `scroll-snap` kullanılır; ok tuşları ve ↑↓ düğmeleri de çalışır (`role="listbox"`).
-- Figürün üstünde vücut (Kadın/Erkek) ve ifade seçimi; altında Gözlük, Sakal (erkek) veya İnci küpe (kadın), "Karıştır" ve "Spec'i kopyala".
-- 960 px altında figür en üste geçer, tekerlekler iki sütun olur.
+- Hero'nun hemen altında, `#oyun`. `--cream` zeminli tek kart; ortada 300 px figür.
+- Figürün baş, gövde ve bacak hizasında üç yatay halka var: Saç, Üst, Alt. Her halkada o parçanın diğer seçenekleri, figürün aynı hizasından kesilmiş dilimler olarak iki yana dizilir (her yanda 2). Merkezden uzaklaştıkça küçülür (0.78, 0.58) ve solar; halka dönünce dilimler 0.45 s içinde yer değiştirir.
+- Merkezdeki dilim figürün kendisidir: halkayı çevirmek seçilen parçayı figürün üstüne getirir. Halkanın ortasından geçen kesikli ray, üzerine gelince kırmızılaşır.
+- Döndürme: fare tekerleği ya da trackpad (bir tık bir adım), yana sürükleme (48 px bir adım), yandaki parçaya tıklama, ‹ › düğmeleri, odaktayken ← → tuşları (`role="listbox"`, yatay).
+- Sahnenin altında seçili parçaları gösteren üç çip (Saç, Üst, Alt). Altında kontroller: Vücut, İfade, Eşya grupları; saç rengi ve ten için renk noktaları; Gözlük, Sakal (erkek) veya İnci küpe (kadın); "Karıştır" ve "Spec'i kopyala".
+- Seçenekler `site/src/lib/playground.ts` içinde; her görünüm `lookToSpec()` ile bir spec'e dönüşür.
 
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
