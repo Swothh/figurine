@@ -9,3 +9,8 @@ export type { Point, Side, ArmSolution } from "./skeleton";
 export { el, shadeNode, isRenderNode } from "./render/node";
 export type { RenderNode, AttrValue } from "./render/node";
 export { toSvgString } from "./render/toSvgString";
+export { PartNotFoundError } from "./errors";
+export { registerPart, getPart, hasPart, listParts, clearRegistry } from "./registry";
+export type { PartDef, PartContext, LayerOutput } from "./registry";
+export { compose, DEFAULT_LAYER_ORDER } from "./compose";
+export type { ComposeOptions } from "./compose";

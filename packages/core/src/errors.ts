@@ -1,0 +1,9 @@
+export class PartNotFoundError extends Error {
+  constructor(
+    public readonly slot: string,
+    public readonly id: string,
+  ) {
+    super(`No part registered for slot "${slot}" with id "${id}". Register it with registerPart().`);
+    this.name = "PartNotFoundError";
+  }
+}

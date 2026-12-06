@@ -1,0 +1,118 @@
+import { armClips, drawArm } from "./arm";
+import { getBodyType } from "./body/bodyTypes";
+import { shade } from "./color";
+import { getPart, type LayerOutput, type PartContext, type PartDef } from "./registry";
+import { el, type RenderNode } from "./render/node";
+import type { CharacterSpec, Hex, LayerId, OutfitItem } from "./types";
+
+export const DEFAULT_LAYER_ORDER: LayerId[] = [
+  "ground",
+  "hair-back",
+  "legs",
+  "bottom",
+  "shoes",
+  "neck",
+  "torso",
+  "torso-inner",
+  "arm-left",
+  "ears",
+  "head",
+  "face-skin",
+  "face",
+  "earrings",
+  "hair-front",
+  "headwear",
+  "arm-right",
+];
+
+export interface ComposeOptions {
+  /** Prefix for clipPath ids; give each character on a page its own. */
+  idPrefix?: string;
+  /** false drops every shading node. Default true. */
+  shading?: boolean;
+}
+
+interface Resolved {
+  part: PartDef;
+  color: Hex;
+  item?: OutfitItem;
+}
+
+function resolveParts(spec: CharacterSpec): Resolved[] {
+  const skin = spec.body.skin;
+  const out: Resolved[] = [
+    { part: getPart("body", "base"), color: skin },
+    { part: getPart("eyes", spec.face.eyes), color: skin },
+    { part: getPart("brows", spec.face.eyes), color: spec.hair.color },
+    { part: getPart("mouth", spec.face.mood), color: spec.face.lip ?? skin },
+  ];
+  if (spec.face.facialHair) out.push({ part: getPart("facialHair", spec.face.facialHair), color: spec.hair.color });
+  out.push({ part: getPart("hair", spec.hair.style), color: spec.hair.color });
+  for (const item of spec.outfit) out.push({ part: getPart(item.slot, item.id), color: item.color ?? skin, item });
+  for (const acc of spec.accessories ?? []) out.push({ part: getPart("accessory", acc.id), color: acc.color ?? "#d4af37" });
+  return out;
+}
+
+const asList = (x: LayerOutput): RenderNode[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
+
+function layerOrder(spec: CharacterSpec): LayerId[] {
+  const top = spec.pose.layerOrder ?? [];
+  return [...DEFAULT_LAYER_ORDER.filter((l) => !top.includes(l)), ...top];
+}
+
+function stripShading(node: RenderNode): RenderNode {
+  return {
+    ...node,
+    children: node.children
+      .filter((c) => typeof c === "string" || c.attrs["data-shade"] !== "1")
+      .map((c) => (typeof c === "string" ? c : stripShading(c))),
+  };
+}
+
+function referencedIds(nodes: RenderNode[], into = new Set<string>()): Set<string> {
+  for (const n of nodes) {
+    for (const v of Object.values(n.attrs)) {
+      for (const m of String(v).matchAll(/url\(#([^)]+)\)/g)) if (m[1]) into.add(m[1]);
+    }
+    referencedIds(n.children.filter((c): c is RenderNode => typeof c !== "string"), into);
+  }
+  return into;
+}
+
+/** Turns a character spec into an SVG render tree. */
+export function compose(spec: CharacterSpec, opts: ComposeOptions = {}): RenderNode {
+  const prefix = opts.idPrefix ?? "fig";
+  const shading = opts.shading ?? true;
+  const body = getBodyType(spec.body.type);
+  const base = { spec, body, shade, id: (local: string) => `${prefix}-${local}` };
+
+  const layers = new Map<LayerId, RenderNode[]>(DEFAULT_LAYER_ORDER.map((l) => [l, []]));
+  let clips: RenderNode[] = [];
+
+  for (const { part, color, item } of resolveParts(spec)) {
+    const ctx: PartContext = item ? { ...base, color, item } : { ...base, color };
+    if (part.clips) clips.push(...part.clips(ctx));
+    for (const [layerId, draw] of Object.entries(part.layers) as [LayerId, (c: PartContext) => LayerOutput][]) {
+      layers.get(layerId)?.push(...asList(draw(ctx)));
+    }
+  }
+
+  const armCtx: PartContext = { ...base, color: spec.body.skin };
+  clips.push(...armClips(armCtx));
+  layers.get("arm-left")?.push(drawArm(armCtx, "left"));
+  layers.get("arm-right")?.push(drawArm(armCtx, "right"));
+
+  let groups = layerOrder(spec).map((l) => el("g", { "data-layer": l }, ...(layers.get(l) ?? [])));
+  if (!shading) {
+    groups = groups.map(stripShading);
+    const used = referencedIds(groups);
+    clips = clips.filter((c) => used.has(String(c.attrs.id)));
+  }
+
+  return el(
+    "svg",
+    { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 400 580" },
+    clips.length ? el("defs", {}, ...clips) : null,
+    ...groups,
+  );
+}
