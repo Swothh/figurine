@@ -14,5 +14,5 @@ export { validateSpec } from "./validate";
 export type { SpecError, ValidationResult } from "./validate";
 export { registerPart, getPart, hasPart, listParts, clearRegistry } from "./registry";
 export type { PartDef, PartContext, LayerOutput } from "./registry";
-export { compose, DEFAULT_LAYER_ORDER } from "./compose";
+export { compose, defaultIdPrefix, DEFAULT_LAYER_ORDER } from "./compose";
 export type { ComposeOptions } from "./compose";

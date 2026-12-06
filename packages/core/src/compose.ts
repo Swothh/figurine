@@ -11,7 +11,7 @@ import type { CharacterSpec, Hex, LayerId, OutfitItem } from "./types";
 export { DEFAULT_LAYER_ORDER };
 
 export interface ComposeOptions {
-  /** Prefix for clipPath ids; give each character on a page its own. */
+  /** Prefix for clipPath ids. Defaults to a hash of the spec, unique per distinct character. */
   idPrefix?: string;
   /** false drops every shading node. Default true. */
   shading?: boolean;
@@ -74,11 +74,25 @@ function referencedIds(nodes: RenderNode[], into = new Set<string>()): Set<strin
   return into;
 }
 
+/**
+ * Default clipPath id prefix: a short hash of the spec, so different characters on one page
+ * never share ids while the same spec always gives the same output.
+ */
+export function defaultIdPrefix(spec: CharacterSpec): string {
+  const text = JSON.stringify(spec);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return `fig${(h >>> 0).toString(36)}`;
+}
+
 /** Turns a character spec into an SVG render tree. */
 export function compose(spec: CharacterSpec, opts: ComposeOptions = {}): RenderNode {
   const checked = validateSpec(spec);
   if (!checked.ok) throw new InvalidSpecError(checked.errors);
-  const prefix = opts.idPrefix ?? "fig";
+  const prefix = opts.idPrefix ?? defaultIdPrefix(spec);
   const shading = opts.shading ?? true;
   const body = getBodyType(spec.body.type);
   const base = { spec, body, shade, id: (local: string) => `${prefix}-${local}` };

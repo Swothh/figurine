@@ -43,8 +43,10 @@ import { compose, toSvgString } from "@figurine/core";
 import { registerDefaultParts, generateCharacter } from "@figurine/parts";
 
 registerDefaultParts();
-const svg = toSvgString(compose(generateCharacter(42), { idPrefix: "npc42" }));
+const svg = toSvgString(compose(generateCharacter(42)));
 ```
+
+clipPath id önekleri varsayılan olarak spec'in özetinden üretilir: farklı karakterler aynı HTML sayfasında çakışmaz, aynı spec her zaman aynı çıktıyı verir. Kendi öneki için `compose(spec, { idPrefix: "npc42" })`; sprite sheet için `spriteSheetSvg(spec, poses, frame, columns, { idPrefix })`.
 
 ### Spec
 
@@ -65,7 +67,8 @@ const spec: CharacterSpec = {
     armRight: { shoulder: 14, elbow: -150 },   // derece, SVG saat yönü
     armLeft: { shoulder: -10, elbow: 34 },
   },
-};```
+};
+```
 
 Spec `compose` içinde doğrulanır: hatalı renk (`#rrggbb` değilse) ya da eksik alan, hatalı alanların yollarını taşıyan `InvalidSpecError` fırlatır; kayıtlı olmayan parça, slot ve id'yi söyleyen `PartNotFoundError` fırlatır.
 

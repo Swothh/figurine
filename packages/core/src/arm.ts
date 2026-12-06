@@ -22,7 +22,7 @@ export function drawArm(ctx: PartContext, side: Side, cuffHooks: CuffHook[] = []
   const a = body.arm;
   const angles = side === "right" ? spec.pose.armRight : spec.pose.armLeft;
   const sol = solveArm(body, side, angles);
-  const top = spec.outfit.find((o) => o.slot === "top");
+  const top = spec.outfit.find((o) => o.slot === "top") ?? spec.outfit.find((o) => o.slot === "inner");
   const sleeve: Hex = top?.color ?? spec.body.skin;
   const dark = shade(sleeve, -0.2);
   const skin = spec.body.skin;

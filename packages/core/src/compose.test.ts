@@ -85,6 +85,24 @@ describe("compose", () => {
     expect(a.some((id) => b.includes(id))).toBe(false);
   });
 
+  test("characters composed with default options share no clip ids", () => {
+    const other: CharacterSpec = { ...spec, body: { type: "male", skin: "#8d5a3b" } };
+    const a = clipIds(toSvgString(compose(spec)));
+    const b = clipIds(toSvgString(compose(other)));
+    expect(a.length).toBeGreaterThan(0);
+    expect(a.some((id) => b.includes(id))).toBe(false);
+  });
+
+  test("the default prefix is deterministic for the same spec", () => {
+    expect(toSvgString(compose(spec))).toBe(toSvgString(compose(structuredClone(spec))));
+  });
+
+  test("without a top, arms take the shirt (inner) colour, not skin", () => {
+    registerPart({ id: "test", slot: "inner", layers: {} });
+    const shirtOnly: CharacterSpec = { ...spec, outfit: [{ slot: "inner", id: "test", color: "#f5f5f2" }] };
+    expect(toSvgString(layer(compose(shirtOnly), "arm-right"))).toContain('fill="#f5f5f2"');
+  });
+
   test("arms are drawn in the sleeve colour of the top", () => {
     expect(toSvgString(layer(compose(spec), "arm-right"))).toContain('fill="#2b3446"');
   });

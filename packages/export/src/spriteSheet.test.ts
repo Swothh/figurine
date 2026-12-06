@@ -1,5 +1,5 @@
 import type { Pose } from "@figurine/core";
-import { newsAnchorMale, registerDefaultParts } from "@figurine/parts";
+import { newsAnchorFemale, newsAnchorMale, registerDefaultParts } from "@figurine/parts";
 import { beforeAll, describe, expect, test } from "vitest";
 import { spriteSheetLayout, spriteSheetSvg } from "./spriteSheet";
 
@@ -32,5 +32,18 @@ describe("spriteSheetSvg", () => {
     const svg = spriteSheetSvg(newsAnchorMale, [p1, p2], { w: 100, h: 145 }, 2);
     const ids = [...svg.matchAll(/<clipPath id="([^"]+)"/g)].map((m) => m[1]);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  const ids = (svg: string) => [...svg.matchAll(/<clipPath id="([^"]+)"/g)].map((m) => m[1]);
+
+  test("sheets of two different characters share no clip ids", () => {
+    const a = ids(spriteSheetSvg(newsAnchorMale, [p1], { w: 100, h: 145 }, 1));
+    const b = ids(spriteSheetSvg(newsAnchorFemale, [p1], { w: 100, h: 145 }, 1));
+    expect(a.some((id) => b.includes(id))).toBe(false);
+  });
+
+  test("idPrefix option namespaces every frame", () => {
+    const svg = spriteSheetSvg(newsAnchorMale, [p1, p2], { w: 100, h: 145 }, 2, { idPrefix: "hero" });
+    expect(ids(svg).every((id) => id!.startsWith("hero-f"))).toBe(true);
   });
 });

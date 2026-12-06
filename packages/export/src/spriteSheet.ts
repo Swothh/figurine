@@ -1,4 +1,4 @@
-import { compose, el, toSvgString, type CharacterSpec, type Pose, type RenderNode } from "@figurine/core";
+import { compose, defaultIdPrefix, el, toSvgString, type CharacterSpec, type Pose, type RenderNode } from "@figurine/core";
 
 export interface FrameSize {
   w: number;
@@ -19,11 +19,17 @@ export function spriteSheetLayout(frames: number, frame: FrameSize, columns: num
   return { width: Math.min(frames, columns) * frame.w, height: rows * frame.h, cells };
 }
 
+export interface SpriteSheetOptions {
+  /** Prefix for clipPath ids; frames get `<prefix>-f<i>`. Defaults to a hash of the spec. */
+  idPrefix?: string;
+}
+
 /** One SVG holding the character in each pose, laid out as a sprite sheet. */
-export function spriteSheetSvg(spec: CharacterSpec, poses: Pose[], frame: FrameSize, columns: number): string {
+export function spriteSheetSvg(spec: CharacterSpec, poses: Pose[], frame: FrameSize, columns: number, opts: SpriteSheetOptions = {}): string {
   const layout = spriteSheetLayout(poses.length, frame, columns);
+  const base = opts.idPrefix ?? defaultIdPrefix(spec);
   const frames = poses.map((pose, i) => {
-    const tree = compose({ ...spec, pose }, { idPrefix: `f${i}` });
+    const tree = compose({ ...spec, pose }, { idPrefix: `${base}-f${i}` });
     const cell = layout.cells[i]!;
     return el(
       "svg",
