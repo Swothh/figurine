@@ -89,3 +89,43 @@ describe("compose", () => {
     expect(toSvgString(layer(compose(spec), "arm-right"))).toContain('fill="#2b3446"');
   });
 });
+
+describe("outfit layering", () => {
+  test("lapels get their own layer above the shirt layer", () => {
+    const order = DEFAULT_LAYER_ORDER;
+    expect(order.indexOf("torso-outer")).toBe(order.indexOf("torso-inner") + 1);
+  });
+
+  test("within a layer, inner is drawn before neckwear before top regardless of outfit order", () => {
+    for (const slot of ["inner", "neckwear"]) {
+      registerPart({ id: "t", slot, layers: { "torso-outer": () => el("path", { d: slot }) } });
+    }
+    registerPart({ id: "t2", slot: "top", layers: { "torso-outer": () => el("path", { d: "top" }) } });
+    const s: CharacterSpec = {
+      ...spec,
+      outfit: [
+        { slot: "top", id: "t2", color: "#2b3446" },
+        { slot: "neckwear", id: "t" },
+        { slot: "inner", id: "t" },
+      ],
+    };
+    expect(layer(compose(s), "torso-outer").children.map((c) => (c as RenderNode).attrs.d)).toEqual(["inner", "neckwear", "top"]);
+  });
+
+  test("any part's cuff hook draws at the wrist of the sides it chooses", () => {
+    registerPart({
+      id: "band",
+      slot: "accessory",
+      layers: {},
+      cuff: (_ctx, side) => (side === "left" ? el("rect", { id: "band" }) : null),
+    });
+    const svg = compose({ ...spec, accessories: [{ id: "band" }] });
+    expect(toSvgString(layer(svg, "arm-left"))).toContain('id="band"');
+    expect(toSvgString(layer(svg, "arm-right"))).not.toContain('id="band"');
+  });
+
+  test("accessories see their own colour through ctx.item", () => {
+    registerPart({ id: "specs", slot: "accessory", layers: { face: (ctx) => el("path", { d: "g", stroke: ctx.item?.color ?? "none" }) } });
+    expect(toSvgString(layer(compose({ ...spec, accessories: [{ id: "specs", color: "#111111" }] }), "face"))).toContain('stroke="#111111"');
+  });
+});

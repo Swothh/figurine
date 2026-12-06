@@ -1,4 +1,4 @@
-import { armClips, drawArm } from "./arm";
+import { armClips, drawArm, type CuffHook } from "./arm";
 import { getBodyType } from "./body/bodyTypes";
 import { shade } from "./color";
 import { getPart, type LayerOutput, type PartContext, type PartDef } from "./registry";
@@ -14,6 +14,7 @@ export const DEFAULT_LAYER_ORDER: LayerId[] = [
   "neck",
   "torso",
   "torso-inner",
+  "torso-outer",
   "arm-left",
   "ears",
   "head",
@@ -32,6 +33,13 @@ export interface ComposeOptions {
   shading?: boolean;
 }
 
+/** Draw order inside a layer: garments worn underneath come first. */
+const SLOT_PRIORITY = ["body", "eyes", "brows", "mouth", "facialHair", "hair", "bottom", "feet", "inner", "neckwear", "top", "accessory"];
+const priority = (slot: string) => {
+  const i = SLOT_PRIORITY.indexOf(slot);
+  return i === -1 ? SLOT_PRIORITY.length : i;
+};
+
 interface Resolved {
   part: PartDef;
   color: Hex;
@@ -49,8 +57,11 @@ function resolveParts(spec: CharacterSpec): Resolved[] {
   if (spec.face.facialHair) out.push({ part: getPart("facialHair", spec.face.facialHair), color: spec.hair.color });
   out.push({ part: getPart("hair", spec.hair.style), color: spec.hair.color });
   for (const item of spec.outfit) out.push({ part: getPart(item.slot, item.id), color: item.color ?? skin, item });
-  for (const acc of spec.accessories ?? []) out.push({ part: getPart("accessory", acc.id), color: acc.color ?? "#d4af37" });
-  return out;
+  for (const acc of spec.accessories ?? []) {
+    const item: OutfitItem = acc.color ? { slot: "accessory", id: acc.id, color: acc.color } : { slot: "accessory", id: acc.id };
+    out.push({ part: getPart("accessory", acc.id), color: acc.color ?? "#d4af37", item });
+  }
+  return out.map((r, i) => ({ r, i })).sort((a, b) => priority(a.r.part.slot) - priority(b.r.part.slot) || a.i - b.i).map((x) => x.r);
 }
 
 const asList = (x: LayerOutput): RenderNode[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
@@ -88,10 +99,13 @@ export function compose(spec: CharacterSpec, opts: ComposeOptions = {}): RenderN
 
   const layers = new Map<LayerId, RenderNode[]>(DEFAULT_LAYER_ORDER.map((l) => [l, []]));
   let clips: RenderNode[] = [];
+  const cuffs: CuffHook[] = [];
 
   for (const { part, color, item } of resolveParts(spec)) {
     const ctx: PartContext = item ? { ...base, color, item } : { ...base, color };
     if (part.clips) clips.push(...part.clips(ctx));
+    const cuff = part.cuff;
+    if (cuff) cuffs.push((side, w, fl) => cuff(ctx, side, w, fl));
     for (const [layerId, draw] of Object.entries(part.layers) as [LayerId, (c: PartContext) => LayerOutput][]) {
       layers.get(layerId)?.push(...asList(draw(ctx)));
     }
@@ -99,8 +113,8 @@ export function compose(spec: CharacterSpec, opts: ComposeOptions = {}): RenderN
 
   const armCtx: PartContext = { ...base, color: spec.body.skin };
   clips.push(...armClips(armCtx));
-  layers.get("arm-left")?.push(drawArm(armCtx, "left"));
-  layers.get("arm-right")?.push(drawArm(armCtx, "right"));
+  layers.get("arm-left")?.push(drawArm(armCtx, "left", cuffs));
+  layers.get("arm-right")?.push(drawArm(armCtx, "right", cuffs));
 
   let groups = layerOrder(spec).map((l) => el("g", { "data-layer": l }, ...(layers.get(l) ?? [])));
   if (!shading) {

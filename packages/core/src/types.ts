@@ -9,6 +9,7 @@ export type LayerId =
   | "neck"
   | "torso"
   | "torso-inner"
+  | "torso-outer"
   | "arm-left"
   | "ears"
   | "head"

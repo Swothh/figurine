@@ -1,11 +1,12 @@
 import { forearmPath, upperArmPath } from "./body/geometry";
-import type { PartContext } from "./registry";
-import { getPart } from "./registry";
+import type { LayerOutput, PartContext } from "./registry";
 import { el, shadeNode, type RenderNode } from "./render/node";
 import { HAND_CENTRE, solveArm, type Side } from "./skeleton";
 import type { Hex } from "./types";
 
 const flat = (x: RenderNode | RenderNode[] | null | undefined): RenderNode[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
+
+export type CuffHook = (side: Side, wristHalfWidth: number, forearmLength: number) => LayerOutput;
 
 export function armClips(ctx: PartContext): RenderNode[] {
   const a = ctx.body.arm;
@@ -16,7 +17,7 @@ export function armClips(ctx: PartContext): RenderNode[] {
 }
 
 /** Draws one two-segment arm: sleeve, shading, held item, hand and cuff. */
-export function drawArm(ctx: PartContext, side: Side): RenderNode {
+export function drawArm(ctx: PartContext, side: Side, cuffHooks: CuffHook[] = []): RenderNode {
   const { spec, body, shade } = ctx;
   const a = body.arm;
   const angles = side === "right" ? spec.pose.armRight : spec.pose.armLeft;
@@ -49,9 +50,7 @@ export function drawArm(ctx: PartContext, side: Side): RenderNode {
     ),
   ];
 
-  const inner = spec.outfit.find((o) => o.slot === "inner");
-  const innerPart = inner ? getPart("inner", inner.id) : undefined;
-  const cuff = innerPart?.cuff ? flat(innerPart.cuff({ ...ctx, color: inner?.color ?? "#f5f5f2", item: inner }, a.fw[1], a.fl)) : [];
+  const cuff = cuffHooks.flatMap((hook) => flat(hook(side, a.fw[1], a.fl)));
 
   const forearm = el(
     "g",

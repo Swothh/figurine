@@ -29,3 +29,34 @@ export function layer(svg: RenderNode, id: string): RenderNode {
   if (!g) throw new Error(`layer ${id} missing`);
   return g;
 }
+
+export function anchorMaleLike(): CharacterSpec {
+  return {
+    ...baseSpec("male", { hair: "side", facialHair: "stubble" }),
+    outfit: [
+      { slot: "top", id: "suitJacket", color: "#2b3446" },
+      { slot: "inner", id: "shirt", color: "#f5f5f2" },
+      { slot: "neckwear", id: "tie", color: "#8c1c2c" },
+      { slot: "bottom", id: "trousers", color: "#2b3446" },
+      { slot: "feet", id: "dressShoes" },
+    ],
+    accessories: [{ id: "pocketSquare" }],
+  };
+}
+
+export function anchorFemaleLike(): CharacterSpec {
+  return {
+    ...baseSpec("female", { hair: "long", lip: "#b03a4a" }),
+    outfit: [
+      { slot: "top", id: "blazer", color: "#a3202f" },
+      { slot: "inner", id: "blouse", color: "#f3ede1" },
+      { slot: "bottom", id: "pencilSkirt", color: "#a3202f" },
+      { slot: "feet", id: "heels" },
+    ],
+    accessories: [{ id: "necklace" }, { id: "pearlEarrings" }, { id: "bracelet" }],
+  };
+}
+
+export function withOutfit(body: "male" | "female", ...items: CharacterSpec["outfit"]): CharacterSpec {
+  return { ...baseSpec(body), outfit: items };
+}

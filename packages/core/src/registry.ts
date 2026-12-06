@@ -24,8 +24,8 @@ export interface PartDef {
   layers: Partial<Record<LayerId, (ctx: PartContext) => LayerOutput>>;
   /** clipPath definitions this part references; ids must come from ctx.id(). */
   clips?: (ctx: PartContext) => RenderNode[];
-  /** Drawn at the end of each sleeve (e.g. a shirt cuff). Provided by "inner" outfit parts. */
-  cuff?: (ctx: PartContext, wristHalfWidth: number, forearmLength: number) => LayerOutput;
+  /** Drawn at the wrist of each arm (shirt cuff, bracelet). Return null to skip a side. */
+  cuff?: (ctx: PartContext, side: "left" | "right", wristHalfWidth: number, forearmLength: number) => LayerOutput;
 }
 
 const parts = new Map<string, PartDef>();
