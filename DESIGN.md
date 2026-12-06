@@ -178,6 +178,14 @@ Z Z Y         Y Z Z
 - Notlar: "7 baş boyunda" (ızgaraya oklu), "gölgeler otomatik" (parça listesinin altında). `aria-hidden`; aynı bilgi metinde de geçer.
 - 1180 px altında spec kartı figürlerin altına iner; 640 px altında ızgara ve notlar gizlenir, sütunlar alt alta dizilir.
 
+### Oyun alanı (playground)
+- Hero'nun hemen altında, `#oyun`. `--cream` zeminli tek kart; ortada 340 px figür, iki yanında üçer tekerlek.
+- Sol: Saç, Saç rengi, Ten. Sağ: Üst, Alt, Eşya. Seçenekler `site/src/lib/playground.ts` içinde; her seçim `lookToSpec()` ile bir spec'e dönüşür.
+- Tekerlek: beyaz, yükseltilmiş pencere; 5 satır görünür, ortadaki `--butter` bant seçimdir ve bandın figüre bakan ucunda kırmızı bir ok var. Satırlar merkezden uzaklaştıkça `rotateX` ile eğilir ve solar.
+- Fare tekerleğinin bir tıkı ya da bir trackpad kaydırması tam bir satır ilerletir. Dokunmatikte doğal kaydırma ve `scroll-snap` kullanılır; ok tuşları ve ↑↓ düğmeleri de çalışır (`role="listbox"`).
+- Figürün üstünde vücut (Kadın/Erkek) ve ifade seçimi; altında Gözlük, Sakal (erkek) veya İnci küpe (kadın), "Karıştır" ve "Spec'i kopyala".
+- 960 px altında figür en üste geçer, tekerlekler iki sütun olur.
+
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
 - Üstte h3 ve tek cümlelik açıklama, altta gösterim alanı.
@@ -220,7 +228,7 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 
 | Sayfa | İçerik |
 |---|---|
-| `/` tanıtım | Hero ve sahne → Özellikler (Blok A, Blok B) → Kurulum → Parçalar (8 karo) → footer |
+| `/` tanıtım | Hero ve sahne → Oyun alanı → Özellikler (Blok A, Blok B) → Kurulum → Parçalar (8 karo) → footer |
 | `/docs/*` | Başlangıç, Spec, Katmanlar, Parça yazmak, Vücut tipleri, Dışa aktarma |
 | `/parcalar` | Tam parça galerisi |
 | `/oyun-alani` | Playground |

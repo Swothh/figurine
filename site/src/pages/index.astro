@@ -4,6 +4,7 @@ import Code from "../components/Code.astro";
 import FigureStage from "../components/FigureStage.tsx";
 import ShadingToggle from "../components/ShadingToggle.tsx";
 import SeedGrid from "../components/SeedGrid.tsx";
+import Playground from "../components/Playground.tsx";
 import { Character } from "@figurine/react";
 import { dressingSteps, galleryTiles, newsAnchorFemale, posedMale, poses, spriteFrames } from "../lib/figures";
 import type { CharacterSpec } from "@figurine/core";
@@ -70,6 +71,15 @@ const png = await rasterize(sheet, 1000, 290);`;
       </button>
     </div>
     <FigureStage client:load />
+  </section>
+
+  <section id="oyun" class="section container">
+    <header class="head">
+      <span class="eyebrow">Oyun alanı</span>
+      <h2>Kendi karakterini giydir.</h2>
+      <p>Tekerlekleri çevir; ortaya gelen parça figürün üstüne giyilir. Beğendiğin görünümün spec'ini kopyala.</p>
+    </header>
+    <Playground client:visible />
   </section>
 
   <section id="ozellikler" class="section container">
