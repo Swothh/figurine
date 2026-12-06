@@ -14,6 +14,7 @@
 @import "@fontsource/bebas-neue/400.css";
 @import "@fontsource/special-gothic-expanded-one/400.css";
 @import "@fontsource-variable/gluten/standard.css";
+@import "@fontsource/capriola/400.css";
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }

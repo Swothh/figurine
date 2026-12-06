@@ -76,6 +76,7 @@
         "@fontsource-variable/manrope": "^5.3.2",
         "@fontsource-variable/onest": "^5.3.2",
         "@fontsource/bebas-neue": "^5.3.1",
+        "@fontsource/capriola": "^5.3.1",
         "@fontsource/kalam": "^5.3.1",
         "@fontsource/special-gothic-expanded-one": "^5.3.1",
         "astro": "~7.3.8",
@@ -250,6 +251,8 @@
     "@fontsource-variable/onest": ["@fontsource-variable/onest@5.3.2", "", {}, "sha512-rxvxSvCVTwzIX8tg6GCrvhlumgTmLF1ehIVlUXrw+uiX4neFgS5g8eT3zalksoXjlUzY3igg9Rr72h3hKbwc4w=="],
 
     "@fontsource/bebas-neue": ["@fontsource/bebas-neue@5.3.1", "", {}, "sha512-HGNIidfZwrosUnhuajVMR76AsXsvCXqIAs4/dHcNri/kWXmKBKu08304SgqAIx3FVhLAimwpioSsBgNQGEFC8w=="],
+
+    "@fontsource/capriola": ["@fontsource/capriola@5.3.1", "", {}, "sha512-kBcj2Z7ZyYCjiCB8kkmRBKI1GDrYPM2LE0p7NzvmoKOisagJSLd1TbTm/7zFd+HAzM7XThgsLV4bL06rMNnyjg=="],
 
     "@fontsource/kalam": ["@fontsource/kalam@5.3.1", "", {}, "sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw=="],
 
