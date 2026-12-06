@@ -13,6 +13,7 @@
 @import "@fontsource-variable/manrope";
 @import "@fontsource/bebas-neue/400.css";
 @import "@fontsource/special-gothic-expanded-one/400.css";
+@import "@fontsource-variable/gluten/standard.css";
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
