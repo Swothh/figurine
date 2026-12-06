@@ -2,7 +2,7 @@ import { el, mirrorPath, type PartDef } from "@figurine/core";
 import { line, path, sh } from "../util";
 
 const LEG = {
-  male: "M148,300 L199,300 L196,404 Q195,468 192,532 L174,532 Q150,452 160,404 Q150,350 148,300Z",
+  male: "M150,302 L198,302 L195,404 Q194,468 192,530 L172,530 Q153,452 161,404 Q152,350 150,302Z",
   female: "M146,292 L199,292 L196,404 Q194,468 191,530 L178,530 Q153,452 161,404 Q150,350 146,292Z",
 };
 

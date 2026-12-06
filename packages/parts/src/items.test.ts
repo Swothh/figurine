@@ -47,3 +47,8 @@ test("items sit in their arm's layer and the pen composes", () => {
 test("an empty hand draws no item group", () => {
   expect(toSvgString(compose(baseSpec("female")))).not.toContain("data-item");
 });
+
+test("the microphone flag reads upright when the mic points up", () => {
+  const svg = toSvgString(compose(anchor));
+  expect(svg).toMatch(/<text[^>]*transform="rotate\(180/);
+});

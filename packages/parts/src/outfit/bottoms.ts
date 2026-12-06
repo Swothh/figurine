@@ -2,8 +2,8 @@ import { el, mirrorPath, type PartContext, type PartDef } from "@figurine/core";
 import { line, path, sh } from "../util";
 
 const TROUSER_LEG = {
-  male: "M148,300 L199,300 L196,404 L194,534 L168,534 L162,404Z",
-  female: "M147,292 L199,292 L196,404 L194,532 L167,532 L161,404Z",
+  male: "M146,300 L199,300 L196,404 L195,534 L163,534 L156,404Z",
+  female: "M144,292 L199,292 L196,404 L195,532 L160,532 L154,404Z",
 };
 const SKIRT = "M144,282 L256,282 Q264,344 250,416 L150,416 Q136,344 144,282Z";
 

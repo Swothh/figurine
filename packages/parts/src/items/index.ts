@@ -12,7 +12,7 @@ export const microphone: PartDef = {
       sh(el("rect", { x: -2.6, y: -22, width: 1.6, height: 62, fill: "#55555a" })),
       el("rect", { x: -10, y: 20, width: 20, height: 16, rx: 2, fill: flag }),
       sh(el("rect", { x: 3, y: 20, width: 7, height: 16, fill: "#000", opacity: 0.22 })),
-      el("text", { x: -1.5, y: 31.5, "font-size": 9, "font-weight": 500, fill: "#fff", "text-anchor": "middle", "font-family": "sans-serif" }, "TV"),
+      el("text", { x: 0, y: 31.5, transform: "rotate(180 0 28)", "font-size": 9, "font-weight": 500, fill: "#fff", "text-anchor": "middle", "font-family": "sans-serif" }, "TV"),
       el("circle", { cy: 48, r: 11, fill: "#46464b" }),
       line("M-9,44 h18 M-10.5,48 h21 M-9,52 h18 M-4.5,38 v20 M0,37 v22 M4.5,38 v20", "#68686e", 0.9, { "stroke-linecap": "butt" }),
       sh(el("circle", { cx: -4, cy: 43.5, r: 3, fill: "#a0a0a6", opacity: 0.7 })),

@@ -60,3 +60,38 @@ export function anchorFemaleLike(): CharacterSpec {
 export function withOutfit(body: "male" | "female", ...items: CharacterSpec["outfit"]): CharacterSpec {
   return { ...baseSpec(body), outfit: items };
 }
+
+type Pt = [number, number];
+
+/** Samples an absolute M/L/Q/Z path (the form our parts use) into points. */
+export function samplePath(d: string, steps = 12): Pt[] {
+  const tokens = d.match(/[MLQZ]|-?\d+\.?\d*/g) ?? [];
+  const pts: Pt[] = [];
+  let i = 0;
+  let cur: Pt = [0, 0];
+  let start: Pt = [0, 0];
+  const num = () => Number(tokens[i++]);
+  while (i < tokens.length) {
+    const cmd = tokens[i++];
+    if (cmd === "M") { cur = [num(), num()]; start = cur; pts.push(cur); }
+    else if (cmd === "L") { cur = [num(), num()]; pts.push(cur); }
+    else if (cmd === "Q") {
+      const c: Pt = [num(), num()]; const e: Pt = [num(), num()];
+      for (let s = 1; s <= steps; s++) {
+        const t = s / steps, u = 1 - t;
+        pts.push([u * u * cur[0] + 2 * u * t * c[0] + t * t * e[0], u * u * cur[1] + 2 * u * t * c[1] + t * t * e[1]]);
+      }
+      cur = e;
+    } else if (cmd === "Z") { cur = start; }
+  }
+  return pts;
+}
+
+export function insidePolygon([x, y]: Pt, poly: Pt[]): boolean {
+  let inside = false;
+  for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+    const [xa, ya] = poly[a]!; const [xb, yb] = poly[b]!;
+    if ((ya > y) !== (yb > y) && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
+  }
+  return inside;
+}

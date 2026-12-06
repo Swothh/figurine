@@ -25,7 +25,9 @@
     "react": ">=19"
   },
   "devDependencies": {
+    "@figurine/export": "workspace:*",
     "@figurine/parts": "workspace:*",
+    "@storybook/react-vite": "^11.0.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.3",
