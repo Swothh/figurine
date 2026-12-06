@@ -31,7 +31,6 @@ code, pre { font-family: var(--font-mono); }
 .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font: 600 0.9375rem/1 var(--font-sans); padding: 12px 20px; border-radius: 999px; transition: background-color var(--t) var(--ease), color var(--t) var(--ease), opacity var(--t) var(--ease); }
 .btn-primary { background: var(--navy); color: var(--navy-ink); }
 .btn-primary:hover { opacity: 0.9; }
-:root[data-theme="dark"] .btn-primary { background: var(--navy-ink); color: var(--bg); }
 .btn-secondary { background: var(--cream); color: var(--ink); }
 .btn-secondary:hover { background: var(--cream-2); }
 .btn-ghost { background: transparent; color: var(--copy); }

@@ -24,7 +24,7 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | Hero | Sola yaslı metin | Ortalanmış metin, altında geniş figür sahnesi |
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
-| Kartlar | Hepsi aynı gri yüzey | Her kartın kendi tonu: krem, lacivert, açık kırmızı |
+| Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
 | Başlık fontu | Manrope | Bricolage Grotesque |
 | Gövde fontu | Manrope | Figtree |
 | El yazısı | Gochi Hand, proje adlarında | Caveat, yalnızca figür üzerindeki notlarda |
@@ -46,17 +46,15 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 
 ## 3. Renk token'ları
 
-### Açık tema (varsayılan)
+Site yalnızca açık temadır; koyu tema yok.
 
 | Token | Değer | Kullanım | Kontrast |
 |---|---|---|---|
 | `--bg` | `#fbf9f4` | Sayfa zemini | – |
 | `--cream` | `#f3ede1` | Varsayılan karo ve sahne yüzeyi (logo kremi) | – |
 | `--cream-2` | `#ece4d4` | Krem karonun üzerine gelince, ızgara çizgileri | – |
-| `--navy` | `#2b3446` | Vurgu karosu, birincil düğme, logo kartı | – |
+| `--navy` | `#2b3446` | Birincil düğme | – |
 | `--navy-ink` | `#f3ede1` | Lacivert üzerindeki metin | 10.7 |
-| `--navy-soft` | `#c4c2c0` | Lacivert üzerindeki ikincil metin | 7.0 |
-| `--rose` | `#f6e3e1` | Açık kırmızı karo | – |
 | `--ink` | `#1b2130` | Başlıklar | 15.3 (bg) / 13.8 (cream) |
 | `--copy` | `#474b57` | Gövde metni | 8.3 / 7.5 |
 | `--muted` | `#666a75` | Meta, etiket, çip | 5.1 / 4.6 |
@@ -65,33 +63,27 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | `--line` | `#1b213014` | Ayraç çizgileri | – |
 | `--grid` | `#1b21300f` | Sahnedeki baş birimi ızgarası | – |
 
-### Koyu tema (`:root[data-theme="dark"]`)
+### Pastel karo tonları
 
-| Token | Değer | Kontrast |
-|---|---|---|
-| `--bg` | `#0f131c` | – |
-| `--cream` | `#171c28` (karo yüzeyi) | – |
-| `--cream-2` | `#1f2635` | – |
-| `--navy` | `#243049` | – |
-| `--navy-ink` | `#f3ede1` | 11.3 |
-| `--rose` | `#2a1c24` | – |
-| `--ink` | `#f1ede4` | 15.9 |
-| `--copy` | `#c3c1bb` | 10.3 |
-| `--muted` | `#9a9a9f` | 6.1 (karo üzerinde) |
-| `--accent` / `--accent-ink` | `#ff6b77` | 6.2 (karo üzerinde) |
-| `--line` | `#ffffff14` | – |
-| `--grid` | `#ffffff0d` | – |
+Bento ve galeri karoları bu tonları paylaşır. Hepsinin üzerinde metin `--ink` / `--copy`'dir (en az 7:1).
 
-Logo dosyaları:
-- açık tema: `*-transparent.svg`
-- koyu tema: `*-transparent-light.svg`
-- favicon: her iki temada `mark.svg`
+| Token | Değer |
+|---|---|
+| `--sky` | `#e4edf6` |
+| `--lavender` | `#ece6f5` |
+| `--rose` | `#f7e4e2` |
+| `--butter` | `#f8efd2` |
+| `--sage` | `#e4eee1` |
+| `--peach` | `#fbe7da` |
+| `--on-pastel` | `#ffffffb3`: pastel karo içindeki kod, adım ve iç sahne yüzeyi |
 
-Sitede wordmark ve işaret, metin rengini izleyen satır içi SVG olarak kullanılır.
+Logo dosyaları: sitede `*-transparent.svg`, favicon `mark.svg`.
+
+Sitede wordmark, metin rengini izleyen satır içi SVG olarak kullanılır.
 
 ### Figürlerin renkleri
 
-Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanmaz. Lacivert karo üzerindeki figürler, zemin gölgesi görünsün diye krem bir sahne kartının içinde durur.
+Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanmaz. Pastel karolardaki figürler, zemin gölgesi görünsün diye `--on-pastel` bir iç sahnede durur.
 
 ## 4. Tipografi
 
@@ -120,9 +112,9 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
 
 - **Kap:** `max-width: 1120px`, ortalanmış, yanlarda `clamp(20px, 4vw, 40px)` boşluk.
 - **Üst menü:**
-  - Yapışkan, 64 px yükseklik.
-  - Zemin `--bg` %85 opak ve `backdrop-filter: blur(14px)`; sayfa kayınca altında 1 px `--line` belirir.
-  - Solda logo, ortada bağlantılar (Özellikler, Kurulum, Parçalar, Dışa aktarma), sağda tema düğmesi ve lacivert "Başla" düğmesi.
+  - Yapışkan, 68 px yükseklik.
+  - Sayfanın en üstünde zemin yok. Kayınca 0.35 s içinde bulanık bir zemin belirir: `backdrop-filter: blur(14px)`, `--bg` rengi aşağı doğru şeffaflaşır ve maske ile 28 px kadar menünün altına taşarak söner. Alt çizgi yok.
+  - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Özellikler, Kurulum, Parçalar), sağda lacivert "Başla" düğmesi.
 - **Hero:** Ortalanmış.
   - Üstte küçük çip ("v0 · React + SVG").
   - Başlık en fazla 14ch genişlikte, alt metin 46ch.
@@ -151,7 +143,7 @@ Z Z Y         Y Z Z
   - `Y` Rastgele NPC: seed ızgarası.
   - `X` İskelet ve pozlar: aynı figür birkaç kol açısında.
   - `Z` Oyun motoruna hazır: sprite sheet şeridi.
-- Karo tonları sırayla krem, lacivert ve açık kırmızı; her blokta bir lacivert ve en fazla bir açık kırmızı karo olur.
+- Karo tonları pastel paletten gelir; aynı blokta bir ton tekrar etmez (bkz. §8 Bento karosu).
 - 860 px altında 2 sütun: `Y` tek sütun ve 1 satır olur, `X` ve `Z` 2 sütun kalır. 600 px altında tek sütun.
 
 ## 6. Biçim
@@ -185,15 +177,16 @@ Z Z Y         Y Z Z
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
 - Üstte h3 ve tek cümlelik açıklama, altta gösterim alanı.
-- Lacivert karoda metin `--navy-ink` ve `--navy-soft`, figürler krem bir iç sahnede.
+- Her karo bir pastel ton alır; aynı blokta iki karo aynı tonu almaz. Blok A: sky, lavender, rose. Blok B: butter, sage, peach.
+- Karo içindeki kod, adım ve iç sahneler `--on-pastel` yüzeyindedir. Üzerine gelince ton %5 koyulaşır.
 
 ### Düğmeler
-- **Birincil:** `--navy` zemin, `--navy-ink` metin, `10px 18px`, tam yuvarlak. Koyu temada `--navy-ink` zemin, `--bg` metin.
+- **Birincil:** `--navy` zemin, `--navy-ink` metin, `10px 18px`, tam yuvarlak.
 - **İkincil:** `--cream` zemin, `--ink` metin.
 - **Hayalet:** Zemin yok, `--copy` metin, üzerine gelince `--cream`.
 
 ### Kod bloğu
-`--cream` zemin (lacivert karoda `#ffffff10`), 18 px köşe, `16px 18px`, JetBrains Mono 13 px. Söz dizimi renkleri:
+`--cream` zemin (pastel karoda `--on-pastel`), 18 px köşe, `16px 18px`, JetBrains Mono 13 px. Söz dizimi renkleri:
 - anahtar sözcük `--ink` 600,
 - dize `--accent-ink`,
 - yorum `--muted`,
@@ -203,12 +196,13 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 
 ### Parça galerisi
 - 4 sütun (860 px altında 3, 600 px altında 2).
-- Karolar `--cream`, 18 px köşe; altta `slot/id` JetBrains Mono 12 px.
+- Karolar sırayla pastel tonları alır (sky, peach, sage, lavender, butter, rose), 18 px köşe; altta `slot/id` JetBrains Mono 12 px.
 
 ### Footer
-- Ortalanmış.
-- Üstte el çizimi wordmark (yükseklik 44 px), altında tek satır bağlantılar ve "© 2026 figurine · MIT".
-- Zemin `--cream`, üst köşeleri 28 px.
+- Kap genişliğinde, `--butter` zeminli, 28 px köşeli kart.
+- Kartın üst kenarında, `generateCharacter` ile çizilmiş 7 kişilik küçük bir kalabalık durur (64 px; ortadaki el sallar). Mobilde 5 kişi. Dekoratiftir, `aria-hidden`.
+- Üst bölüm üç sütun: wordmark (46 px), tek cümle ve kurulum komutu; "Site" bağlantıları; "Paketler" listesi. Mobilde marka tam genişlik, sütunlar ikili.
+- Alt bölüm kesikli bir çizgiyle ayrılır: solda "© 2026 figurine · MIT lisansı", sağda swoth logosu ve "tarafından yapılmıştır" yazan, swoth.dev'e giden hap şeklinde bağlantı.
 
 ## 9. Sayfa yapısı
 
@@ -229,7 +223,6 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 
 - Her figür `<Character title="…">` ile `role="img"` ve açıklayıcı ad alır.
 - Odak halkası: 2 px `--accent`, `outline-offset: 2px`. Hiçbir yerde kaldırılmaz.
-- Tema seçimi `prefers-color-scheme`'den başlar, `localStorage`'da saklanır.
 - Küçük metinler en az 4.5:1 kontrastta.
 
 ## 12. Uygulama notları

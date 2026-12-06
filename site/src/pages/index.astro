@@ -64,7 +64,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
     </header>
 
     <div class="bento bento-a">
-      <article class="tile tile-x tone-cream">
+      <article class="tile tile-x tone-sky">
         <div class="tile-text">
           <h3>Karakter bir veri nesnesi</h3>
           <p>Çizim tamamen <code>CharacterSpec</code>'ten türetilir. Kaydedin, ağdan gönderin, aynı spec her zaman aynı figürü verir.</p>
@@ -75,7 +75,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
         </div>
       </article>
 
-      <article class="tile tile-y tone-navy">
+      <article class="tile tile-y tone-lavender">
         <div class="tile-text">
           <h3>Katman katman giydirme</h3>
           <p>Gövde, gömlek, ceket ve yaka doğru sırada üst üste biner; kıyafet dizisinin sırası önemli değil.</p>
@@ -100,7 +100,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
     </div>
 
     <div class="bento bento-b">
-      <article class="tile tile-y tone-cream">
+      <article class="tile tile-y tone-butter">
         <div class="tile-text">
           <h3>Rastgele NPC</h3>
           <p><code>generateCharacter(seed)</code> aynı seed'den hep aynı karakteri üretir.</p>
@@ -108,7 +108,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
         <SeedGrid client:visible />
       </article>
 
-      <article class="tile tile-x tone-navy">
+      <article class="tile tile-x tone-sage">
         <div class="tile-text">
           <h3>İskelet ve pozlar</h3>
           <p>Kollar omuz ve dirsek açısıyla döner; eldeki eşya elle birlikte gider.</p>
@@ -123,7 +123,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
         </div>
       </article>
 
-      <article class="tile tile-z tone-cream">
+      <article class="tile tile-z tone-peach">
         <div class="tile-text">
           <h3>Oyun motoruna hazır</h3>
           <p><code>spriteSheetSvg</code> pozları tek sayfaya dizer, <code>rasterize</code> PNG'ye çevirir; PixiJS ve Phaser için.</p>
@@ -192,21 +192,21 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   .tile-text { display: grid; gap: 8px; }
   .tile h3 { font-size: 1.35rem; line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
   .tile p { max-width: 48ch; font-size: 0.975rem; }
-  .tone-cream { background: var(--cream); }
-  .tone-cream:hover { background: var(--cream-2); }
-  .tone-cream :global(:not(pre) > code) { background: var(--bg); }
-  .tone-cream { --code-bg: var(--bg); }
-  .tone-rose { background: var(--rose); }
-  .tone-rose { --code-bg: var(--bg); }
-  .tone-navy { background: var(--navy); color: var(--navy-soft); }
-  .tone-navy h3 { color: var(--navy-ink); }
-  .tone-navy :global(:not(pre) > code) { background: #ffffff14; color: var(--navy-ink); }
+  .tone-sky { --tone: var(--sky); }
+  .tone-lavender { --tone: var(--lavender); }
+  .tone-rose { --tone: var(--rose); }
+  .tone-butter { --tone: var(--butter); }
+  .tone-sage { --tone: var(--sage); }
+  .tone-peach { --tone: var(--peach); }
+  .tile { background: var(--tone); --code-bg: var(--on-pastel); }
+  .tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
+  .tile :global(:not(pre) > code) { background: var(--on-pastel); }
 
   .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; flex: 1; }
   .split-figure { display: grid; place-items: center; }
 
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: center; }
-  .steps li { display: flex; align-items: center; gap: 16px; background: var(--cream); border-radius: var(--radius); padding: 8px 16px; }
+  .steps li { display: flex; align-items: center; gap: 16px; background: var(--on-pastel); border-radius: var(--radius); padding: 8px 16px; }
   .step-fig { display: block; height: 74px; overflow: hidden; }
   .step-fig :global(svg) { margin-top: -6px; }
   .step-label { display: grid; color: var(--ink); font-weight: 600; font-size: 0.9375rem; }
@@ -226,7 +226,7 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
   :global(.seed-grid figure) { margin: 0; display: grid; justify-items: center; background: var(--bg); border-radius: 14px; padding: 6px 4px 4px; }
   :global(.seed-grid figcaption) { font: 500 0.6875rem/1.4 var(--font-mono); color: var(--muted); }
 
-  .inner-stage { background: var(--cream); border-radius: var(--radius); padding: 14px; flex: 1; }
+  .inner-stage { background: var(--on-pastel); border-radius: var(--radius); padding: 14px; flex: 1; }
   .poses { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; }
   .poses figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
   .poses .chip { background: var(--bg); }
@@ -259,8 +259,14 @@ const svg = toSvgString(compose(spec)); // düz SVG metni`;
 
   /* Gallery */
   .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .g-tile { margin: 0; background: var(--cream); border-radius: var(--radius); padding: 18px 10px 14px; display: grid; justify-items: center; gap: 8px; transition: background-color var(--t) var(--ease); }
-  .g-tile:hover { background: var(--cream-2); }
+  .g-tile { --tone: var(--cream); margin: 0; background: var(--tone); border-radius: var(--radius); padding: 18px 10px 14px; display: grid; justify-items: center; gap: 8px; transition: background-color var(--t) var(--ease); }
+  .g-tile:nth-child(6n + 1) { --tone: var(--sky); }
+  .g-tile:nth-child(6n + 2) { --tone: var(--peach); }
+  .g-tile:nth-child(6n + 3) { --tone: var(--sage); }
+  .g-tile:nth-child(6n + 4) { --tone: var(--lavender); }
+  .g-tile:nth-child(6n + 5) { --tone: var(--butter); }
+  .g-tile:nth-child(6n + 6) { --tone: var(--rose); }
+  .g-tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
   .g-tile figcaption { font: 500 0.75rem var(--font-mono); color: var(--muted); }
 
   @media (width <= 860px) {
