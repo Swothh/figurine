@@ -122,7 +122,7 @@ Bir set başlık boyutunu `--display-scale` ve hero satır aralığını `--disp
   - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
 - **Hero:** Ortalanmış metin, altında figür dizisi.
   - Arkasında ışıma yok, düz `--bg`.
-  - İki satırlık başlık, ortalı: "Draw people" / [yüz hapı] "from data." Başlık diğer başlıklardan kalındır (700; tek ağırlıklı fontlarda tarayıcı kalınlaştırır). İlk satır koyu lacivertten (`#141a28`) tabana doğru hafifçe açılan (`#3a4566`) bir gradyan; ikinci satır italik, çivit mavisinden (`#3b34c9`) leylağa (`#9a6cf2`) açılan yatay bir gradyan. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır; yüzler yaylanarak belirir.
+  - İki satırlık başlık, ortalı: "Draw people" / [yüz hapı] "from data." Başlık diğer başlıklardan kalındır (700; tek ağırlıklı fontlarda tarayıcı kalınlaştırır). İlk satır koyu lacivertten (`#141a28`) tabana doğru hafifçe açılan (`#3a4566`) bir gradyan; ikinci satır italik, ana rengin açık tonu: `#4d5878`'den `#7f8aa8`'e açılan yatay bir gradyan. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır; yüzler yaylanarak belirir.
   - Altında ortalı açıklama, birincil düğme ve kopyalanan kurulum komutu (`$ bun add …` · "copy"), kesikli çizginin altında üç sayı (parça, paket, çekirdek bağımlılığı). Rozet yok.
   - Ardından tam kap genişliğinde, krem zeminli figür dizisi (`HeroLineup`):
     - Yedi kişi, `lineup(seed)` ile tüm gardıroptan rastgele giydirilir (`site/src/lib/lineup.ts`). Kadın ve erkek sırayla dizilir; takım ceketi hep kumaş pantolon ve klasik ayakkabıyla gelir.
