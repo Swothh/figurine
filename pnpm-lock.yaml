@@ -25,6 +25,10 @@ importers:
       '@figurine/core':
         specifier: workspace:*
         version: link:../core
+    devDependencies:
+      '@figurine/parts':
+        specifier: workspace:*
+        version: link:../parts
 
   packages/parts:
     dependencies:
