@@ -75,7 +75,7 @@ const part = (slot: string, id: string, label: string, spec: CharacterSpec, crop
 const HEAD: Crop = [128, 8, 144, 204];
 const FACE: Crop = [152, 40, 96, 96];
 const TORSO: Crop = [108, 116, 184, 236];
-const CHEST: Crop = [138, 120, 124, 130];
+const CHEST: Crop = [118, 112, 164, 176];
 const LEGS: Crop = [104, 268, 192, 292];
 const FEET: Crop = [130, 486, 140, 84];
 

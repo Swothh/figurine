@@ -79,6 +79,23 @@ describe("wardrobe additions", () => {
     }
   });
 
+  for (const body of ["male", "female"] as const) {
+    for (const id of ["shirt", "blouse"]) {
+      test(`${id} worn alone on ${body} covers the whole torso, not just the strip a jacket leaves open`, () => {
+        const s = withOutfit(body, { slot: "inner", id, color: "#5a7fa8" });
+        const svg = compose(s);
+        const torso = toSvgString(layer(svg, "torso"));
+        const d = torso.match(/<path d="([^"]+)" fill="#5a7fa8"/)?.[1];
+        expect(d, "a garment body in the torso layer").toBeDefined();
+        const shape = samplePath(d!);
+        // Points on the chest beside the placket and low on the belly at each side.
+        for (const p of [[172, 200], [228, 200], [180, 270], [220, 270]] as [number, number][]) {
+          expect(insidePolygon(p, shape), `${p}`).toBe(true);
+        }
+      });
+    }
+  }
+
   test("shorts stop above the knee, so the shins show", () => {
     const s = toSvgString(layer(compose(withOutfit("male", { slot: "bottom", id: "shorts", color: "#44506b" })), "bottom"));
     const d = s.match(/<path d="([^"]+)" fill="#44506b"/)?.[1];
