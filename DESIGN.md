@@ -91,7 +91,7 @@ Altı font seti vardır. Etkin set `site/src/layouts/Base.astro` içindeki `<htm
 
 | Rol | `capriola` (etkin) | `gluten` | `expanded` | `poster` | `editorial` | `classic` |
 |---|---|---|---|---|---|---|
-| Başlık (`--font-display`) | Capriola, 400, −0.03em; boyutlar ×0.94, hero satır aralığı 1.02 | Gluten, 640, −0.01em; italik gerçek eğim ekseniyle (`slnt`), hero satır aralığı 1.02 | Special Gothic Expanded One, 400, −0.02em; boyutlar ×0.8, hero satır aralığı 1.04 | Bebas Neue, 400, +0.01em, büyük harf; boyutlar ×1.22, hero satır aralığı 0.92 | Fraunces, 560, −0.025em, `SOFT 60` | Bricolage Grotesque, 680, −0.035em |
+| Başlık (`--font-display`) | Capriola, 400, −0.03em; boyutlar ×0.94, hero satır aralığı 1.14 | Gluten, 640, −0.01em; italik gerçek eğim ekseniyle (`slnt`), hero satır aralığı 1.02 | Special Gothic Expanded One, 400, −0.02em; boyutlar ×0.8, hero satır aralığı 1.04 | Bebas Neue, 400, +0.01em, büyük harf; boyutlar ×1.22, hero satır aralığı 0.92 | Fraunces, 560, −0.025em, `SOFT 60` | Bricolage Grotesque, 680, −0.035em |
 | Gövde (`--font-sans`) | Manrope | Manrope | Manrope | Manrope | Onest | Figtree |
 | Not (`--font-hand`) | Caveat 700, 1.3rem | Caveat 700, 1.3rem | Caveat 700, 1.3rem | Caveat 700, 1.3rem | Kalam 700, 1.15rem | Caveat 700, 1.3rem |
 | Kod (`--font-mono`) | JetBrains Mono | JetBrains Mono | JetBrains Mono | JetBrains Mono | Geist Mono | JetBrains Mono |
@@ -122,7 +122,7 @@ Bir set başlık boyutunu `--display-scale` ve hero satır aralığını `--disp
   - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
 - **Hero:** Ortalanmış metin, altında figür dizisi.
   - Arkasında ışıma yok, düz `--bg`.
-  - İki satırlık başlık, ortalı: "Draw people" / [yüz hapı] "from data." Başlık diğer başlıklardan kalındır (700; tek ağırlıklı fontlarda tarayıcı kalınlaştırır). İlk satır koyu lacivertten (`#141a28`) tabana doğru hafifçe açılan (`#3a4566`) bir gradyan; ikinci satır italik, kırmızıdan (`#b8283a`) mercana (`#ee7a4a`) ısınan yatay bir gradyan. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır; yüzler yaylanarak belirir.
+  - İki satırlık başlık, ortalı: "Draw people" / [yüz hapı] "from data." Başlık diğer başlıklardan kalındır (700; tek ağırlıklı fontlarda tarayıcı kalınlaştırır). İlk satır koyu lacivertten (`#141a28`) tabana doğru hafifçe açılan (`#3a4566`) bir gradyan; ikinci satır italik, çivit mavisinden (`#3b34c9`) leylağa (`#9a6cf2`) açılan yatay bir gradyan. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır; yüzler yaylanarak belirir.
   - Altında ortalı açıklama, birincil düğme ve kopyalanan kurulum komutu (`$ bun add …` · "copy"), kesikli çizginin altında üç sayı (parça, paket, çekirdek bağımlılığı). Rozet yok.
   - Ardından tam kap genişliğinde, krem zeminli figür dizisi (`HeroLineup`):
     - Yedi kişi, `lineup(seed)` ile tüm gardıroptan rastgele giydirilir (`site/src/lib/lineup.ts`). Kadın ve erkek sırayla dizilir; takım ceketi hep kumaş pantolon ve klasik ayakkabıyla gelir.
