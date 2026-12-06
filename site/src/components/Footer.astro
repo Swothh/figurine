@@ -5,9 +5,9 @@ import { footerCrowd } from "../lib/figures";
 import swoth from "../assets/swoth.svg?raw";
 
 const site = [
-  ["#ozellikler", "Özellikler"],
-  ["#kurulum", "Kurulum"],
-  ["#parcalar", "Parçalar"],
+  ["#features", "Features"],
+  ["#install", "Install"],
+  ["#parts", "Parts"],
 ];
 const packages = ["@figurine/core", "@figurine/parts", "@figurine/react", "@figurine/export"];
 ---
@@ -19,8 +19,8 @@ const packages = ["@figurine/core", "@figurine/parts", "@figurine/react", "@figu
     <div class="card">
       <div class="top">
         <div class="brand">
-          <a href="/" class="word" aria-label="figurine, ana sayfa" set:html={wordmark("ft")} />
-          <p>Veriden çizilen, katmanlı ve gölgeli 2D insan figürleri.</p>
+          <a href="/" class="word" aria-label="figurine, home" set:html={wordmark("ft")} />
+          <p>Layered, shaded 2D human figures, drawn from data.</p>
           <code class="install">bun add @figurine/react @figurine/parts</code>
         </div>
         <nav class="col" aria-label="Site">
@@ -28,15 +28,15 @@ const packages = ["@figurine/core", "@figurine/parts", "@figurine/react", "@figu
           {site.map(([href, label]) => <a href={href}>{label}</a>)}
         </nav>
         <div class="col">
-          <span class="col-title">Paketler</span>
+          <span class="col-title">Packages</span>
           {packages.map((p) => <span class="pkg">{p}</span>)}
         </div>
       </div>
       <div class="bottom">
-        <p>© 2026 figurine · MIT lisansı</p>
-        <a class="made" href="https://www.swoth.dev" aria-label="swoth tarafından yapılmıştır">
+        <p>© 2026 figurine · MIT license</p>
+        <a class="made" href="https://www.swoth.dev" aria-label="Made by swoth">
+          <span>made by</span>
           <span class="swoth" set:html={swoth} />
-          <span>tarafından yapılmıştır</span>
         </a>
       </div>
     </div>

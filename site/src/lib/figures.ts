@@ -23,11 +23,11 @@ const relaxed: CharacterSpec["pose"] = {
 /** Layering demo: the same person dressed in three steps. */
 export const dressingSteps: { label: string; spec: CharacterSpec }[] = [
   {
-    label: "gövde",
+    label: "body",
     spec: { ...newsAnchorMale, outfit: [], accessories: [], hands: {}, pose: relaxed },
   },
   {
-    label: "+ gömlek, pantolon",
+    label: "+ shirt, trousers",
     spec: {
       ...newsAnchorMale,
       outfit: newsAnchorMale.outfit.filter((o) => o.slot !== "top"),
@@ -36,7 +36,7 @@ export const dressingSteps: { label: string; spec: CharacterSpec }[] = [
       pose: relaxed,
     },
   },
-  { label: "+ ceket", spec: { ...newsAnchorMale, hands: {}, pose: relaxed } },
+  { label: "+ jacket", spec: { ...newsAnchorMale, hands: {}, pose: relaxed } },
 ];
 
 const female = { ...newsAnchorFemale, hands: {}, pose: relaxed };
@@ -65,10 +65,10 @@ export const galleryTiles: { part: string; spec: CharacterSpec }[] = [
 
 /** The same figure in a few arm poses, for the skeleton tile. */
 export const poses: { label: string; pose: CharacterSpec["pose"] }[] = [
-  { label: "dinlenme", pose: relaxed },
-  { label: "sunum", pose: newsAnchorMale.pose },
-  { label: "kollar açık", pose: { armRight: { shoulder: 62, elbow: 10 }, armLeft: { shoulder: -62, elbow: -10 } } },
-  { label: "el sallama", pose: { armRight: { shoulder: 150, elbow: 28 }, armLeft: { shoulder: -8, elbow: 12 } } },
+  { label: "at rest", pose: relaxed },
+  { label: "presenting", pose: newsAnchorMale.pose },
+  { label: "arms out", pose: { armRight: { shoulder: 62, elbow: 10 }, armLeft: { shoulder: -62, elbow: -10 } } },
+  { label: "waving", pose: { armRight: { shoulder: 150, elbow: 28 }, armLeft: { shoulder: -8, elbow: 12 } } },
 ];
 
 /** Frames for the sprite-sheet strip: one arm swinging. */

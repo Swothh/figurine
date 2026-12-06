@@ -4,7 +4,7 @@ import { Character } from "@figurine/react";
 
 const START = 41;
 
-/** Nine generated characters; "Karıştır" picks a new run of seeds. */
+/** Nine generated characters; "Shuffle" picks a new run of seeds. */
 export default function SeedGrid() {
   const [base, setBase] = useState(START);
   const seeds = Array.from({ length: 9 }, (_, i) => base + i);
@@ -13,13 +13,13 @@ export default function SeedGrid() {
       <div className={base === START ? "seed-grid" : "seed-grid changed"} key={base}>
         {seeds.map((s) => (
           <figure key={s}>
-            <Character spec={generateCharacter(s)} size={72} title={`Rastgele karakter, seed ${s}`} />
+            <Character spec={generateCharacter(s)} size={72} title={`Random character, seed ${s}`} />
             <figcaption>{s}</figcaption>
           </figure>
         ))}
       </div>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => setBase(Math.floor(Math.random() * 9000) + 100)}>
-        Karıştır <span aria-hidden="true">↻</span>
+        Shuffle <span aria-hidden="true">↻</span>
       </button>
     </div>
   );

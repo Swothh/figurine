@@ -1,19 +1,19 @@
 ---
 import Logo from "./Logo.astro";
 const links = [
-  ["#ozellikler", "Özellikler"],
-  ["#kurulum", "Kurulum"],
-  ["#parcalar", "Parçalar"],
+  ["#features", "Features"],
+  ["#install", "Install"],
+  ["#parts", "Parts"],
 ];
 ---
 <header class="nav" data-nav>
   <div class="container inner">
     <Logo id="nav" height={34} />
-    <nav aria-label="Bölümler">
+    <nav aria-label="Sections">
       {links.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
     <div class="actions">
-      <a class="btn btn-primary btn-sm" href="#kurulum">Başla</a>
+      <a class="btn btn-primary btn-sm" href="#install">Get started</a>
     </div>
   </div>
 </header>

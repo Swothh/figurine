@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Code from "../components/Code.astro";
-import FigureStage from "../components/FigureStage.tsx";
+import HeroLineup from "../components/HeroLineup.tsx";
 import ShadingToggle from "../components/ShadingToggle.tsx";
 import SeedGrid from "../components/SeedGrid.tsx";
 import { Character } from "@figurine/react";
@@ -41,7 +41,7 @@ const managers = [
 ];
 const register = `import { registerDefaultParts } from "@figurine/parts";
 
-registerDefaultParts(); // uygulama açılışında bir kez`;
+registerDefaultParts(); // once, when the app starts`;
 const usage = `import { Character } from "@figurine/react";
 import { newsAnchorFemale } from "@figurine/parts";
 
@@ -56,51 +56,51 @@ const sprite = `import { spriteSheetSvg, rasterize } from "@figurine/export";
 const sheet = spriteSheetSvg(spec, poses, { w: 200, h: 290 }, 5);
 const png = await rasterize(sheet, 1000, 290);`;
 ---
-<Base title="figurine — veriden 2D insan figürleri" description="Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri çizen TypeScript kütüphanesi.">
+<Base title="figurine — 2D people drawn from data" description="A TypeScript library that draws layered, shaded 2D human figures, from the haircut down to the shoes.">
   <section class="hero container">
     <div class="glow" aria-hidden="true"></div>
-    <a class="badge" href="#ozellikler"><span class="badge-dot" aria-hidden="true"></span>v0 · React + SVG <span class="badge-arrow" aria-hidden="true">→</span></a>
-    <h1>Karakterleri <em>veriden<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3,9 C30,3 52,12 80,7 S130,3 155,8 S188,10 197,5" /></svg></em> çiz.</h1>
-    <p class="lead">Kıyafetinden kravatına, katmanlı ve gölgeli 2D insan figürleri. Bir JSON nesnesi yaz, figürü React ya da düz SVG olarak al.</p>
+    <a class="badge" href="#features"><span class="badge-dot" aria-hidden="true"></span>v0 · React + SVG <span class="badge-arrow" aria-hidden="true">→</span></a>
+    <h1>Draw people <em>from data<svg class="squiggle" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3,9 C30,3 52,12 80,7 S130,3 155,8 S188,10 197,5" /></svg></em>.</h1>
+    <p class="lead">Layered, shaded 2D figures, from the haircut to the shoes. Write a plain object, get the person back as a React component or an SVG string.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#kurulum">Kuruluma geç</a>
-      <button class="cmd" type="button" data-cmd={install} aria-label="Kurulum komutunu kopyala">
+      <a class="btn btn-primary" href="#install">Get started</a>
+      <button class="cmd" type="button" data-cmd={install} aria-label="Copy the install command">
         <span class="cmd-prompt" aria-hidden="true">$</span>
         <code>{install}</code>
-        <span class="cmd-state" data-cmd-state>kopyala</span>
+        <span class="cmd-state" data-cmd-state>copy</span>
       </button>
     </div>
-    <FigureStage client:load />
+    <HeroLineup client:load />
   </section>
 
-  <section id="ozellikler" class="section container">
+  <section id="features" class="section container">
     <header class="head">
-      <span class="eyebrow">Özellikler</span>
-      <h2>Bir figür, birçok katman.</h2>
-      <p>Her parça kendi katmanına, kendi gölgesiyle çizilir. Hepsi aynı veri nesnesinden.</p>
+      <span class="eyebrow">Features</span>
+      <h2>One figure, many layers.</h2>
+      <p>Every part is drawn on its own layer, with its own shading. All of it from one data object.</p>
     </header>
 
     <div class="bento bento-a">
       <article class="tile tile-x tone-sky">
         <div class="tile-text">
-          <h3>Karakter bir veri nesnesi</h3>
-          <p>Çizim tamamen <code>CharacterSpec</code>'ten türetilir. Kaydedin, ağdan gönderin, aynı spec her zaman aynı figürü verir.</p>
+          <h3>A character is data</h3>
+          <p>The drawing comes entirely from a <code>CharacterSpec</code>. Save it, send it over the wire: the same spec always draws the same figure.</p>
         </div>
         <div class="split">
           <Code code={demoCode} lang="ts" />
-          <div class="split-figure"><Character spec={demoSpec} size={150} title="Spec'ten çizilen figür: topuz saç, lacivert blazer, mikrofon" /></div>
+          <div class="split-figure"><Character spec={demoSpec} size={150} title="Figure drawn from the spec: bun, navy blazer, microphone" /></div>
         </div>
       </article>
 
       <article class="tile tile-y tone-lavender">
         <div class="tile-text">
-          <h3>Katman katman giydirme</h3>
-          <p>Gövde, gömlek, ceket ve yaka doğru sırada üst üste biner; kıyafet dizisinin sırası önemli değil.</p>
+          <h3>Dressed layer by layer</h3>
+          <p>Body, shirt, jacket and collar stack in the right order, whatever order the outfit array is in.</p>
         </div>
         <ol class="steps">
           {dressingSteps.map((s, i) => (
             <li>
-              <span class="step-fig"><Character spec={s.spec} size={74} title={`Figür, ${s.label}`} /></span>
+              <span class="step-fig"><Character spec={s.spec} size={74} title={`Figure, ${s.label}`} /></span>
               <span class="step-label"><span class="step-n">0{i + 1}</span>{s.label}</span>
             </li>
           ))}
@@ -109,8 +109,8 @@ const png = await rasterize(sheet, 1000, 290);`;
 
       <article class="tile tile-z tone-rose">
         <div class="tile-text">
-          <h3>Gölgeler otomatik</h3>
-          <p>Işık sol üstten gelir; gölge tonları ana renkten türetilir ve parçanın şekline kırpılır.</p>
+          <h3>Shading for free</h3>
+          <p>Light comes from the top left. Shadow tones are derived from each base colour and clipped to the part.</p>
         </div>
         <ShadingToggle client:visible />
       </article>
@@ -119,21 +119,21 @@ const png = await rasterize(sheet, 1000, 290);`;
     <div class="bento bento-b">
       <article class="tile tile-y tone-butter">
         <div class="tile-text">
-          <h3>Rastgele NPC</h3>
-          <p><code>generateCharacter(seed)</code> aynı seed'den hep aynı karakteri üretir.</p>
+          <h3>Random NPCs</h3>
+          <p><code>generateCharacter(seed)</code> always makes the same character from the same seed.</p>
         </div>
         <SeedGrid client:visible />
       </article>
 
       <article class="tile tile-x tone-sage">
         <div class="tile-text">
-          <h3>İskelet ve pozlar</h3>
-          <p>Kollar omuz ve dirsek açısıyla döner; eldeki eşya elle birlikte gider.</p>
+          <h3>Skeleton and poses</h3>
+          <p>Arms turn at the shoulder and elbow, and whatever is held moves with the hand.</p>
         </div>
         <div class="inner-stage poses">
           {poses.map((p) => (
             <figure>
-              <Character spec={{ ...posedMale, pose: p.pose }} size={104} title={`Figür, ${p.label} pozu`} />
+              <Character spec={{ ...posedMale, pose: p.pose }} size={104} title={`Figure, ${p.label} pose`} />
               <figcaption class="chip">{p.label}</figcaption>
             </figure>
           ))}
@@ -142,10 +142,10 @@ const png = await rasterize(sheet, 1000, 290);`;
 
       <article class="tile tile-z tone-peach">
         <div class="tile-text">
-          <h3>Oyun motoruna hazır</h3>
-          <p><code>spriteSheetSvg</code> pozları tek sayfaya dizer, <code>rasterize</code> PNG'ye çevirir; PixiJS ve Phaser için.</p>
+          <h3>Ready for game engines</h3>
+          <p><code>spriteSheetSvg</code> lays poses out on one sheet and <code>rasterize</code> turns it into a PNG, for PixiJS and Phaser.</p>
         </div>
-        <div class="strip" role="img" aria-label="Kolunu kaldıran figürün beş karelik sprite sheet'i">
+        <div class="strip" role="img" aria-label="Five-frame sprite sheet of a figure raising an arm">
           {spriteFrames.map((pose, i) => (
             <span class="frame"><Character spec={{ ...posedMale, pose }} size={74} /><span class="frame-n">{i}</span></span>
           ))}
@@ -154,22 +154,22 @@ const png = await rasterize(sheet, 1000, 290);`;
     </div>
   </section>
 
-  <section id="kurulum" class="section container">
+  <section id="install" class="section container">
     <header class="head">
-      <span class="eyebrow">Kurulum</span>
-      <h2>Üç adımda ilk karakter.</h2>
-      <p>Paketleri ekle, parçaları kaydet, figürü çiz. Hepsi bu.</p>
+      <span class="eyebrow">Install</span>
+      <h2>Your first character in three steps.</h2>
+      <p>Add the packages, register the parts, draw the figure. That's it.</p>
     </header>
 
     <ol class="steps-install">
       <li class="istep">
         <div class="istep-text">
           <span class="istep-n" aria-hidden="true">1</span>
-          <h3>Paketleri ekle</h3>
-          <p>React bileşeni ve hazır parça seti. Çekirdek paket onlarla birlikte gelir.</p>
+          <h3>Add the packages</h3>
+          <p>The React component and the default part set. The core package comes along with them.</p>
         </div>
         <div class="istep-code pm" data-pm>
-          <div class="pm-tabs" role="tablist" aria-label="Paket yöneticisi">
+          <div class="pm-tabs" role="tablist" aria-label="Package manager">
             {managers.map(([name], i) => (
               <button type="button" role="tab" class="pm-tab" aria-selected={i === 0 ? "true" : "false"} data-pm-tab={name}>{name}</button>
             ))}
@@ -182,22 +182,22 @@ const png = await rasterize(sheet, 1000, 290);`;
       <li class="istep">
         <div class="istep-text">
           <span class="istep-n" aria-hidden="true">2</span>
-          <h3>Parçaları kaydet</h3>
-          <p>Saç, kıyafet ve eşyalar bir kayıt defterinde durur. Uygulama açılırken bir kez çağır.</p>
+          <h3>Register the parts</h3>
+          <p>Hair, clothes and props live in a registry. Call this once when your app starts.</p>
         </div>
         <div class="istep-code"><Code code={register} lang="ts" /></div>
       </li>
       <li class="istep">
         <div class="istep-text">
           <span class="istep-n" aria-hidden="true">3</span>
-          <h3>Figürü çiz</h3>
-          <p>Bir spec ver, SVG al. Hazır karakterlerle başla, sonra kendi spec'ini yaz.</p>
+          <h3>Draw the figure</h3>
+          <p>Pass a spec, get SVG. Start from a preset, then write your own.</p>
         </div>
         <div class="istep-code result">
           <Code code={usage} lang="tsx" />
           <figure class="result-out">
-            <span class="result-label">çıktı</span>
-            <Character spec={newsAnchorFemale} size={120} title="Kodun çizdiği haber sunucusu figürü" />
+            <span class="result-label">output</span>
+            <Character spec={newsAnchorFemale} size={120} title="The news anchor figure the code draws" />
           </figure>
         </div>
       </li>
@@ -205,23 +205,23 @@ const png = await rasterize(sheet, 1000, 290);`;
 
     <div class="extras">
       <article class="extra tone-sky">
-        <h3>React kullanmıyor musun?</h3>
-        <p>Çekirdek paket figürü düz SVG metnine çevirir; sunucuda da çalışır.</p>
+        <h3>Not using React?</h3>
+        <p>The core package turns a figure into a plain SVG string. It runs on the server too.</p>
         <Code code={noReact} lang="ts" />
       </article>
       <article class="extra tone-peach">
-        <h3>Oyun motoruna aktar</h3>
-        <p>Pozları tek bir sprite sheet'e diz, PNG'ye çevir.</p>
+        <h3>Export to a game engine</h3>
+        <p>Lay poses out on one sprite sheet and turn it into a PNG.</p>
         <Code code={sprite} lang="ts" />
       </article>
     </div>
   </section>
 
-  <section id="parcalar" class="section container">
+  <section id="parts" class="section container">
     <header class="head">
-      <span class="eyebrow">Parçalar</span>
-      <h2>Hazır parça seti.</h2>
-      <p>Her karo yalnızca parçanın oturduğu yeri gösterir. Kendi parçanızı <code>registerPart</code> ile ekleyin.</p>
+      <span class="eyebrow">Parts</span>
+      <h2>The default part set.</h2>
+      <p>Each tile shows only where the part sits. Add your own with <code>registerPart</code>.</p>
     </header>
     <div class="parts" data-parts>
       <div class="p-grid p-featured">
@@ -229,21 +229,21 @@ const png = await rasterize(sheet, 1000, 290);`;
           <figure class="p-tile" style={`--tone: var(--${p.tone})`}>
             <div class="p-art" set:html={p.svg("f")} />
             <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
-            {p.isNew && <i class="p-new">yeni</i>}
+            {p.isNew && <i class="p-new">new</i>}
           </figure>
         ))}
       </div>
       <div class="parts-scrim" data-parts-scrim aria-hidden="true" hidden></div>
-      <div class="parts-panel" data-parts-panel role="dialog" aria-modal="true" aria-label="Tüm parçalar" hidden>
+      <div class="parts-panel" data-parts-panel role="dialog" aria-modal="true" aria-label="All parts" hidden>
         <div class="parts-bar">
           <div class="parts-title">
-            <strong>{allParts.length} parça</strong>
-            <span>{categories.length} kategori</span>
+            <strong>{allParts.length} parts</strong>
+            <span>{categories.length} categories</span>
           </div>
-          <nav class="parts-cats" aria-label="Kategoriler">
+          <nav class="parts-cats" aria-label="Categories">
             {categories.map((c) => <a href={`#k-${c.id}`}>{c.title}</a>)}
           </nav>
-          <button type="button" class="parts-close" data-parts-close aria-label="Kapat">
+          <button type="button" class="parts-close" data-parts-close aria-label="Close">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           </button>
         </div>
@@ -257,7 +257,7 @@ const png = await rasterize(sheet, 1000, 290);`;
                     <figure class="p-tile" style={`--tone: var(--${p.tone})`}>
                       <div class="p-art" set:html={p.svg("a")} />
                       <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
-                      {p.isNew && <i class="p-new">yeni</i>}
+                      {p.isNew && <i class="p-new">new</i>}
                     </figure>
                   ))}
                 </div>
@@ -267,7 +267,7 @@ const png = await rasterize(sheet, 1000, 290);`;
         </div>
       </div>
       <button type="button" class="parts-open" data-parts-open aria-expanded="false">
-        Tüm parçaları göster <span>{allParts.length}</span>
+        Show all parts <span>{allParts.length}</span>
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
     </div>
@@ -397,8 +397,8 @@ const png = await rasterize(sheet, 1000, 290);`;
     b.addEventListener("click", async () => {
       await navigator.clipboard.writeText(b.dataset.cmd!);
       b.classList.add("copied");
-      state.textContent = "kopyalandı";
-      setTimeout(() => { b.classList.remove("copied"); state.textContent = "kopyala"; }, 1400);
+      state.textContent = "copied";
+      setTimeout(() => { b.classList.remove("copied"); state.textContent = "copy"; }, 1400);
     });
   });
 </script>

@@ -5,14 +5,14 @@ const { code, lang = "tsx" } = Astro.props;
 ---
 <div class="code">
   <Shiki code={code} lang={lang} theme="css-variables" />
-  <button class="btn btn-secondary btn-sm copy" type="button" data-copy={code}>Kopyala</button>
+  <button class="btn btn-secondary btn-sm copy" type="button" data-copy={code}>Copy</button>
 </div>
 <script>
   document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
     b.addEventListener("click", async () => {
       await navigator.clipboard.writeText(b.dataset.copy!);
-      b.textContent = "Kopyalandı";
-      setTimeout(() => (b.textContent = "Kopyala"), 1400);
+      b.textContent = "Copied";
+      setTimeout(() => (b.textContent = "Copy"), 1400);
     }),
   );
 </script>

@@ -13,7 +13,7 @@ export default function ShadingToggle() {
       </button>
       <div className="shade-figures">
         {[newsAnchorFemale, newsAnchorMale].map((spec, i) => (
-          <Character key={i} spec={spec} size={120} shading={on} title={on ? "Gölgeli figür" : "Gölgesiz figür"} />
+          <Character key={i} spec={spec} size={120} shading={on} title={on ? "Shaded figure" : "Flat figure"} />
         ))}
       </div>
     </div>

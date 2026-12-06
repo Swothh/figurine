@@ -21,7 +21,7 @@ Sitede stok görsel, illüstrasyon ya da ekran görüntüsü yok; her figür say
 | | swoth.dev | figurine |
 |---|---|---|
 | Düzen | Sola yaslı sütun, solda yapışkan menü | Ortalanmış 1120 px kap, üstte yapışkan menü |
-| Hero | Sola yaslı metin | Ortalanmış metin, altında geniş figür sahnesi |
+| Hero | Sola yaslı metin | Ortalanmış metin, altında yedi kişilik figür dizisi |
 | İçerik ritmi | Tek sütun, alt alta liste | Bento ızgaraları (`XXY / ZZY`), karolar |
 | Zemin | Kâğıt `#f7f5f0` | Krem beyazı `#fbf9f4`, yüzeyler logo kremi `#f3ede1` |
 | Kartlar | Hepsi aynı gri yüzey | Her kartın kendi pastel tonu: gök, lavanta, gül, tereyağı, adaçayı, şeftali |
@@ -117,13 +117,18 @@ Karakterler kendi paletleriyle çizilir; arayüz token'ları figürlere uygulanm
 - **Üst menü:**
   - Yapışkan, 68 px yükseklik.
   - Sayfanın en üstünde zemin yok. Kayınca 0.35 s içinde bulanık bir zemin belirir: `backdrop-filter: blur(14px)`, `--bg` rengi aşağı doğru şeffaflaşır ve maske ile 28 px kadar menünün altına taşarak söner. Alt çizgi yok.
-  - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Özellikler, Kurulum, Parçalar), sağda lacivert "Başla" düğmesi.
+  - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
 - **Hero:** Ortalanmış.
   - Arkasında gök, şeftali ve lavanta tonlarından bulanık, yumuşak bir ışıma.
   - Üstte beyaz, yükseltilmiş rozet: kırmızı nokta, "v0 · React + SVG", ok.
-  - Başlıkta "veriden" kelimesi italik, `--accent` renkli ve altında el çizimi dalgalı çizgi.
-  - Altında birincil düğme ve tıklayınca kopyalanan kurulum komutu (`$ bun add …` · "kopyala").
-  - Ardından tam kap genişliğinde figür sahnesi.
+  - Başlık "Draw people from data."; "from data" italik, `--accent` renkli ve altında el çizimi dalgalı çizgi.
+  - Altında birincil düğme ve tıklayınca kopyalanan kurulum komutu (`$ bun add …` · "copy").
+  - Ardından tam kap genişliğinde, krem zeminli figür dizisi (`HeroLineup`):
+    - Yedi kişi, `lineup(seed)` ile tüm gardıroptan rastgele giydirilir (`site/src/lib/lineup.ts`). Kadın ve erkek sırayla dizilir; takım ceketi hep kumaş pantolon ve klasik ayakkabıyla gelir.
+    - Ortadaki en büyük, kenarlara doğru küçülür (ölçek 1 → 0.84); komşular hafifçe üst üste biner, her birinin altında yumuşak bir zemin gölgesi var.
+    - Bir kişiye tıklayınca 10 px yükselir ve göğüs hizasında beyaz bir kart açılır: parçalar `slot` · renk noktası · `id`. Dışarı tıklamak kartı kapatır.
+    - Sağ üstte "Shuffle": yeni seed, figürler 45 ms arayla aşağıdan yaylanarak gelir. Solda `lineup(seed)` hapı, ortada el yazısıyla "click anyone".
+    - Tablette beş, telefonda üç kişi; telefonda kart dizinin üstünde ortalanır.
 - **Bölümler arası:** `clamp(88px, 12vw, 140px)`.
 - **Bölüm başlığı:** Ortalanmış etiket ve h2, h2'nin altında en fazla 52ch genişlikte açıklama.
 
@@ -171,12 +176,9 @@ Z Z Y         Y Z Z
 
 ## 8. Bileşenler
 
-### Figür sahnesi
-- `--cream` zemin, 28 px köşe. Üst satırda seed çipi, ortada "bir figüre tıkla" notu, sağda "Rastgele ↻".
-- Üç sütun: solda seçili figürün `spec.ts` kartı (renk değerlerinin yanında küçük renk noktası), ortada baş birimi ızgarası üzerinde iki figür, sağda seçili figürün parça listesi (`slot` · `id`).
-- Figürler düğmedir; seçili olanın ayağının altında `--sky` bir zemin lekesi belirir. Seçim ya da seed değişince spec ve liste 0.35 s içinde yeniden belirir (ilk açılışta değil).
-- Notlar: "7 baş boyunda" (ızgaraya oklu), "gölgeler otomatik" (parça listesinin altında). `aria-hidden`; aynı bilgi metinde de geçer.
-- 1180 px altında spec kartı figürlerin altına iner; 640 px altında ızgara ve notlar gizlenir, sütunlar alt alta dizilir.
+### Figür dizisi (hero)
+- `--cream` zemin, 28 px köşe, alt kenarda kesikli bir zemin çizgisi. Ayrıntılar Hero maddesinde.
+- Figürler düğmedir (`aria-pressed`); kart `role="note"`. Hareket `prefers-reduced-motion` ile kapanır.
 
 ### Bento karosu
 - 28 px köşe, iç boşluk 28 px.
@@ -209,7 +211,7 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 ### Parça galerisi
 - Karolar tüm figürü değil, yalnızca parçanın oturduğu bölgeyi gösterir: SVG'nin `viewBox`'ı parçanın yerine kırpılır (saç → baş, sakal/gözlük/küpe → yüz, üst giyim → gövde, alt giyim → bacaklar, ayakkabı → ayaklar, eşyalar → el). Katalog `site/src/lib/parts-catalog.ts`'de; her parça için sade bir vitrin figürü ve kırpma kutusu tanımlar.
 - Kapalı halde elle seçilmiş 8 öne çıkan karo (her türden biri), doğrudan sayfa zemininde; kart içinde kart yok. Bu karolar tam ekran görünümün dışında durur, açılıp kapanırken yerinden oynamaz. 4 sütun (860 px altında 3, 600 px altında 2).
-- Karo tek yüzeydir: pastel ton (sky, peach, sage, lavender, butter, rose), 28 px köşe. Ton sıradan değil parçanın kimliğinin özetinden seçilir, böylece hangi sütun sayısında olursa olsun tonlar alt alta dizilmez; önceki iki karoyla aynı ton gelirse bir sonrakine geçilir. Üstte kırpılmış figür, altında ince bir ayırıcıyla Türkçe ad (600) ve düz `slot/id` (mono, `--muted`). Yeni parçalarda sağ üstte kırmızı "yeni" hapı.
+- Karo tek yüzeydir: pastel ton (sky, peach, sage, lavender, butter, rose), 28 px köşe. Ton sıradan değil parçanın kimliğinin özetinden seçilir, böylece hangi sütun sayısında olursa olsun tonlar alt alta dizilmez; önceki iki karoyla aynı ton gelirse bir sonrakine geçilir. Üstte kırpılmış figür, altında ince bir ayırıcıyla İngilizce ad (600) ve düz `slot/id` (mono, `--muted`). Yeni parçalarda sağ üstte kırmızı "new" hapı.
 - Figüre ince bir mürekkep kontürü (`drop-shadow` 0.6 px) verilir; beyaz gömlek ve bluz açık zeminlerde kaybolmaz. Kontür kırpma kenarında çizgi bırakmasın diye SVG `overflow: hidden` bir kutudadır.
 - Karoların altında yükseltilmiş (keycap) "Tüm parçaları göster · N" düğmesi.
 - **Tam ekran görünüm:** düğme başka sayfa açmaz; aynı alan `position: fixed` olup ekranı kaplar.
@@ -224,20 +226,20 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 ### Footer
 - Kap genişliğinde, `--butter` zeminli, 28 px köşeli kart.
 - Kartın üst kenarında, `generateCharacter` ile çizilmiş 7 kişilik küçük bir kalabalık durur (64 px; ortadaki el sallar). Mobilde 5 kişi. Dekoratiftir, `aria-hidden`.
-- Üst bölüm üç sütun: wordmark (46 px), tek cümle ve kurulum komutu; "Site" bağlantıları; "Paketler" listesi. Mobilde marka tam genişlik, sütunlar ikili.
+- Üst bölüm üç sütun: wordmark (46 px), tek cümle ve kurulum komutu; "Site" bağlantıları; "Packages" listesi. Mobilde marka tam genişlik, sütunlar ikili.
 - Alt bölüm kesikli bir çizgiyle ayrılır: solda "© 2026 figurine · MIT lisansı", sağda swoth logosu ve "tarafından yapılmıştır" yazan, swoth.dev'e giden hap şeklinde bağlantı.
 
 ## 9. Sayfa yapısı
 
 | Sayfa | İçerik |
 |---|---|
-| `/` tanıtım | Hero ve sahne → Özellikler (Blok A, Blok B) → Kurulum → Parçalar (8 karo + tam ekran tüm parçalar) → footer |
+| `/` tanıtım | Hero ve figür dizisi → Features `#features` (Blok A, Blok B) → Install `#install` → Parts `#parts` (8 karo + tam ekran tüm parçalar) → footer |
 | `/docs/*` | Başlangıç, Spec, Katmanlar, Parça yazmak, Vücut tipleri, Dışa aktarma |
 
 ## 10. Ses ve metin
 
-- Türkçe, README ile aynı ton: kısa, düz, teknik. Ünlem ve abartı yok.
-- Başlıklar kısa ve fiille: "Karakterleri veriden çiz", "Parça yaz".
+- Site tek dilli ve İngilizce (`<html lang="en">`), README ile aynı ton: kısa, düz, teknik. Ünlem ve abartı yok. Bölüm id'leri de İngilizce.
+- Başlıklar kısa ve fiille: "Draw people from data.", "Your first character in three steps."
 - Kod tanımlayıcıları çevrilmez.
 
 ## 11. Erişilebilirlik
