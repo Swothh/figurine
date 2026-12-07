@@ -120,7 +120,7 @@ const svg = (w: number, h: number, body: string, label: string) =>
 const SCALE = [0.92, 1, 0.96, 0.9];
 
 /** The header for one package: name, tagline and install pill on the left, a small group on the right. */
-function banner(pkg: string, tagline: string[], tone: string, people: CharacterSpec[]): string {
+function banner(pkg: string, tagline: string[], tone: string, people: CharacterSpec[], install = `bun add @figurine/${pkg}`): string {
   const W = 1200, H = 420, FLOOR = 372;
   const xs = [742, 862, 982, 1098];
   const group = people
@@ -133,7 +133,7 @@ function banner(pkg: string, tagline: string[], tone: string, people: CharacterS
 ${wordmark(66, 54, 132)}
 ${text(`@figurine/${pkg}`, 72, 196, 66, C.ink)}
 ${lines}
-${pill(`bun add @figurine/${pkg}`, 72, 246 + tagline.length * 34 + 10)}
+${pill(install, 72, 246 + tagline.length * 34 + 10)}
 ${floor(`${pkg}-floor`, 640, 1180, FLOOR)}
 ${group}
 </g>`;
@@ -198,6 +198,48 @@ ${text("newsAnchorMale", 730, 400, 20, C.copy, "middle", 0)}`;
   return svg(W, H, body, "The two preset characters");
 }
 
+/** mcp: a request in a chat bubble, the tool calls it turns into, and the figure that comes back. */
+function chat(): string {
+  const W = 1200, H = 440, FLOOR = 392;
+  const barista: CharacterSpec = {
+    body: { type: "female", skin: "#c68c5c" },
+    face: { eyes: "female", mood: "smile", lip: "#9a4a52" },
+    hair: { style: "curlyHalfBun", color: "#2e211a" },
+    outfit: [
+      { slot: "top", id: "tshirt", color: "#2f5d50" },
+      { slot: "bottom", id: "jeans", color: "#3b5a85" },
+      { slot: "feet", id: "sneakers" },
+    ],
+    accessories: [{ id: "roundGlasses" }],
+    hands: { right: "coffee" },
+    pose: { armRight: { shoulder: 12, elbow: -112 }, armLeft: { shoulder: -8, elbow: 10 } },
+  };
+  const bubble = `<rect x="64" y="96" width="420" height="132" rx="26" fill="#1b21301f"/>
+<rect x="64" y="96" width="420" height="128" rx="26" fill="#fff"/>
+${text("Draw a barista with curly hair,", 92, 146, 24, C.ink, "start", -0.01)}
+${text("a green tee and a coffee.", 92, 182, 24, C.ink, "start", -0.01)}
+${text("you", 92, 80, 17, C.muted, "start", 0)}`;
+  const steps = ["list_parts", "validate_spec", "render_character"];
+  const calls = steps
+    .map((s, i) => {
+      const y = 112 + i * 64;
+      return `<rect x="560" y="${y}" width="250" height="46" rx="23" fill="#1b21302e"/>
+<rect x="560" y="${y}" width="250" height="43" rx="21.5" fill="#fff" stroke="#1b21301c"/>
+${text(`${i + 1}`, 584, y + 28, 17, C.accent, "start", 0)}${text(s, 606, y + 28, 19, C.ink, "start", 0)}`;
+    })
+    .join("");
+  const arrow = (x1: number, x2: number, y: number) =>
+    `<path d="M${x1},${y} L${x2},${y} M${x2 - 9},${y - 7} L${x2},${y} L${x2 - 9},${y + 7}" fill="none" stroke="${C.ink}" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const body = `${card(W, H, C.butter, "mcp-chat", { x: 0.8, y: 0.5 })}
+${bubble}
+${text("the assistant", 560, 92, 17, C.muted, "start", 0)}
+${calls}
+${arrow(500, 544, 160)}${arrow(826, 900, 261)}
+${floor("mcp-chat-floor", 880, 1160, FLOOR)}
+${shadow(1020, FLOOR, 50)}${figure(barista, "mcp-chat-f", 1020, FLOOR + 8, 330)}`;
+  return svg(W, H, body, "A request in a chat turns into tool calls and a drawn figure");
+}
+
 /** export: a real sprite sheet from spriteSheetSvg, on a gridded sheet of paper. */
 function sheet(): string {
   const spec = newsAnchorFemale; // the same spec as the README example
@@ -238,6 +280,10 @@ const out: Record<string, Record<string, string>> = {
   export: {
     "banner.svg": banner("export", ["Sprite sheets and PNG textures", "for games and design tools."], C.lavender, lineup(37).slice(3)),
     "sprite-sheet.svg": sheet(),
+  },
+  mcp: {
+    "banner.svg": banner("mcp", ["Let AI assistants design, check", "and draw people for you."], C.butter, lineup(47).slice(2), "claude mcp add figurine -- bunx @figurine/mcp"),
+    "chat.svg": chat(),
   },
 };
 

@@ -15,6 +15,7 @@ Katmanlı SVG insan figürleri çizen TypeScript kütüphanesi. Bir karakter tam
 | `@figurine/parts` | Varsayılan parça seti (yüz, saç, kıyafet, aksesuar, eşya), hazır karakterler, rastgele üretici. |
 | `@figurine/react` | `<Character />` bileşeni. |
 | `@figurine/export` | Sprite sheet SVG'si ve tarayıcıda PNG'ye çevirme (PixiJS/Phaser için). |
+| `@figurine/mcp` | MCP sunucusu: yapay zekâ asistanları parçaları listeler, spec yazar, doğrular, SVG/PNG çizer. `claude mcp add figurine -- bunx @figurine/mcp` |
 
 ## Geliştirme
 

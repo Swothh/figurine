@@ -1,6 +1,6 @@
 {
   "name": "@figurine/react",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "<Character /> for React and Next.js: draw a figurine person from a spec as inline SVG.",
   "keywords": [
     "figurine",

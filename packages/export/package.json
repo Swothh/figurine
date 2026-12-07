@@ -1,6 +1,6 @@
 {
   "name": "@figurine/export",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sprite sheets and PNG textures from figurine characters, for games and design tools.",
   "keywords": [
     "figurine",
