@@ -1,12 +1,49 @@
 {
   "name": "@figurine/parts",
-  "version": "0.0.0",
+  "version": "0.1.2",
+  "description": "The default wardrobe for figurine: hair, faces, clothes, shoes and props, with presets and a seeded generator.",
+  "keywords": [
+    "figurine",
+    "svg",
+    "character",
+    "avatar",
+    "illustration",
+    "wardrobe",
+    "procedural"
+  ],
+  "license": "MIT",
+  "author": "swoth.dev",
+  "homepage": "https://figurine.swoth.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swothh/figurine.git",
+    "directory": "packages/parts"
+  },
+  "bugs": {
+    "url": "https://github.com/swothh/figurine/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
-  "scripts": { "build": "tsup", "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@figurine/core": "workspace:*" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "scripts": {
+    "build": "bun --bun tsup",
+    "typecheck": "bun --bun tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@figurine/core": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

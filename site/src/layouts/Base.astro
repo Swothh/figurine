@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+import favicon from "../../../assets/logo/mark.svg?url";
+import TopNav from "../components/TopNav.astro";
+import Footer from "../components/Footer.astro";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-fonts="capriola">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+  </head>
+  <body>
+    <TopNav />
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>

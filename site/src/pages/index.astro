@@ -1,0 +1,591 @@
+---
+import Base from "../layouts/Base.astro";
+import Code from "../components/Code.astro";
+import HeroLineup from "../components/HeroLineup.tsx";
+import HeroFaces from "../components/HeroFaces.tsx";
+import ShadingToggle from "../components/ShadingToggle.tsx";
+import SeedGrid from "../components/SeedGrid.tsx";
+import { Character } from "@figurine/react";
+import { allParts, categories, featured } from "../lib/parts-catalog";
+import { dressingSteps, newsAnchorFemale, posedMale, poses, spriteFrames } from "../lib/figures";
+import type { CharacterSpec } from "@figurine/core";
+
+const demoSpec: CharacterSpec = {
+  body: { type: "female", skin: "#eac09a" },
+  face: { eyes: "female", mood: "smile", lip: "#b03a4a" },
+  hair: { style: "bun", color: "#2e211a" },
+  outfit: [
+    { slot: "top", id: "blazer", color: "#2b3446" },
+    { slot: "inner", id: "blouse", color: "#f3ede1" },
+    { slot: "bottom", id: "pencilSkirt", color: "#2b3446" },
+    { slot: "feet", id: "heels" },
+  ],
+  hands: { right: "microphone" },
+  pose: { armRight: { shoulder: 14, elbow: -150 }, armLeft: { shoulder: -8, elbow: 12 } },
+};
+const demoCode = `{
+  body: { type: "female", skin: "#eac09a" },
+  hair: { style: "bun", color: "#2e211a" },
+  outfit: [
+    { slot: "top", id: "blazer", color: "#2b3446" },
+    { slot: "bottom", id: "pencilSkirt", color: "#2b3446" },
+  ],
+  hands: { right: "microphone" },
+}`;
+
+const install = `bun add @figurine/react @figurine/parts`;
+const managers = [
+  ["bun", install],
+  ["npm", "npm install @figurine/react @figurine/parts"],
+  ["pnpm", "pnpm add @figurine/react @figurine/parts"],
+  ["yarn", "yarn add @figurine/react @figurine/parts"],
+];
+const usage = `import { Character } from "@figurine/react";
+import { newsAnchorFemale } from "@figurine/parts";
+
+export function Studio() {
+  return <Character spec={newsAnchorFemale} size={160} />;
+}`;
+const noReact = `import { compose, toSvgString } from "@figurine/core";
+import { registerDefaultParts } from "@figurine/parts";
+
+registerDefaultParts(); // Character does this for you; core alone does not
+const svg = toSvgString(compose(spec));`;
+const sprite = `import { spriteSheetSvg, rasterize } from "@figurine/export";
+
+const sheet = spriteSheetSvg(spec, poses, { w: 200, h: 290 }, 5);
+const png = await rasterize(sheet, 1000, 290);`;
+---
+<Base title="figurine — 2D people drawn from data" description="A TypeScript library that draws layered, shaded 2D human figures, from the haircut down to the shoes.">
+  <section class="hero container">
+    <div class="hero-top">
+      <h1>
+        <span class="h1-line"><span class="h1-ink">Draw people</span></span>
+        <span class="h1-line"><HeroFaces client:load /> <em>from data.</em></span>
+      </h1>
+      <div class="hero-side">
+        <p class="lead">Layered, shaded 2D people, from the haircut down to the shoes. Describe one as a plain object and get back a React component or an SVG string.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#install">Get started</a>
+          <button class="cmd" type="button" data-cmd={install} aria-label="Copy the install command">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <code>{install}</code>
+            <span class="cmd-state" data-cmd-state>copy</span>
+          </button>
+        </div>
+        <ul class="facts">
+          <li><strong>{allParts.length}</strong> parts</li>
+          <li><strong>5</strong> packages</li>
+          <li><strong>0</strong> deps in core</li>
+        </ul>
+      </div>
+    </div>
+    <HeroLineup client:load />
+    <noscript><style>.lineup-row .lineup-fig, .faces .face { opacity: 1 !important; } .person[data-ready] { visibility: visible !important; }</style></noscript>
+  </section>
+
+  <section id="features" class="section container">
+    <header class="head">
+      <span class="eyebrow">Features</span>
+      <h2>One figure, many layers.</h2>
+      <p>Every part is drawn on its own layer, with its own shading. All of it from one data object.</p>
+    </header>
+
+    <div class="bento bento-a">
+      <article class="tile tile-x tone-sky">
+        <div class="tile-text">
+          <h3>A character is data</h3>
+          <p>The drawing comes entirely from a <code>CharacterSpec</code>. Save it, send it over the wire: the same spec always draws the same figure.</p>
+        </div>
+        <div class="split">
+          <Code code={demoCode} lang="ts" />
+          <div class="split-figure"><Character spec={demoSpec} size={150} title="Figure drawn from the spec: bun, navy blazer, microphone" /></div>
+        </div>
+      </article>
+
+      <article class="tile tile-y tone-lavender">
+        <div class="tile-text">
+          <h3>Dressed layer by layer</h3>
+          <p>Body, shirt, jacket and collar stack in the right order, whatever order the outfit array is in.</p>
+        </div>
+        <ol class="steps">
+          {dressingSteps.map((s, i) => (
+            <li>
+              <span class="step-fig"><Character spec={s.spec} size={74} title={`Figure, ${s.label}`} /></span>
+              <span class="step-label"><span class="step-n">0{i + 1}</span>{s.label}</span>
+            </li>
+          ))}
+        </ol>
+      </article>
+
+      <article class="tile tile-z tone-rose">
+        <div class="tile-text">
+          <h3>Shading for free</h3>
+          <p>Light comes from the top left. Shadow tones are derived from each base colour and clipped to the part.</p>
+        </div>
+        <ShadingToggle client:visible />
+      </article>
+    </div>
+
+    <div class="bento bento-b">
+      <article class="tile tile-y tone-butter">
+        <div class="tile-text">
+          <h3>Random NPCs</h3>
+          <p><code>generateCharacter(seed)</code> always makes the same character from the same seed.</p>
+        </div>
+        <SeedGrid client:visible />
+      </article>
+
+      <article class="tile tile-x tone-sage">
+        <div class="tile-text">
+          <h3>Skeleton and poses</h3>
+          <p>Arms turn at the shoulder and elbow, and whatever is held moves with the hand.</p>
+        </div>
+        <div class="inner-stage poses">
+          {poses.map((p) => (
+            <figure>
+              <Character spec={{ ...posedMale, pose: p.pose }} size={104} title={`Figure, ${p.label} pose`} />
+              <figcaption class="chip">{p.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </article>
+
+      <article class="tile tile-z tone-peach">
+        <div class="tile-text">
+          <h3>Ready for game engines</h3>
+          <p><code>spriteSheetSvg</code> lays poses out on one sheet and <code>rasterize</code> turns it into a PNG, for PixiJS and Phaser.</p>
+        </div>
+        <div class="strip" role="img" aria-label="Five-frame sprite sheet of a figure raising an arm">
+          {spriteFrames.map((pose, i) => (
+            <span class="frame"><Character spec={{ ...posedMale, pose }} size={74} /><span class="frame-n">{i}</span></span>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="install" class="section container">
+    <header class="head">
+      <span class="eyebrow">Install</span>
+      <h2>Your first character in two steps.</h2>
+      <p>Add the packages, draw the figure. That's it.</p>
+    </header>
+
+    <ol class="steps-install">
+      <li class="istep">
+        <div class="istep-text">
+          <span class="istep-n" aria-hidden="true">1</span>
+          <h3>Add the packages</h3>
+          <p>The React component and the default part set. The core package comes along with them.</p>
+        </div>
+        <div class="istep-code pm" data-pm>
+          <div class="pm-tabs" role="tablist" aria-label="Package manager">
+            {managers.map(([name], i) => (
+              <button type="button" role="tab" class="pm-tab" aria-selected={i === 0 ? "true" : "false"} data-pm-tab={name}>{name}</button>
+            ))}
+          </div>
+          {managers.map(([name, cmd], i) => (
+            <div class="pm-panel" role="tabpanel" data-pm-panel={name} hidden={i !== 0}><Code code={cmd} lang="bash" /></div>
+          ))}
+        </div>
+      </li>
+      <li class="istep">
+        <div class="istep-text">
+          <span class="istep-n" aria-hidden="true">2</span>
+          <h3>Draw the figure</h3>
+          <p>Pass a spec, get SVG. The default parts register themselves when <code>Character</code> loads, in plain React and in Next.js alike. Start from a preset, then write your own.</p>
+        </div>
+        <div class="istep-code result">
+          <Code code={usage} lang="tsx" />
+          <figure class="result-out">
+            <span class="result-label">output</span>
+            <Character spec={newsAnchorFemale} size={120} title="The news anchor figure the code draws" />
+          </figure>
+        </div>
+      </li>
+    </ol>
+
+    <div class="extras">
+      <article class="extra tone-sky">
+        <h3>Not using React?</h3>
+        <p>The core package turns a figure into a plain SVG string. It runs on the server too. Without React, register the default parts yourself, once.</p>
+        <Code code={noReact} lang="ts" />
+      </article>
+      <article class="extra tone-peach">
+        <h3>Export to a game engine</h3>
+        <p>Lay poses out on one sprite sheet and turn it into a PNG.</p>
+        <Code code={sprite} lang="ts" />
+      </article>
+    </div>
+  </section>
+
+  <section id="parts" class="section container">
+    <header class="head">
+      <span class="eyebrow">Parts</span>
+      <h2>The default part set.</h2>
+      <p>Each tile shows only where the part sits. Add your own with <code>registerPart</code>.</p>
+    </header>
+    <div class="parts" data-parts>
+      <div class="p-grid p-featured">
+        {featured.map((p) => (
+          <figure class="p-tile" style={`--tone: var(--${p.tone})`}>
+            <div class="p-art" set:html={p.svg("f")} />
+            <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
+            {p.isNew && <i class="p-new">new</i>}
+          </figure>
+        ))}
+      </div>
+      <div class="parts-scrim" data-parts-scrim aria-hidden="true" hidden></div>
+      <div class="parts-panel" data-parts-panel role="dialog" aria-modal="true" aria-label="All parts" hidden>
+        <div class="parts-bar">
+          <div class="parts-title">
+            <strong>{allParts.length} parts</strong>
+            <span>{categories.length} categories</span>
+          </div>
+          <nav class="parts-cats" aria-label="Categories">
+            {categories.map((c) => <a href={`#k-${c.id}`}>{c.title}</a>)}
+          </nav>
+          <button type="button" class="parts-close" data-parts-close aria-label="Close">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <div class="parts-scroll" data-parts-scroll>
+          <div class="p-all">
+            {categories.map((c) => (
+              <section class="p-cat" id={`k-${c.id}`}>
+                <h3>{c.title} <span>{c.parts.length}</span></h3>
+                <div class="p-grid">
+                  {c.parts.map((p) => (
+                    <figure class="p-tile" style={`--tone: var(--${p.tone})`}>
+                      <div class="p-art" set:html={p.svg("a")} />
+                      <figcaption><span>{p.label}</span><small>{p.slot}/{p.id}</small></figcaption>
+                      {p.isNew && <i class="p-new">new</i>}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="parts-open" data-parts-open aria-expanded="false">
+        Show all parts <span>{allParts.length}</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-pm]").forEach((box) => {
+    const tabs = box.querySelectorAll<HTMLButtonElement>("[data-pm-tab]");
+    tabs.forEach((tab) =>
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        box.querySelectorAll<HTMLElement>("[data-pm-panel]").forEach((p) => (p.hidden = p.dataset.pmPanel !== tab.dataset.pmTab));
+      }),
+    );
+  });
+  const parts = document.querySelector<HTMLElement>("[data-parts]");
+  if (parts) {
+    const panel = parts.querySelector<HTMLElement>("[data-parts-panel]")!;
+    const openBtn = parts.querySelector<HTMLButtonElement>("[data-parts-open]")!;
+    const closeBtn = parts.querySelector<HTMLButtonElement>("[data-parts-close]")!;
+    const scroller = parts.querySelector<HTMLElement>("[data-parts-scroll]")!;
+    const bar = panel.querySelector<HTMLElement>(".parts-bar")!;
+    const scrim = parts.querySelector<HTMLElement>("[data-parts-scrim]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+    let state: "closed" | "opening" | "open" | "closing" = "closed";
+    let running: Animation[] = [];
+
+    // The overlay grows out of the button: it starts as the pill, swells a little, then opens to
+    // the full screen. The featured tiles stay on the page underneath, so nothing jumps.
+    // Insets are measured against the panel's own box (the viewport minus any scrollbar gutter).
+    const pill = (r: DOMRect, grow = 0) => {
+      const { width: w, height: h } = panel.getBoundingClientRect();
+      return `inset(${r.top - grow}px ${w - r.right - grow}px ${h - r.bottom - grow}px ${r.left - grow}px round ${r.height / 2 + grow}px)`;
+    };
+    const FULL = "inset(0px 0px 0px 0px round 0px)";
+    const stopAll = () => { running.forEach((a) => a.cancel()); running = []; };
+    const track = (a: Animation) => (running.push(a), a);
+    /** Every heading and tile: those off screen still start hidden, or a half-visible row would show inside the pill. */
+    const items = () => [...scroller.querySelectorAll<HTMLElement>(".p-all h3, .p-all .p-tile")];
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+
+    async function open() {
+      if (state !== "closed") return;
+      state = "opening";
+      const b = openBtn.getBoundingClientRect();
+      panel.hidden = false;
+      scrim.hidden = false;
+      scroller.scrollTop = 0;
+      document.documentElement.classList.add("parts-lock");
+      openBtn.setAttribute("aria-expanded", "true");
+      document.addEventListener("keydown", onKey);
+      closeBtn.focus({ preventScroll: true });
+      if (!reduce.matches) {
+        const bg = getComputedStyle(panel).backgroundColor;
+        track(scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" }));
+        const grow = track(
+          panel.animate(
+            [
+              { clipPath: pill(b), backgroundColor: "rgb(255 255 255 / 0)" },
+              { clipPath: pill(b, 14), backgroundColor: "#ffffff", offset: 0.18, easing: "cubic-bezier(0.5, 0, 0.2, 1)" },
+              { clipPath: FULL, backgroundColor: bg },
+            ],
+            { duration: 760, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
+          ),
+        );
+        track(bar.animate([{ opacity: 0, transform: "translateY(-12px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 380, easing: EASE_OUT, fill: "backwards" }));
+        items().forEach((el, i) =>
+          track(
+            el.animate(
+              [{ opacity: 0, transform: "translateY(24px) scale(0.96)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+              { duration: 600, delay: 420 + Math.min(i, 14) * 34, easing: EASE_OUT, fill: "backwards" },
+            ),
+          ),
+        );
+        try { await grow.finished; } catch { return; } // cancelled by a close
+      }
+      state = "open";
+    }
+
+    async function close() {
+      if (state === "closed" || state === "closing") return;
+      state = "closing";
+      stopAll();
+      document.removeEventListener("keydown", onKey);
+      const b = openBtn.getBoundingClientRect();
+      if (!reduce.matches) {
+        const bg = getComputedStyle(panel).backgroundColor;
+        const fade = { duration: 180, easing: "ease-in", fill: "forwards" as const };
+        track(bar.animate([{ opacity: 1 }, { opacity: 0 }], fade));
+        track(scroller.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.985)" }], fade));
+        track(scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 560, delay: 80, easing: "ease-in", fill: "forwards" }));
+        const shrink = track(
+          panel.animate(
+            [
+              { clipPath: FULL, backgroundColor: bg },
+              { clipPath: pill(b), backgroundColor: "#ffffff", offset: 0.82 },
+              { clipPath: pill(b), backgroundColor: "rgb(255 255 255 / 0)" },
+            ],
+            { duration: 600, delay: 60, easing: "cubic-bezier(0.6, 0, 0.3, 1)", fill: "forwards" },
+          ),
+        );
+        try { await shrink.finished; } catch { return; }
+      }
+      panel.hidden = true;
+      scrim.hidden = true;
+      stopAll();
+      document.documentElement.classList.remove("parts-lock");
+      openBtn.setAttribute("aria-expanded", "false");
+      openBtn.focus({ preventScroll: true });
+      state = "closed";
+    }
+
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    panel.querySelectorAll<HTMLAnchorElement>(".parts-cats a").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = scroller.querySelector<HTMLElement>(a.getAttribute("href")!);
+        if (target) scroller.scrollTo({ top: target.offsetTop - 8, behavior: reduce.matches ? "auto" : "smooth" });
+      }),
+    );
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-cmd]").forEach((b) => {
+    const state = b.querySelector<HTMLElement>("[data-cmd-state]")!;
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.cmd!);
+      b.classList.add("copied");
+      state.textContent = "copied";
+      setTimeout(() => { b.classList.remove("copied"); state.textContent = "copy"; }, 1400);
+    });
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero { position: relative; padding-top: clamp(40px, 7vw, 84px); }
+  .hero-top { display: grid; justify-items: center; gap: 26px; text-align: center; }
+  /* The hero title is heavier than other headings; one-weight faces get a synthesized bold. */
+  .hero h1 { font-size: calc(clamp(2.6rem, 9.4vw, 5.4rem) * var(--display-scale, 1)); line-height: var(--display-leading, 0.96); font-weight: 700; font-synthesis: weight style; }
+  .h1-line { display: block; white-space: nowrap; }
+  /* Ink that lifts slightly towards the baseline, and a red that warms into coral. */
+  .h1-ink, .hero h1 em { -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .h1-ink { background-image: linear-gradient(180deg, #141a28 20%, #3a4566 100%); }
+  .hero h1 em { font-style: normal; background-image: linear-gradient(95deg, #4d5878 0%, #66718f 50%, #7f8aa8 100%); }
+  /* The faces and the row swap to a fresh seed right after hydration; keep the first draw hidden. */
+  .hero :global(.faces[data-ready="false"] .face) { opacity: 0; }
+  .hero :global(.face) { animation: face-in 0.45s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .hero :global(.face:nth-child(2)) { animation-delay: 60ms; }
+  .hero :global(.face:nth-child(3)) { animation-delay: 120ms; }
+  @keyframes face-in { from { transform: scale(0.6); opacity: 0; } }
+  .hero :global(.faces) { display: inline-flex; align-items: center; vertical-align: 0.04em; height: 0.78em; padding: 0 0.1em 0 0.06em; background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; }
+  .hero :global(.face) { display: block; width: 0.62em; height: 0.62em; border-radius: 50%; overflow: hidden; background: var(--sky); box-shadow: 0 0 0 0.04em #fff; }
+  .hero :global(.face + .face) { margin-left: -0.16em; }
+  .hero :global(.face:nth-child(2)) { background: var(--peach); }
+  .hero :global(.face:nth-child(3)) { background: var(--sage); }
+  .hero :global(.face svg) { display: block; width: 100%; height: 100%; }
+  .hero-side { display: grid; justify-items: center; gap: 22px; min-width: 0; }
+  .cmd { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 9px 10px 8px 16px; font: inherit; color: var(--ink); transition: transform var(--t) var(--ease); }
+  .cmd:hover { transform: translateY(-1px); }
+  .cmd:active { transform: translateY(1px); }
+  .cmd code { background: none; border: 0; padding: 0; font-size: 0.8125rem; }
+  .cmd-prompt { font: 500 0.8125rem var(--font-mono); color: var(--muted); }
+  .cmd-state { font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 999px; padding: 3px 9px; min-width: 64px; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .cmd.copied .cmd-state { background: var(--sage); color: var(--ink); }
+  .lead { font-size: 1.125rem; line-height: 1.6; font-weight: 420; max-width: 44ch; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .facts { display: flex; gap: 22px; margin: 4px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px dashed #1b213024; font-size: 0.875rem; color: var(--muted); }
+  .facts strong { color: var(--ink); font-weight: 650; margin-right: 3px; }
+
+  /* Sections */
+  .section { padding-top: clamp(88px, 12vw, 140px); }
+  .head { display: grid; justify-items: center; text-align: center; gap: 12px; margin-bottom: 40px; }
+  .head h2 { font-size: calc(clamp(1.9rem, 3.4vw, 2.6rem) * var(--display-scale, 1)); line-height: 1.05; }
+  .head p { max-width: 52ch; }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(300px, auto); gap: 16px; }
+  .bento + .bento { margin-top: 16px; }
+  .bento-a { grid-template-areas: "x x y" "z z y"; }
+  .bento-b { grid-template-areas: "y x x" "y z z"; }
+  .tile-x { grid-area: x; }
+  .tile-y { grid-area: y; }
+  .tile-z { grid-area: z; }
+  .tile { border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 22px; transition: background-color var(--t) var(--ease); min-width: 0; }
+  .tile-text { display: grid; gap: 8px; }
+  .tile h3 { font-size: calc(1.35rem * var(--display-scale, 1)); line-height: 1.15; }
+  .tile p { max-width: 48ch; font-size: 0.975rem; }
+  .tone-sky { --tone: var(--sky); }
+  .tone-lavender { --tone: var(--lavender); }
+  .tone-rose { --tone: var(--rose); }
+  .tone-butter { --tone: var(--butter); }
+  .tone-sage { --tone: var(--sage); }
+  .tone-peach { --tone: var(--peach); }
+  /* Pastel cards are raised: a 4px bottom edge in a deeper shade of their own tone, no other border. */
+  .tile, .extra, .p-tile { border-bottom: 4px solid color-mix(in oklab, var(--tone) 78%, var(--ink)); }
+  .tile { background: var(--tone); --code-bg: #fff; }
+  .tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: center; flex: 1; }
+  .split-figure { display: grid; place-items: center; min-width: 0; }
+  .split-figure :global(svg) { max-width: 100%; height: auto; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: center; }
+  .steps li { display: flex; align-items: center; gap: 16px; background: var(--on-pastel); border-radius: var(--radius); padding: 8px 16px; }
+  .step-fig { display: block; height: 74px; overflow: hidden; }
+  .step-fig :global(svg) { margin-top: -6px; }
+  .step-label { display: grid; color: var(--ink); font-weight: 600; font-size: 0.9375rem; }
+  .step-n { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+
+  :global(.shade-demo) { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex: 1; flex-wrap: wrap; }
+  :global(.switch) { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; cursor: pointer; padding: 4px; color: var(--ink); font: inherit; }
+  :global(.switch-track) { width: 44px; height: 26px; border-radius: 999px; background: var(--muted); position: relative; transition: background-color var(--t) var(--ease); }
+  :global(.switch[aria-checked="true"] .switch-track) { background: var(--accent); }
+  :global(.switch-thumb) { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform var(--t) var(--ease); }
+  :global(.switch[aria-checked="true"] .switch-thumb) { transform: translateX(18px); }
+  :global(.shade-figures) { display: flex; gap: 8px; }
+
+  :global(.seed-demo) { display: grid; gap: 16px; justify-items: center; flex: 1; align-content: center; }
+  :global(.seed-grid) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  :global(.seed-grid figure) { margin: 0; display: grid; justify-items: center; background: var(--bg); border-radius: 14px; padding: 6px 4px 4px; }
+  :global(.seed-grid figcaption) { font: 500 0.6875rem/1.4 var(--font-mono); color: var(--muted); }
+
+  .inner-stage { background: var(--on-pastel); border-radius: var(--radius); padding: 14px; flex: 1; }
+  .poses { display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; }
+  .poses figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  .poses .chip { background: var(--bg); }
+
+  .strip { display: flex; gap: 0; border: 1px dashed var(--muted); border-radius: var(--radius); overflow: hidden; align-self: center; background: var(--bg); }
+  .frame { position: relative; display: block; padding: 4px 8px; border-right: 1px dashed var(--muted); }
+  .frame:last-child { border-right: 0; }
+  .frame-n { position: absolute; top: 4px; left: 6px; font: 500 0.625rem var(--font-mono); color: var(--muted); }
+
+  /* Install */
+  .steps-install { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; position: relative; }
+  .istep { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
+  .istep:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 44px; bottom: -14px; border-left: 2px dashed #1b213024; }
+  .istep-text { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; row-gap: 6px; padding-top: 6px; }
+  .istep-n { grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1px solid #1b21301c; border-bottom-width: 3px; font: 600 0.9375rem var(--font-display); color: var(--ink); }
+  .istep h3 { font-size: calc(1.2rem * var(--display-scale, 1)); line-height: 1.3; padding-top: 5px; }
+  .istep-text p { font-size: 0.95rem; max-width: 36ch; }
+  .istep-code { min-width: 0; }
+
+  .pm-tabs { display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 8px; background: var(--cream); border-radius: 999px; }
+  .pm-tab { border: 0; background: none; cursor: pointer; font: 500 0.8125rem var(--font-mono); color: var(--muted); padding: 5px 12px; border-radius: 999px; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .pm-tab:hover { color: var(--ink); }
+  .pm-tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 0 #1b21301f; }
+
+  .result { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; align-items: stretch; }
+  .result-out { position: relative; margin: 0; display: grid; place-items: end center; padding: 28px 8px 10px; background: var(--lavender); border-radius: var(--radius); }
+  .result-label { position: absolute; top: 10px; left: 12px; font: 500 0.6875rem var(--font-mono); color: var(--muted); }
+
+  .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .extra { min-width: 0; grid-template-columns: minmax(0, 1fr); --code-bg: #fff; background: var(--tone); border-radius: var(--radius-lg); padding: 26px; display: grid; gap: 10px; align-content: start; }
+  .extra h3 { font-size: calc(1.2rem * var(--display-scale, 1)); }
+  .extra p { font-size: 0.95rem; margin-bottom: 6px; }
+
+  /* Gallery */
+  /* Parts: cropped previews on the page; the full list is a fixed overlay that grows out of the button. */
+  .parts { position: relative; display: grid; gap: 16px; justify-items: center; }
+  .parts > .p-featured { width: 100%; }
+  .parts [hidden] { display: none !important; }
+  .parts-scrim { position: fixed; inset: 0; z-index: 99; background: rgb(27 33 48 / 0.42); backdrop-filter: blur(3px); }
+  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .p-tile { --tone: var(--cream); position: relative; margin: 0; background: var(--tone); border-radius: var(--radius-lg); overflow: hidden; display: grid; min-width: 0; transition: transform 260ms var(--ease), background-color 260ms var(--ease); }
+  .p-tile:hover { transform: translateY(-3px); background: color-mix(in oklab, var(--tone) 94%, var(--ink)); }
+  /* The crop cuts the figure at the tile edge, so the art box clips the outline filter there. */
+  .p-art { overflow: hidden; }
+  /* A hairline contour keeps white shirts and blouses readable on the pale tones. */
+  .p-art :global(svg) { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 0 0.6px rgb(27 33 48 / 0.6)) drop-shadow(0 2px 3px rgb(27 33 48 / 0.08)); }
+  .p-tile figcaption { display: grid; gap: 1px; padding: 12px 16px 14px; min-width: 0; border-top: 1px solid rgb(27 33 48 / 0.06); }
+  .p-tile figcaption span { font-weight: 600; font-size: 0.875rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-tile figcaption small { font: 500 0.6875rem var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-new { position: absolute; top: 12px; right: 12px; font: 600 0.625rem/1 var(--font-mono); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 4px 7px; border-radius: 999px; }
+  .parts-open { display: inline-flex; align-items: center; gap: 10px; font: 600 0.9375rem var(--font-sans); color: var(--ink); background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 11px 20px; cursor: pointer; transition: transform var(--t) var(--ease); }
+  .parts-open:hover { transform: translateY(-1px); }
+  .parts-open:active { transform: translateY(1px); border-bottom-width: 2px; }
+  .parts-open span { font: 600 0.75rem var(--font-mono); background: var(--cream); padding: 3px 8px; border-radius: 999px; }
+
+  .parts-panel { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background: var(--bg); }
+  .parts-bar { display: flex; align-items: center; gap: 20px; padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid #1b213014; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); }
+  .parts-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 8px clamp(16px, 4vw, 40px) 64px; }
+  .parts-title { display: grid; line-height: 1.2; flex: none; }
+  .parts-title strong { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(1.25rem * var(--display-scale, 1)); color: var(--ink); }
+  .parts-title span { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+  .parts-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+  .parts-cats a { flex: none; font-size: 0.8125rem; font-weight: 500; color: var(--copy); text-decoration: none; padding: 7px 12px; border-radius: 999px; background: var(--cream); }
+  .parts-cats a:hover { background: var(--cream-2); color: var(--ink); }
+  .parts-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink); background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 12px; cursor: pointer; }
+  .parts-close:active { border-bottom-width: 2px; transform: translateY(1px); }
+  .p-all { display: grid; gap: 36px; max-width: 1180px; margin: 0 auto; }
+  .p-cat { scroll-margin-top: 8px; padding-top: 20px; }
+  .p-cat h3 { margin: 0 0 14px; font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(1.375rem * var(--display-scale, 1)); color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
+  .p-cat h3 span { font: 500 0.75rem var(--font-mono); color: var(--muted); }
+  .p-all .p-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+  :global(html.parts-lock), :global(html.parts-lock body) { overflow: hidden; }
+
+  @media (width <= 860px) {
+    .istep { grid-template-columns: 1fr; gap: 14px; }
+    .istep:not(:last-child)::before { display: none; }
+    .extras { grid-template-columns: 1fr; }
+    .bento-a, .bento-b { grid-template-columns: 1fr 1fr; grid-template-areas: "x x" "y y" "z z"; }
+    .p-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (width <= 600px) {
+    .result { grid-template-columns: 1fr; }
+    .cmd { max-width: 100%; border-radius: var(--radius); text-align: left; }
+    .cmd code { white-space: normal; font-size: 0.75rem; }
+    .bento-a, .bento-b { grid-template-columns: 1fr; grid-template-areas: "x" "y" "z"; }
+    .split { grid-template-columns: 1fr; }
+    .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .p-all .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts-title span { display: none; }
+    .poses { flex-wrap: wrap; }
+    .strip { max-width: 100%; overflow-x: auto; }
+  }
+</style>

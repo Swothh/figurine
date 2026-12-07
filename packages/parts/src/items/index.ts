@@ -44,4 +44,76 @@ export const pen: PartDef = {
   ],
 };
 
-export const itemParts = [microphone, cueCards, pen];
+/** Takeaway cup with a lid and a card sleeve; the hand wraps round it. */
+export const coffee: PartDef = {
+  id: "coffee",
+  slot: "items",
+  layers: {},
+  upright: true,
+  draw: (ctx) => {
+    const cup = "#f5f2ea";
+    const band = ctx.item?.color ?? "#b98a5e";
+    return [
+      path("M-9,-22 L9,-22 L7,14 L-7,14Z", { fill: cup }),
+      path("M-8.6,-12 L8.6,-12 L7.8,4 L-7.8,4Z", { fill: band }),
+      el("rect", { x: -11, y: -27, width: 22, height: 6, rx: 2.5, fill: "#3a2f2a" }),
+      el("rect", { x: -7, y: -30, width: 14, height: 4, rx: 1.5, fill: "#3a2f2a" }),
+      sh(path("M3,-22 L9,-22 L7,14 L2,14Z", { fill: "#000", opacity: 0.1 })),
+    ];
+  },
+};
+
+/** Phone held upright, screen facing out. */
+export const phone: PartDef = {
+  id: "phone",
+  slot: "items",
+  layers: {},
+  upright: true,
+  draw: (ctx) => {
+    const body = ctx.item?.color ?? "#1f2024";
+    return [
+      el("rect", { x: -8, y: -34, width: 16, height: 30, rx: 3, fill: body }),
+      el("rect", { x: -6.5, y: -31.5, width: 13, height: 25, rx: 1.8, fill: "#3b5f86" }),
+      sh(path("M-6.5,-31.5 L1,-31.5 L-6.5,-18Z", { fill: "#fff", opacity: 0.2 })),
+      el("rect", { x: -2.5, y: -33, width: 5, height: 1.2, rx: 0.6, fill: "#000", opacity: 0.6 }),
+    ];
+  },
+};
+
+/** Hardback carried against the side, spine in the hand. */
+export const book: PartDef = {
+  id: "book",
+  slot: "items",
+  layers: {},
+  upright: true,
+  draw: (ctx) => {
+    const cover = ctx.item?.color ?? "#2f5d50";
+    return [
+      el("rect", { x: -13, y: -38, width: 26, height: 40, rx: 2, fill: "#efe9dc" }),
+      el("rect", { x: -15, y: -40, width: 26, height: 40, rx: 2, fill: cover }),
+      el("rect", { x: -15, y: -40, width: 5, height: 40, fill: ctx.shade(cover, -0.22) }),
+      el("rect", { x: -6, y: -32, width: 13, height: 8, rx: 1, fill: ctx.shade(cover, 0.3), opacity: 0.8 }),
+      sh(el("rect", { x: 4, y: -40, width: 7, height: 40, fill: "#000", opacity: 0.1 })),
+    ];
+  },
+};
+
+/** Closed umbrella carried like a cane: crook in the hand, tip near the ground. */
+export const umbrella: PartDef = {
+  id: "umbrella",
+  slot: "items",
+  layers: {},
+  draw: (ctx) => {
+    const canopy = ctx.item?.color ?? "#2b3446";
+    return [
+      line("M0,8 L0,-8 Q0,-18 -9,-18 Q-16,-18 -16,-10", "#5a3a26", 4),
+      line("M0,6 L0,176", "#8a8a90", 2),
+      path("M-2,40 L-9,62 L-6,164 L0,176 L6,164 L9,62 L2,40Z", { fill: canopy }),
+      sh(path("M0,40 L2,40 L9,62 L6,164 L0,176Z", { fill: "#000", opacity: 0.18 })),
+      line("M-6,90 L6,96 M-6,120 L6,126", ctx.shade(canopy, -0.3), 1, { opacity: 0.6 }),
+      el("circle", { cx: 0, cy: 178, r: 1.6, fill: "#8a8a90" }),
+    ];
+  },
+};
+
+export const itemParts = [microphone, cueCards, pen, coffee, phone, book, umbrella];

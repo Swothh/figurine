@@ -1,0 +1,135 @@
+---
+import FooterCrowd from "./FooterCrowd.tsx";
+import { wordmark } from "../lib/logo";
+
+const install = "bun add @figurine/react @figurine/parts";
+const site = [
+  ["#features", "Features"],
+  ["#install", "Install"],
+  ["#parts", "Parts"],
+];
+const packages = [
+  ["@figurine/core", "compose, skeleton, SVG"],
+  ["@figurine/parts", "hair, clothes, props"],
+  ["@figurine/react", "<Character />"],
+  ["@figurine/export", "sprite sheets, PNG"],
+  ["@figurine/mcp", "for AI assistants"],
+];
+---
+<footer class="footer">
+  <div class="container">
+    <section class="cta" aria-labelledby="footer-cta">
+      <div class="cta-text">
+        <h2 id="footer-cta">Give your app a cast.</h2>
+        <p>One plain object per person. Install the packages and draw the first one in a minute.</p>
+      </div>
+      <button class="copy" type="button" data-footer-cmd={install} aria-label="Copy the install command">
+        <span class="copy-prompt" aria-hidden="true">$</span>
+        <code>{install}</code>
+        <span class="copy-state" data-footer-state>copy</span>
+      </button>
+    </section>
+
+    <div class="links">
+      <nav class="col" aria-label="Site">
+        <span class="col-title">Site</span>
+        {site.map(([href, label]) => <a href={href}>{label}</a>)}
+        <a href="#top" data-top>Back to top ↑</a>
+      </nav>
+      <div class="col col-pkgs">
+        <span class="col-title">Packages</span>
+        <ul>
+          {packages.map(([name, what]) => (
+            <li><code>{name}</code><span>{what}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- The closing line: a crowd standing in front of a faint, full-width wordmark. -->
+    <div class="stage" aria-hidden="true">
+      <span class="giant" set:html={wordmark("ft")} />
+      <div class="crowd">
+        <FooterCrowd client:visible />
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>© 2026 figurine</p>
+      <p>MIT license · Light from the top left</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-footer-cmd]").forEach((b) => {
+    const state = b.querySelector<HTMLElement>("[data-footer-state]")!;
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.footerCmd!);
+      b.classList.add("copied");
+      state.textContent = "copied";
+      setTimeout(() => { b.classList.remove("copied"); state.textContent = "copy"; }, 1400);
+    });
+  });
+  document.querySelector("[data-top]")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+</script>
+
+<style>
+  .footer { margin-top: clamp(96px, 13vw, 150px); padding-bottom: 28px; }
+
+  /* Closing call to action: a cream band with the headline on the left and the command on the right. */
+  .cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; background: var(--cream); border-bottom: 4px solid color-mix(in oklab, var(--cream) 78%, var(--ink)); border-radius: var(--radius-lg); padding: clamp(28px, 4vw, 44px); }
+  .cta h2 { font-size: calc(clamp(1.8rem, 3.6vw, 2.6rem) * var(--display-scale, 1)); line-height: 1.05; }
+  .cta p { margin-top: 10px; max-width: 46ch; }
+  .copy { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: #fff; border: 1px solid #1b21301c; border-bottom: 3px solid #1b21302e; border-radius: 999px; padding: 9px 10px 8px 16px; font: inherit; color: var(--ink); transition: transform var(--t) var(--ease); }
+  .copy:hover { transform: translateY(-1px); }
+  .copy:active { transform: translateY(1px); }
+  .copy code { background: none; border: 0; padding: 0; font-size: 0.8125rem; }
+  .copy-prompt { font: 500 0.8125rem var(--font-mono); color: var(--muted); }
+  .copy-state { font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--cream); border-radius: 999px; padding: 3px 9px; min-width: 64px; text-align: center; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+  .copy.copied .copy-state { background: var(--sage); color: var(--ink); }
+
+  /* Two quiet columns, no card around them. */
+  .links { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; margin-top: clamp(40px, 6vw, 64px); padding-inline: 8px; }
+  .col { display: grid; gap: 8px; align-content: start; font-size: 0.9375rem; }
+  .col-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .col a { color: var(--copy); width: fit-content; transition: color var(--t) var(--ease); }
+  .col a:hover { color: var(--ink); }
+  .col-pkgs ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 0; padding: 0; list-style: none; }
+  .col-pkgs li { display: grid; gap: 2px; }
+  .col-pkgs code { background: none; border: 0; padding: 0; font: 500 0.8125rem var(--font-mono); color: var(--ink); }
+  .col-pkgs span { font-size: 0.8125rem; color: var(--muted); }
+
+  /* A row of people standing on the floor line, in front of a huge, faint wordmark. */
+  .stage { position: relative; margin-top: clamp(16px, 3vw, 32px); }
+  .giant { display: block; color: var(--ink); opacity: 0.07; }
+  .giant :global(svg) { display: block; width: 100%; height: auto; }
+  .crowd { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2.4vw, 28px); }
+  .crowd :global(.person) { display: block; animation: person-in 0.5s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .crowd :global(.person:nth-child(2)) { animation-delay: 45ms; }
+  .crowd :global(.person:nth-child(3)) { animation-delay: 90ms; }
+  .crowd :global(.person:nth-child(4)) { animation-delay: 135ms; }
+  .crowd :global(.person:nth-child(5)) { animation-delay: 180ms; }
+  .crowd :global(.person:nth-child(6)) { animation-delay: 225ms; }
+  .crowd :global(.person:nth-child(7)) { animation-delay: 270ms; }
+  /* The server draws a placeholder group; it stays hidden until the visit's own group replaces it. */
+  .crowd :global(.person[data-ready="false"]) { visibility: hidden; animation: none; }
+  .crowd :global(.person svg) { display: block; width: clamp(54px, 9vw, 96px); height: auto; }
+  @keyframes person-in { from { transform: translateY(14px); opacity: 0; } }
+
+  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 16px; border-top: 1px dashed #1b213033; font-size: 0.8125rem; color: var(--muted); }
+
+  @media (width <= 760px) {
+    .cta { grid-template-columns: 1fr; }
+    .copy { max-width: 100%; border-radius: var(--radius); text-align: left; }
+    .copy code { white-space: normal; font-size: 0.75rem; }
+    .links { grid-template-columns: 1fr; }
+    .crowd :global(.person:nth-child(n + 6)) { display: none; }
+  }
+  @media (width <= 460px) {
+    .col-pkgs ul { grid-template-columns: 1fr; }
+  }
+</style>

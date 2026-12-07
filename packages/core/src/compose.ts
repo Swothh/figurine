@@ -1,4 +1,4 @@
-import { armClips, drawArm, type CuffHook } from "./arm";
+import { armClips, drawArm, sleeveOf, type CuffHook } from "./arm";
 import { getBodyType } from "./body/bodyTypes";
 import { shade } from "./color";
 import { getPart, type LayerOutput, type PartContext, type PartDef } from "./registry";
@@ -100,12 +100,15 @@ export function compose(spec: CharacterSpec, opts: ComposeOptions = {}): RenderN
   const layers = new Map<LayerId, RenderNode[]>(DEFAULT_LAYER_ORDER.map((l) => [l, []]));
   let clips: RenderNode[] = [];
   const cuffs: CuffHook[] = [];
+  const sleeve = sleeveOf(spec);
 
   for (const { part, color, item } of resolveParts(spec)) {
     const ctx: PartContext = item ? { ...base, color, item } : { ...base, color };
     if (part.clips) clips.push(...part.clips(ctx));
     const cuff = part.cuff;
-    if (cuff) cuffs.push((side, w, fl) => cuff(ctx, side, w, fl));
+    // A garment's cuff belongs on a long sleeve; on a bare wrist it would float.
+    const garment = part.slot === "top" || part.slot === "inner";
+    if (cuff && !(garment && sleeve.length !== "long")) cuffs.push((side, w, fl) => cuff(ctx, side, w, fl));
     for (const [layerId, draw] of Object.entries(part.layers) as [LayerId, (c: PartContext) => LayerOutput][]) {
       layers.get(layerId)?.push(...asList(draw(ctx)));
     }

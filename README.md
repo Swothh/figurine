@@ -15,35 +15,35 @@ Katmanlı SVG insan figürleri çizen TypeScript kütüphanesi. Bir karakter tam
 | `@figurine/parts` | Varsayılan parça seti (yüz, saç, kıyafet, aksesuar, eşya), hazır karakterler, rastgele üretici. |
 | `@figurine/react` | `<Character />` bileşeni. |
 | `@figurine/export` | Sprite sheet SVG'si ve tarayıcıda PNG'ye çevirme (PixiJS/Phaser için). |
+| `@figurine/mcp` | MCP sunucusu: yapay zekâ asistanları parçaları listeler, spec yazar, doğrular, SVG/PNG çizer. `claude mcp add figurine -- bunx @figurine/mcp` |
 
 ## Geliştirme
 
-```bash
-pnpm install
-pnpm test            # vitest, tüm paketler
-pnpm typecheck
-pnpm build
-pnpm storybook       # http://localhost:6006
-```
+Runtime ve paket yöneticisi [Bun](https://bun.sh).
 
-Windows'ta uzun yol sorunları yüzünden `pnpm-workspace.yaml` içinde `nodeLinker: hoisted` var ve paket betikleri `pnpm -r` yerine `scripts/each.mjs` ile çalışıyor.
+```bash
+bun install
+bun run test         # vitest, tüm paketler
+bun run typecheck
+bun run build
+bun run storybook    # http://localhost:6006
+bun run site:dev     # docs ve tanıtım sitesi, http://localhost:4321
+```
 
 ## Kullanım
 
 ```tsx
 import { Character } from "@figurine/react";
-import { registerDefaultParts, newsAnchorFemale } from "@figurine/parts";
-
-registerDefaultParts(); // uygulama açılışında bir kez
+import { newsAnchorFemale } from "@figurine/parts";
 
 export function Studio() {
   return <Character spec={newsAnchorFemale} size={240} title="Haber sunucusu" />;
 }
 ```
 
-`shading={false}` gölgeleri kaldırır. Aynı sayfada birden fazla karakter olabilir: clipPath id'leri her bileşen için ayrı önekle üretilir.
+Varsayılan parçalar `@figurine/react` yüklenince kendiliğinden kaydedilir; `registerDefaultParts()` çağırmak gerekmez. Next.js'te de böyle: server component, sunucu render'ı ve tarayıcı `Character`'ı ayrı ayrı yükler, her biri kaydı kendisi yapar. `shading={false}` gölgeleri kaldırır. Aynı sayfada birden fazla karakter olabilir: clipPath id'leri her bileşen için ayrı önekle üretilir.
 
-React olmadan:
+React olmadan parçaları bir kez kendin kaydet:
 
 ```ts
 import { compose, toSvgString } from "@figurine/core";

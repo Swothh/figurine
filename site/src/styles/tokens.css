@@ -1,0 +1,115 @@
+/* Single source for the site's design tokens. Keep in step with DESIGN.md §3–7. */
+:root {
+  color-scheme: light;
+  --bg: #fbf9f4;
+  --cream: #f3ede1;
+  --cream-2: #ece4d4;
+  --navy: #2b3446;
+  --navy-ink: #f3ede1;
+  --ink: #1b2130;
+  --copy: #474b57;
+  --muted: #666a75;
+  --accent: #c8323f;
+  --accent-ink: #a92a36;
+  --line: #1b213014;
+  --grid: #1b21300f;
+  --nav-bg: #fbf9f4;
+
+  /* Pastel card tones; text on all of them is --ink / --copy (contrast ≥ 7:1). */
+  --sky: #e4edf6;
+  --lavender: #ece6f5;
+  --rose: #f7e4e2;
+  --butter: #f8efd2;
+  --sage: #e4eee1;
+  --peach: #fbe7da;
+  --on-pastel: #ffffffb3;
+
+  --radius-lg: 28px;
+  --radius: 18px;
+  --radius-sm: 8px;
+  --container: 1120px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t: 0.2s;
+
+  /* Font set "editorial" (default). Switch sets with <html data-fonts="…"> in Base.astro. */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-hand: "Kalam", cursive;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --display-weight: 560;
+  --display-tracking: -0.025em;
+  --display-variation: "SOFT" 60, "WONK" 0;
+  --hand-size: 1.15rem;
+}
+
+/* Font set "classic": the first site version. Kept so it can be switched back. */
+:root[data-fonts="classic"] {
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --display-weight: 680;
+  --display-tracking: -0.035em;
+  --display-variation: normal;
+  --hand-size: 1.3rem;
+}
+
+/* Font set "poster": Bebas Neue headings over Manrope body text. Bebas is all caps, one weight and
+   narrow, so headings set a little larger, looser and tighter in leading than the other sets. */
+:root[data-fonts="poster"] {
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: 0.01em;
+  --display-variation: normal;
+  --display-scale: 1.22;
+  --display-leading: 0.92;
+  --hand-size: 1.3rem;
+}
+
+/* Font set "expanded": Special Gothic Expanded One headings over Manrope. The face is very wide and
+   has one weight, so headings set smaller and with tighter tracking than the other sets. */
+:root[data-fonts="expanded"] {
+  --font-display: "Special Gothic Expanded One", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-variation: normal;
+  --display-scale: 0.8;
+  --display-leading: 1.04;
+  --hand-size: 1.3rem;
+}
+
+/* Font set "gluten": Gluten headings over Manrope. Gluten has a real slant axis, so the italic
+   in the hero headline leans properly instead of being skewed by the browser. */
+:root[data-fonts="gluten"] {
+  --font-display: "Gluten Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --display-weight: 640;
+  --display-tracking: -0.01em;
+  --display-variation: normal;
+  --display-scale: 1;
+  --display-leading: 1.02;
+  --hand-size: 1.3rem;
+}
+
+/* Font set "capriola": Capriola headings over Manrope. One weight (400), rounded and fairly wide,
+   so headings set a touch smaller and tighter than the default size. */
+:root[data-fonts="capriola"] {
+  --font-display: "Capriola", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-variation: normal;
+  --display-scale: 0.94;
+  --display-leading: 1.14;
+  --hand-size: 1.3rem;
+}

@@ -5,3 +5,10 @@ storybook-static
 .superpowers/
 coverage
 *.log
+
+# astro
+site/.astro
+.vercel
+
+.vercel
+.env*

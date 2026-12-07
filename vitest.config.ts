@@ -18,6 +18,7 @@ export default defineConfig({
       { extends: true, test: { name: "parts", root: "packages/parts" } },
       { extends: true, test: { name: "react", root: "packages/react", environment: "jsdom" } },
       { extends: true, test: { name: "export", root: "packages/export" } },
+      { extends: true, test: { name: "mcp", root: "packages/mcp" } },
     ],
   },
 });
