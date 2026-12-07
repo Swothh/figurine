@@ -8,3 +8,7 @@ coverage
 
 # astro
 site/.astro
+.vercel
+
+.vercel
+.env*

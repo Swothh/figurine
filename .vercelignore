@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+**/dist
+site/.astro
+graphify-out
+storybook-static
+.superpowers
+coverage
+*.log
+.claude
+.env*
