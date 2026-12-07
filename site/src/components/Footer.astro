@@ -1,10 +1,6 @@
 ---
-import { Character } from "@figurine/react";
+import FooterCrowd from "./FooterCrowd.tsx";
 import { wordmark } from "../lib/logo";
-import { lineup } from "../lib/lineup";
-
-/** A fixed casual crowd for the closing line (the hero row changes per visit, this one does not). */
-const crowd = lineup(42);
 
 const install = "bun add @figurine/react @figurine/parts";
 const site = [
@@ -53,7 +49,7 @@ const packages = [
     <div class="stage" aria-hidden="true">
       <span class="giant" set:html={wordmark("ft")} />
       <div class="crowd">
-        {crowd.map((spec) => <span class="person"><Character spec={spec} size={96} /></span>)}
+        <FooterCrowd client:visible />
       </div>
     </div>
 
@@ -111,7 +107,17 @@ const packages = [
   .giant { display: block; color: var(--ink); opacity: 0.07; }
   .giant :global(svg) { display: block; width: 100%; height: auto; }
   .crowd { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2.4vw, 28px); }
-  .person :global(svg) { display: block; width: clamp(54px, 9vw, 96px); height: auto; }
+  .crowd :global(.person) { display: block; animation: person-in 0.5s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .crowd :global(.person:nth-child(2)) { animation-delay: 45ms; }
+  .crowd :global(.person:nth-child(3)) { animation-delay: 90ms; }
+  .crowd :global(.person:nth-child(4)) { animation-delay: 135ms; }
+  .crowd :global(.person:nth-child(5)) { animation-delay: 180ms; }
+  .crowd :global(.person:nth-child(6)) { animation-delay: 225ms; }
+  .crowd :global(.person:nth-child(7)) { animation-delay: 270ms; }
+  /* The server draws a placeholder group; it stays hidden until the visit's own group replaces it. */
+  .crowd :global(.person[data-ready="false"]) { visibility: hidden; animation: none; }
+  .crowd :global(.person svg) { display: block; width: clamp(54px, 9vw, 96px); height: auto; }
+  @keyframes person-in { from { transform: translateY(14px); opacity: 0; } }
 
   .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 16px; border-top: 1px dashed #1b213033; font-size: 0.8125rem; color: var(--muted); }
 
@@ -120,7 +126,7 @@ const packages = [
     .copy { max-width: 100%; border-radius: var(--radius); text-align: left; }
     .copy code { white-space: normal; font-size: 0.75rem; }
     .links { grid-template-columns: 1fr; }
-    .crowd .person:nth-child(n + 6) { display: none; }
+    .crowd :global(.person:nth-child(n + 6)) { display: none; }
   }
   @media (width <= 460px) {
     .col-pkgs ul { grid-template-columns: 1fr; }
