@@ -46,11 +46,11 @@ import { newsAnchorFemale } from "@figurine/parts";
 export function Studio() {
   return <Character spec={newsAnchorFemale} size={160} />;
 }`;
-const noReact = `import { compose, toSvgString } from "@figurine/core";
-import { registerDefaultParts } from "@figurine/parts";
+const mcp = `claude mcp add figurine -- bunx @figurine/mcp
 
-registerDefaultParts(); // Character does this for you; core alone does not
-const svg = toSvgString(compose(spec));`;
+# then ask:
+# "Draw a barista with a coffee
+#  and save it as barista.svg"`;
 const sprite = `import { spriteSheetSvg, rasterize } from "@figurine/export";
 
 const sheet = spriteSheetSvg(spec, poses, { w: 200, h: 290 }, 5);
@@ -208,9 +208,9 @@ const png = await rasterize(sheet, 1000, 290);`;
 
     <div class="extras">
       <article class="extra tone-sky">
-        <h3>Not using React?</h3>
-        <p>The core package turns a figure into a plain SVG string. It runs on the server too. Without React, register the default parts yourself, once.</p>
-        <Code code={noReact} lang="ts" />
+        <h3>Let your AI draw them</h3>
+        <p>The <code>@figurine/mcp</code> server gives Claude and other MCP clients the parts list, a spec checker and a renderer. The assistant writes the spec, looks at the PNG it drew and saves the SVG for you.</p>
+        <Code code={mcp} lang="bash" />
       </article>
       <article class="extra tone-peach">
         <h3>Export to a game engine</h3>
