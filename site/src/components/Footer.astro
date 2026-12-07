@@ -56,9 +56,9 @@ const packages = ["@figurine/core", "@figurine/parts", "@figurine/react", "@figu
   .col a:hover { color: var(--ink); }
   .pkg { font: 500 0.8125rem var(--font-mono); color: var(--copy); }
   .bottom { margin-top: 32px; padding-top: 20px; border-top: 1px dashed #1b213026; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--muted); }
-  /* The swoth mark sits like a faint stamp pressed onto the card, coming up a little on hover. */
-  .stamp { display: block; height: 34px; color: var(--ink); opacity: 0.22; transform: rotate(-8deg); transition: opacity var(--t) var(--ease), transform 0.3s var(--ease); }
-  .stamp:hover { opacity: 0.5; transform: rotate(-4deg); }
+  /* The swoth mark sits like a faint stamp on the card, coming up a little on hover. */
+  .stamp { display: block; height: 34px; color: var(--ink); opacity: 0.14; transition: opacity var(--t) var(--ease); }
+  .stamp:hover { opacity: 0.4; }
   .stamp :global(svg) { display: block; height: 100%; width: auto; }
   @media (width <= 760px) {
     .top { grid-template-columns: 1fr 1fr; }

@@ -232,7 +232,7 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
 - Kap genişliğinde, `--butter` zeminli, 28 px köşeli kart.
 - Kartın üst kenarında, `generateCharacter` ile çizilmiş 7 kişilik küçük bir kalabalık durur (64 px; ortadaki el sallar). Mobilde 5 kişi. Dekoratiftir, `aria-hidden`.
 - Üst bölüm üç sütun: wordmark (46 px), tek cümle ve kurulum komutu; "Site" bağlantıları; "Packages" listesi. Mobilde marka tam genişlik, sütunlar ikili.
-- Alt bölüm kesikli bir çizgiyle ayrılır: solda "© 2026 figurine · MIT license", sağda damga gibi duran swoth logosu: 34 px, %22 opak, −8° eğik, yazısız ve hapsız; üzerine gelince %50 opaklığa ve −4°'ye döner, swoth.dev'e bağlıdır.
+- Alt bölüm kesikli bir çizgiyle ayrılır: solda "© 2026 figurine · MIT license", sağda damga gibi duran swoth logosu: 34 px, %14 opak, düz, yazısız ve hapsız; üzerine gelince %40 opaklığa çıkar, swoth.dev'e bağlıdır.
 
 ## 9. Sayfa yapısı
 
