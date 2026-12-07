@@ -14,11 +14,16 @@
     "storybook": "bun --bun storybook dev -p 6006 --no-open",
     "build-storybook": "bun --bun storybook build -o storybook-static",
     "site:dev": "bun run --cwd site dev",
-    "site:build": "bun run --cwd site build"
+    "site:build": "bun run --cwd site build",
+    "readme-art": "bun scripts/build-readme-art.ts"
   },
   "devDependencies": {
+    "@figurine/core": "workspace:*",
+    "@figurine/export": "workspace:*",
+    "@figurine/parts": "workspace:*",
     "@storybook/react-vite": "^11.0.2",
     "@vitejs/plugin-react": "^6.3.1",
+    "opentype.js": "^2.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.2",

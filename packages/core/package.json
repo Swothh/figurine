@@ -1,11 +1,37 @@
 {
   "name": "@figurine/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Compose layered 2D people from a plain spec: skeleton, body types, a parts registry and SVG output.",
+  "keywords": [
+    "figurine",
+    "svg",
+    "character",
+    "avatar",
+    "illustration",
+    "2d",
+    "procedural"
+  ],
+  "license": "MIT",
+  "author": "swoth.dev",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
-  "scripts": { "build": "bun --bun tsup", "typecheck": "bun --bun tsc -p tsconfig.json" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "scripts": {
+    "build": "bun --bun tsup",
+    "typecheck": "bun --bun tsc -p tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

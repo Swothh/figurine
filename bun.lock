@@ -5,8 +5,12 @@
     "": {
       "name": "figurine-monorepo",
       "devDependencies": {
+        "@figurine/core": "workspace:*",
+        "@figurine/export": "workspace:*",
+        "@figurine/parts": "workspace:*",
         "@storybook/react-vite": "^11.0.2",
         "@vitejs/plugin-react": "^6.3.1",
+        "opentype.js": "^2.0.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "storybook": "^11.0.2",
@@ -18,11 +22,11 @@
     },
     "packages/core": {
       "name": "@figurine/core",
-      "version": "0.0.0",
+      "version": "0.1.0",
     },
     "packages/export": {
       "name": "@figurine/export",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@figurine/core": "workspace:*",
       },
@@ -32,14 +36,14 @@
     },
     "packages/parts": {
       "name": "@figurine/parts",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@figurine/core": "workspace:*",
       },
     },
     "packages/react": {
       "name": "@figurine/react",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@figurine/core": "workspace:*",
         "@figurine/parts": "workspace:*",
@@ -819,6 +823,8 @@
     "oniguruma-parser": ["oniguruma-parser@0.12.2", "", {}, "sha512-6HVa5oIrgMC6aA6WF6XyyqbhRPJrKR02L20+2+zpDtO5QAzGHAUGw5TKQvwi5vctNnRHkJYmjAhRVQF2EKdTQw=="],
 
     "oniguruma-to-es": ["oniguruma-to-es@4.3.6", "", { "dependencies": { "oniguruma-parser": "^0.12.2", "regex": "^6.1.0", "regex-recursion": "^6.0.2" } }, "sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA=="],
+
+    "opentype.js": ["opentype.js@2.0.0", "", { "bin": { "ot": "bin/ot" } }, "sha512-kCyjv6xdDY1W/jLWZ/L3QhhTlKUqDZMQ5+Jdlw12b3dXkKNpYBqqlMMj0YDQPShWFTMwgZI1hG14kN3XUDSg/A=="],
 
     "oxc-parser": ["oxc-parser@0.155.0", "", { "dependencies": { "@oxc-project/types": "^0.155.0" }, "optionalDependencies": { "@oxc-parser/binding-android-arm-eabi": "0.155.0", "@oxc-parser/binding-android-arm64": "0.155.0", "@oxc-parser/binding-darwin-arm64": "0.155.0", "@oxc-parser/binding-darwin-x64": "0.155.0", "@oxc-parser/binding-freebsd-x64": "0.155.0", "@oxc-parser/binding-linux-arm-gnueabihf": "0.155.0", "@oxc-parser/binding-linux-arm-musleabihf": "0.155.0", "@oxc-parser/binding-linux-arm64-gnu": "0.155.0", "@oxc-parser/binding-linux-arm64-musl": "0.155.0", "@oxc-parser/binding-linux-ppc64-gnu": "0.155.0", "@oxc-parser/binding-linux-riscv64-gnu": "0.155.0", "@oxc-parser/binding-linux-riscv64-musl": "0.155.0", "@oxc-parser/binding-linux-s390x-gnu": "0.155.0", "@oxc-parser/binding-linux-x64-gnu": "0.155.0", "@oxc-parser/binding-linux-x64-musl": "0.155.0", "@oxc-parser/binding-openharmony-arm64": "0.155.0", "@oxc-parser/binding-win32-arm64-msvc": "0.155.0", "@oxc-parser/binding-win32-ia32-msvc": "0.155.0", "@oxc-parser/binding-win32-x64-msvc": "0.155.0" } }, "sha512-C/ReSf1JUFukK/zvk6jhcNibSssvas5+ktIzK7fbKVd3CedWe59C3QwHEOrEZj/4Rt9+xg0Jeis/Jv1F/KM1mw=="],
 
