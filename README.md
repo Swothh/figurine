@@ -33,18 +33,16 @@ bun run site:dev     # docs ve tanıtım sitesi, http://localhost:4321
 
 ```tsx
 import { Character } from "@figurine/react";
-import { registerDefaultParts, newsAnchorFemale } from "@figurine/parts";
-
-registerDefaultParts(); // uygulama açılışında bir kez
+import { newsAnchorFemale } from "@figurine/parts";
 
 export function Studio() {
   return <Character spec={newsAnchorFemale} size={240} title="Haber sunucusu" />;
 }
 ```
 
-`shading={false}` gölgeleri kaldırır. Aynı sayfada birden fazla karakter olabilir: clipPath id'leri her bileşen için ayrı önekle üretilir.
+Varsayılan parçalar `@figurine/react` yüklenince kendiliğinden kaydedilir; `registerDefaultParts()` çağırmak gerekmez. Next.js'te de böyle: server component, sunucu render'ı ve tarayıcı `Character`'ı ayrı ayrı yükler, her biri kaydı kendisi yapar. `shading={false}` gölgeleri kaldırır. Aynı sayfada birden fazla karakter olabilir: clipPath id'leri her bileşen için ayrı önekle üretilir.
 
-React olmadan:
+React olmadan parçaları bir kez kendin kaydet:
 
 ```ts
 import { compose, toSvgString } from "@figurine/core";

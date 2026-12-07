@@ -1,6 +1,12 @@
 import { compose, type CharacterSpec } from "@figurine/core";
 import { useId, useMemo } from "react";
 import { renderNode } from "./renderNode";
+import { registerDefaultParts } from "@figurine/parts";
+
+// Register the default part set wherever Character is loaded. Frameworks like Next.js load this
+// module separately on the server, during server rendering and in the browser, and each needs the
+// parts; doing it here means apps never have to. Registering again is harmless (it overwrites).
+registerDefaultParts();
 
 const FRAME_W = 400;
 const FRAME_H = 580;

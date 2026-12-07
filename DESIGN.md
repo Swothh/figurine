@@ -208,11 +208,10 @@ Kod blokları ve inline `code` aynı "yükseltilmiş tuş" görünümündedir: b
 Sağ üstte, üzerine gelince görünen "Kopyala".
 
 ### Kurulum bölümü
-- Üç numaralı adım alt alta: solda numara balonu (beyaz, yükseltilmiş), başlık ve tek cümle; sağda kod. Balonları kesikli dikey bir çizgi bağlar.
+- İki numaralı adım alt alta: solda numara balonu (beyaz, yükseltilmiş), başlık ve tek cümle; sağda kod. Balonları kesikli dikey bir çizgi bağlar.
   1. **Paketleri ekle:** paket yöneticisi sekmeleri (bun varsayılan, npm, pnpm, yarn) ve tek satırlık komut.
-  2. **Register the parts:** `registerDefaultParts()`, paket yöneticisi sekmeleri gibi React / Next.js sekmeleriyle. React: giriş dosyasında ilk render'dan önce. Next.js: `Character`'ı yeniden dışa veren bir `lib/figurine.ts` içinde; server component, sunucu render'ı ve tarayıcı ayrı kayıt tuttuğu için figür çizen her dosya `Character`'ı oradan alır.
-  3. **Figürü çiz:** `<Character>` kodu ve yanında `--lavender` zeminli "çıktı" kartında kodun çizdiği figür.
-- Altında iki pastel kart: "React kullanmıyor musun?" (`toSvgString`, sky) ve "Oyun motoruna aktar" (`spriteSheetSvg`, `rasterize`, peach).
+  2. **Figürü çiz:** `<Character>` kodu (varsayılan parçalar `@figurine/react` yüklenince kendiliğinden kaydedilir, ayrı bir kayıt adımı yok) ve yanında `--lavender` zeminli "çıktı" kartında kodun çizdiği figür.
+- Altında iki pastel kart: "Not using React?" (`registerDefaultParts` + `toSvgString`, sky) ve "Oyun motoruna aktar" (`spriteSheetSvg`, `rasterize`, peach).
 - 860 px altında adımlar tek sütun olur, çizgi gizlenir.
 
 ### Parça galerisi

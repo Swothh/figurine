@@ -40,22 +40,6 @@ const managers = [
   ["pnpm", "pnpm add @figurine/react @figurine/parts"],
   ["yarn", "yarn add @figurine/react @figurine/parts"],
 ];
-/** Where registerDefaultParts goes, per framework. */
-const registers = [
-  ["React", `// src/main.tsx
-import { registerDefaultParts } from "@figurine/parts";
-import { createRoot } from "react-dom/client";
-import App from "./App";
-
-registerDefaultParts(); // once, before the first render
-createRoot(document.getElementById("root")!).render(<App />);`, "tsx"],
-  ["Next.js", `// lib/figurine.ts: import Character from here, not from @figurine/react
-import { registerDefaultParts } from "@figurine/parts";
-
-registerDefaultParts(); // runs once in each environment that loads this file
-
-export { Character } from "@figurine/react";`, "ts"],
-];
 const usage = `import { Character } from "@figurine/react";
 import { newsAnchorFemale } from "@figurine/parts";
 
@@ -63,7 +47,9 @@ export function Studio() {
   return <Character spec={newsAnchorFemale} size={160} />;
 }`;
 const noReact = `import { compose, toSvgString } from "@figurine/core";
+import { registerDefaultParts } from "@figurine/parts";
 
+registerDefaultParts(); // Character does this for you; core alone does not
 const svg = toSvgString(compose(spec));`;
 const sprite = `import { spriteSheetSvg, rasterize } from "@figurine/export";
 
@@ -182,8 +168,8 @@ const png = await rasterize(sheet, 1000, 290);`;
   <section id="install" class="section container">
     <header class="head">
       <span class="eyebrow">Install</span>
-      <h2>Your first character in three steps.</h2>
-      <p>Add the packages, register the parts, draw the figure. That's it.</p>
+      <h2>Your first character in two steps.</h2>
+      <p>Add the packages, draw the figure. That's it.</p>
     </header>
 
     <ol class="steps-install">
@@ -207,25 +193,8 @@ const png = await rasterize(sheet, 1000, 290);`;
       <li class="istep">
         <div class="istep-text">
           <span class="istep-n" aria-hidden="true">2</span>
-          <h3>Register the parts</h3>
-          <p>Hair, clothes and props live in a registry. Call this once before the first figure is drawn. In Next.js, server components, server rendering and the browser each keep their own registry, so register in the module that exports <code>Character</code> and import it from there.</p>
-        </div>
-        <div class="istep-code pm" data-pm>
-          <div class="pm-tabs" role="tablist" aria-label="Framework">
-            {registers.map(([name], i) => (
-              <button type="button" role="tab" class="pm-tab" aria-selected={i === 0 ? "true" : "false"} data-pm-tab={name}>{name}</button>
-            ))}
-          </div>
-          {registers.map(([name, code, lang], i) => (
-            <div class="pm-panel" role="tabpanel" data-pm-panel={name} hidden={i !== 0}><Code code={code} lang={lang as "ts" | "tsx"} /></div>
-          ))}
-        </div>
-      </li>
-      <li class="istep">
-        <div class="istep-text">
-          <span class="istep-n" aria-hidden="true">3</span>
           <h3>Draw the figure</h3>
-          <p>Pass a spec, get SVG. Start from a preset, then write your own.</p>
+          <p>Pass a spec, get SVG. The default parts register themselves when <code>Character</code> loads, in plain React and in Next.js alike. Start from a preset, then write your own.</p>
         </div>
         <div class="istep-code result">
           <Code code={usage} lang="tsx" />
@@ -240,7 +209,7 @@ const png = await rasterize(sheet, 1000, 290);`;
     <div class="extras">
       <article class="extra tone-sky">
         <h3>Not using React?</h3>
-        <p>The core package turns a figure into a plain SVG string. It runs on the server too.</p>
+        <p>The core package turns a figure into a plain SVG string. It runs on the server too. Without React, register the default parts yourself, once.</p>
         <Code code={noReact} lang="ts" />
       </article>
       <article class="extra tone-peach">
