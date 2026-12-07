@@ -41,10 +41,10 @@
     "typecheck": "bun --bun tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@figurine/core": "workspace:*"
+    "@figurine/core": "workspace:^"
   },
   "devDependencies": {
-    "@figurine/parts": "workspace:*"
+    "@figurine/parts": "workspace:^"
   },
   "publishConfig": {
     "access": "public"

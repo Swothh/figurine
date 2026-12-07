@@ -22,11 +22,11 @@
     },
     "packages/core": {
       "name": "@figurine/core",
-      "version": "0.1.0",
+      "version": "0.1.1",
     },
     "packages/export": {
       "name": "@figurine/export",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@figurine/core": "workspace:*",
       },
@@ -36,14 +36,14 @@
     },
     "packages/parts": {
       "name": "@figurine/parts",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@figurine/core": "workspace:*",
       },
     },
     "packages/react": {
       "name": "@figurine/react",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@figurine/core": "workspace:*",
         "@figurine/parts": "workspace:*",
