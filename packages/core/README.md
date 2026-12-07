@@ -8,6 +8,10 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/types-included-3d6b8f?style=flat-square">
 </p>
 
+<p align="center">
+  <a href="https://figurine.swoth.dev"><b>figurine.swoth.dev</b></a> · <a href="https://github.com/swothh/figurine">GitHub</a>
+</p>
+
 A character in figurine is data. One plain object (a `CharacterSpec`) says the body, face, hair, clothes, accessories, what each hand holds and how the arms are posed. `@figurine/core` turns that object into a tree of SVG nodes: it solves the arm skeleton, stacks the layers in the right order, picks each piece from a parts registry and shades it. It has no dependencies and no framework.
 
 Most apps want [`@figurine/parts`](https://www.npmjs.com/package/@figurine/parts) for the drawings and [`@figurine/react`](https://www.npmjs.com/package/@figurine/react) to put them on a page. Use core on its own to render on a server, in a worker, or to draw your own parts.

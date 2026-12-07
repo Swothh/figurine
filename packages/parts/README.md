@@ -8,6 +8,10 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/types-included-3d6b8f?style=flat-square">
 </p>
 
+<p align="center">
+  <a href="https://figurine.swoth.dev"><b>figurine.swoth.dev</b></a> · <a href="https://github.com/swothh/figurine">GitHub</a>
+</p>
+
 Everything figurine can draw out of the box: two body types, faces, fourteen hairstyles, a wardrobe of tops, bottoms and shoes, glasses and jewellery, and things to hold. Every piece takes its colour from the spec and is shaded for light from the top left.
 
 <p align="center">

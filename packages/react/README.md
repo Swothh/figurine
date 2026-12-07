@@ -8,6 +8,10 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/types-included-3d6b8f?style=flat-square">
 </p>
 
+<p align="center">
+  <a href="https://figurine.swoth.dev"><b>figurine.swoth.dev</b></a> · <a href="https://github.com/swothh/figurine">GitHub</a>
+</p>
+
 One component. Give `<Character />` a spec and it draws the person as inline SVG: crisp at any size, styleable with CSS, readable by screen readers when you give it a title. The default parts come with it and register themselves, so there is nothing to set up.
 
 ## Install
