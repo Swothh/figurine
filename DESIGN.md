@@ -129,7 +129,7 @@ Bir set başlık boyutunu `--display-scale` ve hero satır aralığını `--disp
     - Ortadaki en büyük, kenarlara doğru küçülür (ölçek 1 → 0.84); komşular hafifçe üst üste biner, her birinin altında yumuşak bir zemin gölgesi var.
     - Bir kişiye tıklayınca 10 px yükselir ve göğüs hizasında beyaz bir kart açılır: parçalar `slot` · renk noktası · `id`. Dışarı tıklamak kartı kapatır.
     - Düğme yok: her ziyarette sayfa yüklenince yeni bir seed seçilir (`lineup-seed.ts`), başlıktaki yüzler ve dizi aynı kişileri gösterir. Sunucu seed 7 ile çizer, o çizim seed değişene kadar gizli kalır; figürler 45 ms arayla aşağıdan yaylanarak gelir. Üstte el yazısıyla "click anyone".
-    - Zemin kutu değil: ortada `--cream`, kenarlara doğru her yönde sayfaya karışan dairesel bir gradyan. Zemin çizgisi de iki yanda söner.
+    - Zemin kutu değil: ortada `--cream`, kenarlara doğru her yönde sayfaya karışan dairesel bir gradyan. Zemin çizgisi de iki yanda söner; dizinin alt 96 px'i maskeyle sayfaya karışır, kesik bir alt kenar yoktur.
     - Tablette beş, telefonda üç kişi; telefonda kart dizinin üstünde ortalanır.
 - **Bölümler arası:** `clamp(88px, 12vw, 140px)`.
 - **Bölüm başlığı:** Ortalanmış etiket ve h2, h2'nin altında en fazla 52ch genişlikte açıklama.
