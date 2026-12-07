@@ -229,10 +229,11 @@ Sağ üstte, üzerine gelince görünen "Kopyala".
   - Açıkken sayfa kaydırması kilitlenir, odak kapat düğmesine gider; Escape ya da kapat düğmesi kapatır ve odağı açma düğmesine geri verir.
 
 ### Footer
-- Kap genişliğinde, `--butter` zeminli, 28 px köşeli kart.
-- Kartın üst kenarında, `generateCharacter` ile çizilmiş 7 kişilik küçük bir kalabalık durur (64 px; ortadaki el sallar). Mobilde 5 kişi. Dekoratiftir, `aria-hidden`.
-- Üst bölüm üç sütun: wordmark (46 px), tek cümle ve kurulum komutu; "Site" bağlantıları; "Packages" listesi. Mobilde marka tam genişlik, sütunlar ikili.
-- Alt bölüm kesikli bir çizgiyle ayrılır: solda "© 2026 figurine · MIT license", sağda damga gibi duran swoth logosu: 34 px, %14 opak, düz, yazısız ve hapsız; üzerine gelince %40 opaklığa çıkar, swoth.dev'e bağlıdır.
+Kart yok; üç katman, yukarıdan aşağı. swoth logosu footer'da yer almaz (yalnızca menüde).
+- **Kapanış bandı:** `--cream` zemin, 28 px köşe. Solda "Give your app a cast." başlığı ve tek cümle, sağda tıklayınca kopyalanan kurulum komutu (hero'daki `$ … · copy` hapının aynısı). Mobilde alt alta.
+- **Bağlantılar:** kartsız iki sütun. "Site" (Features, Install, Parts, "Back to top ↑") ve "Packages": dört paket iki sütunda, her biri mono ad ve altında ne yaptığını söyleyen kısa bir satır.
+- **Kapanış sahnesi:** tam kap genişliğinde, %7 opak dev figurine wordmark'ı; önünde, zemin çizgisinin üstünde `lineup(42)` ile giydirilmiş sabit 7 kişilik gündelik bir kalabalık (96 px'e kadar, mobilde 5 kişi). Dekoratiftir, `aria-hidden`.
+- **Alt satır:** kesikli çizginin altında solda "© 2026 figurine", sağda "MIT license · Light from the top left".
 
 ## 9. Sayfa yapısı
 

@@ -78,9 +78,3 @@ export const spriteFrames: CharacterSpec["pose"][] = [0, 30, 60, 90, 120].map((a
 }));
 
 export const posedMale = male;
-
-/** The little crowd standing on the footer's top edge; the one in the middle waves. */
-export const footerCrowd: CharacterSpec[] = [12, 7, 31, 3, 25, 18, 40].map((seed, i) => {
-  const spec = generateCharacter(seed, { body: i % 2 ? "male" : "female" });
-  return i === 3 ? { ...spec, pose: poses[3]!.pose } : spec;
-});
