@@ -475,8 +475,8 @@ const png = await rasterize(sheet, 1000, 290);`;
   .tone-butter { --tone: var(--butter); }
   .tone-sage { --tone: var(--sage); }
   .tone-peach { --tone: var(--peach); }
-  /* Pastel cards are raised like the code pills: an edge and a thicker bottom edge in a deeper shade of their own tone. */
-  .tile, .extra, .p-tile { border: 1px solid color-mix(in oklab, var(--tone) 88%, var(--ink)); border-bottom: 3px solid color-mix(in oklab, var(--tone) 78%, var(--ink)); }
+  /* Pastel cards are raised: a 6px bottom edge in a deeper shade of their own tone, no other border. */
+  .tile, .extra, .p-tile { border-bottom: 6px solid color-mix(in oklab, var(--tone) 78%, var(--ink)); }
   .tile { background: var(--tone); --code-bg: #fff; }
   .tile:hover { background: color-mix(in oklab, var(--tone) 95%, var(--ink)); }
 

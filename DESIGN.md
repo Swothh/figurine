@@ -190,11 +190,11 @@ Z Z Y         Y Z Z
 - Üstte h3 ve tek cümlelik açıklama, altta gösterim alanı.
 - Her karo bir pastel ton alır; aynı blokta iki karo aynı tonu almaz. Blok A: sky, lavender, rose. Blok B: butter, sage, peach.
 - Karo içindeki kod, adım ve iç sahneler `--on-pastel` yüzeyindedir. Üzerine gelince ton %5 koyulaşır.
-- Kod hapları gibi yükseltilmiştir: kendi tonunun koyusu (`color-mix` ile %12 `--ink`) 1 px kenar, altta %22 koyulukta 3 px kenar. Aynı kenar "Not using React?" kartlarında, parça karolarında ve footer'daki kapanış bandında da vardır.
+- Yükseltilmiştir: yalnızca altta, kendi tonunun %22 `--ink` ile koyulaşmış hali olan 6 px kenar; diğer kenarlarda çizgi yok. Aynı kenar "Not using React?" kartlarında, parça karolarında ve footer'daki kapanış bandında da vardır.
 
 ### Düğmeler
-- Hepsi yükseltilmiş tuş görünümündedir: zemin renginin koyusu 1 px kenar, altta daha koyu 3 px kenar (`--fill` üzerinden `color-mix`). Üzerine gelince 1 px yükselir, basınca 1 px iner.
-- **Birincil:** `--navy` zemin, `--navy-ink` metin, `11px 19px 9px`, tam yuvarlak.
+- Hepsi yükseltilmiş tuş görünümündedir: yalnızca altta, zemin renginin koyusu 6 px kenar (`--fill` üzerinden `color-mix`); diğer kenarlarda çizgi yok. Üzerine gelince 1 px yükselir, basınca 1 px iner.
+- **Birincil:** `--navy` zemin, `--navy-ink` metin, `11px 20px 7px`, tam yuvarlak.
 - **İkincil:** `--cream` zemin, `--ink` metin.
 - **Hayalet:** Zemin ve kenar yok, `--copy` metin, üzerine gelince `--cream`.
 
