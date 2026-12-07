@@ -34,10 +34,7 @@ const packages = ["@figurine/core", "@figurine/parts", "@figurine/react", "@figu
       </div>
       <div class="bottom">
         <p>© 2026 figurine · MIT license</p>
-        <a class="made" href="https://www.swoth.dev" aria-label="Made by swoth">
-          <span>made by</span>
-          <span class="swoth" set:html={swoth} />
-        </a>
+        <a class="stamp" href="https://www.swoth.dev" aria-label="Made by swoth" set:html={swoth} />
       </div>
     </div>
   </div>
@@ -59,10 +56,10 @@ const packages = ["@figurine/core", "@figurine/parts", "@figurine/react", "@figu
   .col a:hover { color: var(--ink); }
   .pkg { font: 500 0.8125rem var(--font-mono); color: var(--copy); }
   .bottom { margin-top: 32px; padding-top: 20px; border-top: 1px dashed #1b213026; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--muted); }
-  .made { display: inline-flex; align-items: center; gap: 8px; color: var(--copy); padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--on-pastel); transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
-  .made:hover { background: #fff; color: var(--ink); }
-  .swoth { display: block; height: 19px; color: var(--ink); }
-  .swoth :global(svg) { display: block; height: 100%; width: auto; }
+  /* The swoth mark sits like a faint stamp pressed onto the card, coming up a little on hover. */
+  .stamp { display: block; height: 34px; color: var(--ink); opacity: 0.22; transform: rotate(-8deg); transition: opacity var(--t) var(--ease), transform 0.3s var(--ease); }
+  .stamp:hover { opacity: 0.5; transform: rotate(-4deg); }
+  .stamp :global(svg) { display: block; height: 100%; width: auto; }
   @media (width <= 760px) {
     .top { grid-template-columns: 1fr 1fr; }
     .brand { grid-column: 1 / -1; }
