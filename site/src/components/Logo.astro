@@ -3,7 +3,7 @@ import { wordmark } from "../lib/logo";
 interface Props { id: string; height?: number }
 const { id, height = 36 } = Astro.props;
 ---
-<a href="/" class="logo" aria-label="figurine, ana sayfa" style={`--h:${height}px`}>
+<a href="/" class="logo" aria-label="figurine, home" style={`--h:${height}px`}>
   <span class="word" set:html={wordmark(id)} />
 </a>
 <style>

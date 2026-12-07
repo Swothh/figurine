@@ -119,7 +119,7 @@ Bir set başlık boyutunu `--display-scale` ve hero satır aralığını `--disp
 - **Üst menü:**
   - Yapışkan, 68 px yükseklik.
   - Sayfanın en üstünde zemin yok. Kayınca 0.35 s içinde bulanık bir zemin belirir: `backdrop-filter: blur(14px)`, `--bg` rengi aşağı doğru şeffaflaşır ve maske ile 28 px kadar menünün altına taşarak söner. Alt çizgi yok.
-  - Solda yalnızca el çizimi wordmark (34 px), ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
+  - Solda alt marka düzeni: swoth logosu (22 px, swoth.dev'e bağlı, %85 opak), ince açık bir `/`, ardından el çizimi figurine wordmark'ı (34 px); ortada bağlantılar (Features, Install, Parts), sağda lacivert "Get started" düğmesi.
 - **Hero:** Ortalanmış metin, altında figür dizisi.
   - Arkasında ışıma yok, düz `--bg`.
   - İki satırlık başlık, ortalı: "Draw people" / [yüz hapı] "from data." Başlık diğer başlıklardan kalındır (700; tek ağırlıklı fontlarda tarayıcı kalınlaştırır). İlk satır koyu lacivertten (`#141a28`) tabana doğru hafifçe açılan (`#3a4566`) bir gradyan; ikinci satır düz (italik değil), ana rengin açık tonu: `#4d5878`'den `#7f8aa8`'e açılan yatay bir gradyan. Yüz hapı, alttaki dizinin üç kişisinin yüzlerini pastel daireler içinde üst üste gösteren beyaz, yükseltilmiş bir haptır; yüzler yaylanarak belirir.
